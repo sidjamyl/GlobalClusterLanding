@@ -10,7 +10,7 @@
 .heading {
   max-width: 33ch;
   margin: 0;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-geist), sans-serif;
   font-size: clamp(1.65rem, 4vw, 3.6rem);
   font-weight: 720;
   line-height: 1.14;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Landmark, UsersRound, Warehouse } from "lucide-react";
+import { DitherWaveArt } from "@/components/dither-wave-art";
 import { AssetGlobe } from "@/components/asset-globe";
 import { DocumentFlow, Staves } from "@/components/amber-art";
 import { DemoForm, LedgerStage, MotionSection } from "@/components/amber-motion";
@@ -27,7 +28,9 @@ const apps=[
 
 export default function Home(){
  return <div className="amber-home">
-  <section aria-labelledby="amber-title"><div className="sheet hero-copy">
+  <section className="landing-hero" aria-labelledby="amber-title">
+    <DitherWaveArt />
+    <div className="sheet hero-copy">
     <div><h1 id="amber-title">Vos sociétés.<br/><span>Une seule vue.</span></h1>
     <p>De la facture au bilan, retrouvez vos comptes,<br className="desktop-break"/> vos équipes et vos actifs dans Global Cluster.</p></div><DemoForm/>
   </div><LedgerStage/></section>

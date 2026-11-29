@@ -24,7 +24,7 @@
   min-height: 740px; display: grid; align-content: center;
 }
 .copy { position: relative; z-index: 1; width: fit-content; max-width: 48%; margin: 0 auto; text-align: center; }
-.copy h1 { font-family: var(--font-manrope), sans-serif; font-size: clamp(45px,5.15vw,79px); font-weight: 620; letter-spacing: -.045em; line-height: 1.04; }
+.copy h1 { font-family: var(--font-geist), sans-serif; font-size: clamp(45px,5.15vw,79px); font-weight: 620; letter-spacing: -.045em; line-height: 1.04; }
 .copy h1 span { display: block; animation: lettering .9s cubic-bezier(.2,.8,.2,1) both; }
 .copy h1 span:nth-child(2) { animation-delay: 65ms; }
 .copy h1 span:nth-child(3) { animation-delay: 130ms; }

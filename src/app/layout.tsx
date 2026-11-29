@@ -4,9 +4,10 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/site";
 import "./globals.css";
 import "./amber.css";
-const manrope = localFont({
-  src: "../../public/fonts/manrope-latin-wght-normal.woff2",
-  variable: "--font-manrope",
+const geist = localFont({
+  src: "../../public/fonts/geist-latin-wght-normal.woff2",
+  variable: "--font-geist",
+  weight: "100 900",
   display: "swap",
 });
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html data-scroll-behavior="smooth" lang="fr" suppressHydrationWarning className={manrope.variable}>
+    <html data-scroll-behavior="smooth" lang="fr" suppressHydrationWarning className={geist.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>

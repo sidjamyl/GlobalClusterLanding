@@ -76,7 +76,7 @@ export function Header() {
     </Link>
   );
   return (
-    <header className="site-header">
+    <header className={pathname === "/" ? "site-header site-header--wave" : "site-header"}>
       <div className="header-inner">
         <Link
           href="/"
