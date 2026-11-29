@@ -61,7 +61,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 @media(min-width:851px){.header-inner{min-height:max(46px,4.8vw);gap:20px}.header-inner .navigation{font-size:clamp(11px,.94vw,15px);white-space:nowrap}.demo-form button{padding:clamp(8px,.78vw,15px) clamp(13px,1.25vw,24px);font-size:clamp(11px,.94vw,15px)}.demo-form input{font-size:clamp(11px,.94vw,15px);padding:7px 0}.hero-copy p{margin-top:9px}.ledger-stage{height:clamp(320px,35.8vw,640px)}}
 .demo-heading{padding-block:clamp(60px,9vw,160px) 20px}.demo-heading h1{font-size:clamp(40px,4vw,72px);letter-spacing:-.055em;font-weight:480;line-height:1.05}.demo-heading h1 span{color:var(--soft)}
 
-.focus-passage {
+.focus-passage-stage {
   display: grid;
   place-items: center;
   padding: clamp(76px, 12vw, 190px) var(--edge);
@@ -76,29 +76,6 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 }
 .focus-passage span { display: block; }
 .focus-passage + .features { padding-top: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .focus-passage[data-play=true] span {
-    animation: focus-third 4s cubic-bezier(.22,.65,.3,1) both;
-  }
-  .focus-passage[data-play=true] span:first-child {
-    animation-name: focus-first;
-  }
-  .focus-passage[data-play=true] span:nth-child(2) {
-    animation-name: focus-second;
-  }
-  @keyframes focus-first {
-    0%, 20% { opacity: 1; filter: blur(0); }
-    38%, 100% { opacity: .25; filter: blur(1.1px); }
-  }
-  @keyframes focus-second {
-    0%, 20%, 72%, 100% { opacity: .25; filter: blur(1.1px); }
-    38%, 53% { opacity: 1; filter: blur(0); }
-  }
-  @keyframes focus-third {
-    0%, 53% { opacity: .25; filter: blur(1.1px); }
-    72%, 100% { opacity: 1; filter: blur(0); }
-  }
-}
 
 .demo-logo-strip {
   padding-block: clamp(24px, 3.8vw, 58px) 0;
@@ -161,7 +138,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   padding-block: 10px;
 }
 .demo-logo-strip img { grid-area: 1 / 1; }
-.demo-logo-strip img[data-logo-alternate] { visibility: hidden; }
+.demo-logo-strip img[data-logo-alternate] { visibility: hidden; opacity: 0; }
 
 .accounting-scroll-story {
   display: grid;

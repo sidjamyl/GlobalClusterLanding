@@ -37,11 +37,12 @@ export function DemoLogoStrip() {
         const offset = index % 4 < 2 ? 115 : -115;
         const start = 2.1 + index * .105;
         const swap = (leaving: HTMLImageElement, entering: HTMLImageElement, time: number, distance: number) => {
-          timeline.to(leaving, { [axis]: distance, autoAlpha: 0, duration: .35, ease: "power2.in" }, time);
+          const exitDuration = .28;
+          timeline.to(leaving, { [axis]: distance, autoAlpha: 0, duration: exitDuration, ease: "power2.in" }, time);
           timeline.fromTo(entering,
             { [axis]: -distance, autoAlpha: 0 },
             { [axis]: 0, autoAlpha: 1, duration: .48, ease: "power3.out", immediateRender: false },
-            time + .15,
+            time + exitDuration,
           );
         };
 
@@ -105,6 +106,54 @@ export function DemoLogoStrip() {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+export function AccountingFocusPassage() {
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add(allowMotion, () => {
+      const [first, second, third] = stage.querySelectorAll("span");
+      const sharp = { opacity: 1, filter: "blur(0px)" };
+      const blurred = { opacity: .28, filter: "blur(1.6px)" };
+
+      gsap.set([second, third], { ...blurred });
+      gsap.timeline({
+        defaults: { duration: .28, ease: "sine.inOut" },
+        scrollTrigger: {
+          trigger: stage,
+          start: "center center",
+          end: () => `+=${gsap.utils.clamp(380, 680, window.innerHeight * .75)}`,
+          pin: true,
+          scrub: .22,
+        },
+      })
+        .to(first, { ...blurred }, .08)
+        .to(second, { ...sharp }, .08)
+        .to(second, { ...blurred }, .55)
+        .to(third, { ...sharp }, .55)
+        .set(third, { ...sharp }, 1);
+    }, stage);
+
+    return () => media.revert();
+  }, []);
+
+  return (
+    <section className="focus-passage" id="de-la-piece-au-bilan" aria-label="De la pièce au bilan">
+      <div ref={stageRef} className="focus-passage-stage">
+        <p>
+          <span>Une facture entre dans vos comptes.</span>{" "}
+          <span>Votre trésorerie se précise.</span>{" "}
+          <span>Le bilan prend forme.</span>
+        </p>
+      </div>
     </section>
   );
 }
