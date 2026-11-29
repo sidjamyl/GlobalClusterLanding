@@ -271,8 +271,18 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   from { transform: translate3d(0, -6px, 0); }
   to { transform: translate3d(0, 22px, 0); }
 }
-.dh-wave-tide { animation: dh-wave-tide 7s ease-in-out infinite alternate; }
+.dh-wave-tide {
+  animation: dh-wave-tide 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.dh-wave-art[data-tide-paused="true"] .dh-wave-tide {
+  animation-play-state: paused;
+  will-change: auto;
+}
 .dh-wave-tide--slow { animation-duration: 9s; animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) {
+  .dh-wave-tide { will-change: auto; }
+}
 .landing-hero .ledger-window {
   background: #fffffff0;
   border-color: #fff;

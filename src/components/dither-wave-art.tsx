@@ -1,11 +1,29 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 // Dither Wave artwork distributed by designs.here at /designs/dither-wave/.
 const WAVE = "M-200 -60H1480V250C1380 215 1150 200 1040 250C960 290 940 330 860 350C700 395 560 400 420 360C280 320 120 300 -200 340Z";
 const FOAM = "M-200 -60H1480V282C1380 247 1150 232 1040 282C960 322 940 362 860 382C700 427 560 432 420 392C280 352 120 332 -200 372Z";
 const SOLID = "M-200 -60H1480V140C1380 105 1150 90 1040 140C960 180 940 220 860 240C700 285 560 290 420 250C280 210 120 190 -200 230Z";
 
 export function DitherWaveArt() {
+  const artRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const art = artRef.current;
+    if (!art) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      art.dataset.tidePaused = String(entry.intersectionRatio < .3);
+    }, { threshold: .3 });
+    observer.observe(art);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <svg className="dh-wave-art" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
+    <svg ref={artRef} className="dh-wave-art" viewBox="0 0 1280 620" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="dhw-sea" x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
           <stop className="dh-wave-deep" offset="0" />
