@@ -29,7 +29,7 @@ const apps=[
 export default function Home(){
  return <div className="amber-home">
   <section className="landing-hero" aria-labelledby="amber-title">
-    <DitherWaveArt />
+    <DitherWaveArt invoice />
     <div className="sheet hero-copy">
     <div><h1 id="amber-title">Vos sociétés.<br/><span>Une seule vue.</span></h1>
     <p>De la facture au bilan, retrouvez vos comptes,<br className="desktop-break"/> vos équipes et vos actifs dans Global Cluster.</p></div><DemoForm/>

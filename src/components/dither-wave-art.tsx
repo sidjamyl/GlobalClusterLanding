@@ -7,7 +7,7 @@ const WAVE = "M-200 -60H1480V250C1380 215 1150 200 1040 250C960 290 940 330 860 
 const FOAM = "M-200 -60H1480V282C1380 247 1150 232 1040 282C960 322 940 362 860 382C700 427 560 432 420 392C280 352 120 332 -200 372Z";
 const SOLID = "M-200 -60H1480V140C1380 105 1150 90 1040 140C960 180 940 220 860 240C700 285 560 290 420 250C280 210 120 190 -200 230Z";
 
-export function DitherWaveArt({ animated = true }: { animated?: boolean } = {}) {
+export function DitherWaveArt({ animated = true, invoice = false }: { animated?: boolean; invoice?: boolean } = {}) {
   const id = useId();
   const artRef = useRef<SVGSVGElement>(null);
 
@@ -67,6 +67,18 @@ export function DitherWaveArt({ animated = true }: { animated?: boolean } = {}) 
         <path className="dh-wave-tide" filter={`url(#${id}-soft)`} fill={`url(#${id}-sea)`} d={SOLID} />
       </g>
       <rect className="dh-wave-top" width="1280" height="200" />
+      {invoice && (
+        <g className="wave-invoice-run">
+          <g className="wave-invoice-rock">
+            <path d="M-15-39h23l11 11V3h-34z" fill="#231812" opacity=".22" transform="translate(2 2)" />
+            <path d="M-17-41H6l11 11V1h-34z" fill="#fffdf7" stroke="#291d18" strokeWidth="1.5" strokeLinejoin="round" />
+            <path d="M6-41v11h11" fill="#f3e5d7" stroke="#291d18" strokeWidth="1.2" strokeLinejoin="round" />
+            <text x="-12" y="-25" fill="#291d18" fontSize="5.5" fontWeight="700">FACTURE</text>
+            <path d="M-12-19h24m-24 5h24m-24 5h11" stroke="#a59484" strokeWidth="1.5" />
+            <path d="M4-9h8v5H4z" fill="var(--signature-orange)" />
+          </g>
+        </g>
+      )}
     </svg>
   );
 }

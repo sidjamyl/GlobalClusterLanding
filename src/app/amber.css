@@ -454,3 +454,42 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   .site-header--wave .theme-control select { width: 52px; }
   .landing-color-trigger { width: 25px; }
 }
+
+.amber-home .landing-hero h1 {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  font-size: clamp(36px, 3.2vw, 56px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.amber-home .landing-hero .hero-copy p {
+  margin-block-start: 16px;
+  max-width: 46ch;
+  font-size: clamp(14px, 1.13vw, 17px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.wave-invoice-run { animation: wave-invoice-cross 32s linear -14s infinite; }
+.wave-invoice-rock {
+  transform-origin: 0 0;
+  animation: wave-invoice-sway 4.8s ease-in-out infinite;
+}
+.dh-wave-art[data-tide-paused="true"] :is(.wave-invoice-run, .wave-invoice-rock) {
+  animation-play-state: paused;
+}
+@keyframes wave-invoice-cross {
+  0% { transform: translate(-45px, 365px); }
+  16% { transform: translate(174px, 362px); }
+  33% { transform: translate(407px, 390px); }
+  50% { transform: translate(640px, 412px); }
+  66% { transform: translate(860px, 378px); }
+  82% { transform: translate(1079px, 307px); }
+  100% { transform: translate(1325px, 295px); }
+}
+@keyframes wave-invoice-sway {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-5px) rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-invoice-run { transform: translate(660px, 409px); }
+}
