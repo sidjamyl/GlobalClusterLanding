@@ -178,7 +178,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 }
 
 :root {
-  --signature-orange: #ff8348;
+  --signature-orange: #ff6347;
   --cta-accent: color-mix(in srgb, var(--signature-orange) 44%, #39190d);
   --cta-edge: color-mix(in srgb, var(--cta-accent) 78%, #31170e);
   --cta-raised: #fff;
