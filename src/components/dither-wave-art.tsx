@@ -28,7 +28,8 @@ export function DitherWaveArt({ animated = true }: { animated?: boolean } = {}) 
       <defs>
         <linearGradient id={`${id}-sea`} x1="0" y1="0" x2="0" y2="600" gradientUnits="userSpaceOnUse">
           <stop className="dh-wave-deep" offset="0" />
-          <stop className="dh-wave-mid" offset=".55" />
+          <stop className="dh-wave-shoulder" offset=".36" />
+          <stop className="dh-wave-mid" offset=".66" />
           <stop className="dh-wave-pale" offset="1" />
         </linearGradient>
         <pattern id={`${id}-dots`} width="5" height="5" patternUnits="userSpaceOnUse">
