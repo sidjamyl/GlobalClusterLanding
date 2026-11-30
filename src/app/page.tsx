@@ -43,8 +43,8 @@ export default function Home(){
     <header><div><small>Applications</small><h2>Des pièces aux actifs,<br/><span>suivez chaque mouvement.</span></h2></div>
     <p>Deux regards sur votre activité. L’un suit le chemin d’une facture, l’autre la répartition de vos immobilisations.</p></header>
     <div className="diptych">
-    <article className="art-card copper"><DocumentFlow/><div><small>GC Connect</small><h3>De la facture reçue à la pièce approuvée.</h3><p>Réception, extraction, contrôle. Suivez chaque justificatif jusqu’à son approbation.</p></div></article>
-    <article className="art-card opal"><AssetGlobe/><div><small>GC Assets</small><h3>Votre parc, sous tous ses angles.</h3><p>Consultez la répartition de vos actifs et suivez leur amortissement.</p></div></article>
+    <article className="art-card copper"><DitherWaveArt animated={false} /><DocumentFlow/><div><small>GC Connect</small><h3>De la facture reçue à la pièce approuvée.</h3><p>Réception, extraction, contrôle. Suivez chaque justificatif jusqu’à son approbation.</p></div></article>
+    <article className="art-card opal"><DitherWaveArt animated={false} /><AssetGlobe/><div><small>GC Assets</small><h3>Votre parc, sous tous ses angles.</h3><p>Consultez la répartition de vos actifs et suivez leur amortissement.</p></div></article>
     </div>
     <div className="feature-notes">{[
       {Icon:Landmark,title:"Préparez la clôture.",copy:"Contrôlez les soldes de la balance avant d’établir vos états financiers.",href:"/solutions/etats-financiers"},

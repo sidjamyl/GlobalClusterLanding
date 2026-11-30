@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { DitherWaveArt } from "@/components/dither-wave-art";
 
 const demoLogoPairs = [
   [["IBM", "ibm", 512, 205], ["Oracle", "oracle", 512, 67]],
@@ -115,31 +116,33 @@ export function AccountingFocusPassage() {
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage) return;
+    const section = stage?.parentElement;
+    if (!stage || !section) return;
 
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add(allowMotion, () => {
       const [first, second, third] = stage.querySelectorAll("span");
       const sharp = { opacity: 1, filter: "blur(0px)" };
-      const blurred = { opacity: .28, filter: "blur(1.6px)" };
+      const blurred = { opacity: .3, filter: "blur(1.6px)" };
 
+      section.dataset.scrollFocus = "true";
       gsap.set([second, third], { ...blurred });
       gsap.timeline({
-        defaults: { duration: .28, ease: "sine.inOut" },
+        defaults: { duration: 1, ease: "sine.inOut" },
         scrollTrigger: {
-          trigger: stage,
-          start: "center center",
-          end: () => `+=${gsap.utils.clamp(380, 680, window.innerHeight * .75)}`,
-          pin: true,
-          scrub: .22,
+          trigger: section,
+          start: "top top",
+          end: () => `+=${section.offsetHeight - stage.offsetHeight}`,
+          scrub: true,
         },
       })
-        .to(first, { ...blurred }, .08)
-        .to(second, { ...sharp }, .08)
-        .to(second, { ...blurred }, .55)
-        .to(third, { ...sharp }, .55)
-        .set(third, { ...sharp }, 1);
+        .to(first, { ...blurred }, 0)
+        .to(second, { ...sharp }, 0)
+        .to(second, { ...blurred }, 1)
+        .to(third, { ...sharp }, 1);
+
+      return () => { delete section.dataset.scrollFocus; };
     }, stage);
 
     return () => media.revert();
@@ -187,6 +190,7 @@ export function AccountingScrollStory() {
 
   return (
     <section ref={sectionRef} className="accounting-scroll-story" id="cloture" aria-labelledby="cloture-title">
+      <DitherWaveArt animated={false} />
       <div ref={copyRef} className="sheet accounting-scroll-copy">
         <h2 id="cloture-title">
           <span>Préparez votre clôture.</span>
