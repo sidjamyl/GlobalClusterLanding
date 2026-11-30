@@ -20,6 +20,15 @@ function normalizeHex(value: string) {
   return null;
 }
 
+function prefersWhiteText(hexColor: string) {
+  const channels = [1, 3, 5].map(offset => {
+    const value = parseInt(hexColor.slice(offset, offset + 2), 16) / 255;
+    return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+  });
+  const luminance = channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+  return luminance < .179;
+}
+
 function clearPreviewColor() {
   const html = document.documentElement;
   html.style.removeProperty("--signature-orange");
@@ -43,7 +52,7 @@ export function LandingColorPicker() {
     }
     const html = document.documentElement;
     html.style.setProperty("--signature-orange", next);
-    html.dataset.previewColor = "true";
+    html.dataset.previewColor = prefersWhiteText(next) ? "dark" : "light";
   }
 
   function pick(event: PointerEvent<HTMLDivElement>) {

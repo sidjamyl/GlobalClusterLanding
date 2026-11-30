@@ -44,7 +44,7 @@ export function DitherWaveArt({ animated = true }: { animated?: boolean } = {}) 
             <feFuncA type="linear" slope="60" intercept="0" />
           </feComponentTransfer>
         </filter>
-        <filter id={`${id}-soft`} x="-10%" y="-20%" width="120%" height="160%">
+        <filter id={`${id}-soft`} x="-10%" y="-20%" width="120%" height="160%" colorInterpolationFilters="sRGB">
           <feGaussianBlur stdDeviation="22" />
         </filter>
         <mask id={`${id}-grid`} maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="520">
@@ -61,12 +61,12 @@ export function DitherWaveArt({ animated = true }: { animated?: boolean } = {}) 
           </g>
         </mask>
       </defs>
-      <rect className="dh-wave-top" width="1280" height="200" />
       <g transform="translate(0 100)">
         <rect className="dh-wave-foam dh-wave-tide dh-wave-tide--slow" width="1280" height="520" mask={`url(#${id}-foam-mask)`} />
         <rect className="dh-wave-tide" width="1280" height="520" fill={`url(#${id}-sea)`} mask={`url(#${id}-sea-mask)`} />
         <path className="dh-wave-tide" filter={`url(#${id}-soft)`} fill={`url(#${id}-sea)`} d={SOLID} />
       </g>
+      <rect className="dh-wave-top" width="1280" height="200" />
     </svg>
   );
 }
