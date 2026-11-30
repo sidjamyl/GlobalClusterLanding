@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, SunMoon, X } from "lucide-react";
+import { LandingColorPicker } from "@/components/landing-color-picker";
 import { solutions } from "@/lib/content";
 
 export function Header() {
@@ -146,6 +147,7 @@ export function Header() {
           </Link>
         </nav>
         <div className="theme-control">
+          {pathname === "/" && <LandingColorPicker />}
           <SunMoon size={17} aria-hidden="true" />
           <select
             ref={themeSelect}

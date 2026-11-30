@@ -368,3 +368,82 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
     box-shadow: 0 8px 24px #49271c52;
   }
 }
+
+:root[data-preview-color] {
+  --cta-accent: color-mix(in srgb, var(--signature-orange) 28%, #211712);
+  --wave-deep: color-mix(in srgb, var(--signature-orange) 29%, #211712);
+}
+.landing-color-trigger {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 40px;
+  border-radius: 9px;
+  background: transparent;
+}
+.landing-color-trigger span {
+  width: 19px;
+  height: 19px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.landing-color-panel {
+  position: fixed;
+  inset: calc(var(--wave-header-height) + 6px) var(--edge) auto auto;
+  width: min(275px, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100svh - var(--wave-header-height) - 16px);
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 32px #23181045;
+}
+.landing-color-wheel {
+  position: relative;
+  width: min(100%, 176px);
+  aspect-ratio: 1;
+  margin: 16px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, #fff, #fff0),
+    conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  cursor: crosshair;
+  touch-action: none;
+}
+.landing-color-wheel span {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #222;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.landing-color-actions {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  font-size: 12px;
+}
+.landing-color-actions label { flex: 1; min-width: 0; }
+.landing-color-actions input,
+.landing-color-actions button {
+  min-height: 36px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 5px 9px;
+}
+.landing-color-actions input { display: block; width: 100%; margin-block-start: 3px; }
+@media (max-width: 380px) {
+  .site-header--wave .header-inner { gap: 6px; }
+  .site-header--wave .header-inner .brand { font-size: 18px; }
+  .site-header--wave .header-inner .brand img { width: 24px; height: 24px; }
+  .site-header--wave .theme-control > svg { display: none; }
+  .site-header--wave .theme-control select { width: 52px; }
+  .landing-color-trigger { width: 25px; }
+}
