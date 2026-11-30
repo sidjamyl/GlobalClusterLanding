@@ -13,6 +13,13 @@ function colorFromWheel(hue: number, saturation: number) {
   }).join("").toUpperCase();
 }
 
+function normalizeHex(value: string) {
+  const digits = value.trim().replace(/^#/, "");
+  if (/^[0-9a-f]{6}$/i.test(digits)) return "#" + digits.toUpperCase();
+  if (/^[0-9a-f]{3}$/i.test(digits)) return "#" + [...digits.toUpperCase()].map(char => char + char).join("");
+  return null;
+}
+
 function clearPreviewColor() {
   const html = document.documentElement;
   html.style.removeProperty("--signature-orange");
@@ -22,6 +29,7 @@ function clearPreviewColor() {
 export function LandingColorPicker() {
   const [color, setColor] = useState(defaultColor);
   const [hex, setHex] = useState(defaultColor);
+  const [invalidHex, setInvalidHex] = useState(false);
   const [marker, setMarker] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => clearPreviewColor, []);
@@ -50,6 +58,7 @@ export function LandingColorPicker() {
 
     setMarker({ x: 50 + x * 50 / divisor, y: 50 + y * 50 / divisor });
     setHex(next);
+    setInvalidHex(false);
     applyColor(next);
   }
 
@@ -79,24 +88,38 @@ export function LandingColorPicker() {
             Code hexadécimal
             <input
               type="text"
-              maxLength={7}
               value={hex}
+              placeholder="#FF6347"
+              aria-invalid={invalidHex}
+              aria-describedby={invalidHex ? "landing-color-hex-error" : undefined}
+              onFocus={event => event.currentTarget.select()}
               onChange={event => {
                 const value = event.target.value;
+                const normalized = normalizeHex(value);
                 setHex(value);
-                if (/^#[\da-f]{6}$/i.test(value)) {
+                setInvalidHex(false);
+                if (normalized) {
                   setMarker(null);
-                  applyColor(value);
+                  applyColor(normalized);
                 }
               }}
-              onBlur={() => setHex(color)}
+              onBlur={() => {
+                const normalized = normalizeHex(hex);
+                if (normalized) setHex(normalized);
+                else setInvalidHex(true);
+              }}
+              onKeyDown={event => {
+                if (event.key === "Enter") event.currentTarget.blur();
+              }}
               spellCheck={false}
               autoComplete="off"
             />
+            {invalidHex && <span id="landing-color-hex-error" role="status">Saisis 3 ou 6 chiffres hexadécimaux.</span>}
           </label>
           <button type="button" onClick={() => {
             setMarker(null);
             setHex(defaultColor);
+            setInvalidHex(false);
             applyColor(defaultColor);
           }}>Réinitialiser</button>
         </div>
