@@ -2,7 +2,7 @@
 
 // Adapted from https://designs.here/designs/app-hub/
 import { useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { ClusterSymbol } from "./cluster-symbol";
 
 /* The marks are from Simple Icons. Any svg that takes the text colour works. */
 const defaults = [
@@ -60,7 +60,8 @@ function wires(map: HTMLDivElement) {
   });
 }
 
-export function AppHub({ name = "designs.here", logo = "/blocks/dock-designs.svg", apps = defaults }) {
+export function AppHub() {
+  const apps = defaults;
   const map = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<string[]>([]);
   const [on, setOn] = useState(-1);
@@ -84,9 +85,9 @@ export function AppHub({ name = "designs.here", logo = "/blocks/dock-designs.svg
         </svg>
         <div className="dh-hub-core">
           <span className="dh-hub-logo">
-            <Image src={logo} alt="" width={120} height={120} unoptimized />
+            <ClusterSymbol />
           </span>
-          <strong>{name}</strong>
+          <strong>Global Cluster</strong>
         </div>
         <ul className="dh-hub-apps">
           {apps.map((app, i) => (

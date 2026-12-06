@@ -2,8 +2,7 @@
   --dh-hub-glow: var(--dh-accent, #2563ff);
   --dh-hub-ease: cubic-bezier(0.23, 1, 0.32, 1);
   container-type: inline-size;
-  background: #281a17;
-  border-radius: 20px;
+
   overflow: hidden;
   color: #fff;
   font-family: inherit;
@@ -18,7 +17,7 @@
 /* Everything is sized from one tile, and the tile from the block's width, so the whole
    map scales as one piece. Tiles sit one tile apart, across and down. */
 .dh-hub-map {
-  --dh-hub-size: clamp(42px, 15cqw, 84px);
+  --dh-hub-size: clamp(38px, 14.3cqw, 88px);
   position: relative;
   display: grid;
   justify-items: center;
@@ -112,12 +111,13 @@
   content: "";
 
 }
-.dh-hub-logo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
+.dh-hub-logo {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #393637, #191719 75%);
 }
+.dh-hub-logo svg { width: 76%; height: auto; }
 .dh-hub-logo::after {
   position: absolute;
   inset: 0;

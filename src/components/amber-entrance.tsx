@@ -1,75 +1,66 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { Flip } from "gsap/Flip";
-
-const nodes = [
-  [61, 81, 11], [86, 55, 8], [52, 37, 8], [28, 67, 7],
-  [44, 107, 6], [87, 99, 9], [127, 88, 11], [127, 46, 8],
-  [101, 26, 6], [154, 61, 4], [174, 44, 7], [173, 89, 5], [149, 107, 7],
-] as const;
-const connections = [
-  [0, 1, .06], [1, 2, .22], [1, 8, .22], [0, 3, .24], [0, 4, .27],
-  [0, 5, .31], [8, 7, .39], [1, 6, .39], [5, 6, .48], [7, 6, .53],
-  [7, 9, .55], [6, 12, .59], [9, 10, .70], [9, 11, .70],
-] as const;
+import { ClusterSymbol } from "./cluster-symbol";
 
 export function AmberEntrance() {
-  const logo = useRef<SVGSVGElement>(null);
-  const maskId = useId();
+  const slot = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
-    const symbol = logo.current;
-    const hero = symbol?.closest(".landing-hero");
-    if (!symbol || !hero || window.scrollY > 24) return;
+    const anchor = slot.current;
+    const hero = anchor?.closest<HTMLElement>(".landing-hero");
+    if (!anchor || !hero) return;
+    hero.dataset.entranceReady = "";
+    if (window.scrollY > 24 || location.hash) return;
 
-    gsap.registerPlugin(DrawSVGPlugin, Flip);
+    gsap.registerPlugin(DrawSVGPlugin);
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const paths = symbol.querySelectorAll("path");
-      const dots = symbol.querySelectorAll("circle");
-      const copy = hero.querySelectorAll("[data-hero-reveal]");
-      gsap.set(paths, { drawSVG: "0%" });
-      gsap.set(dots, { opacity: 0 });
-      gsap.set(copy, { opacity: 0 });
-      symbol.classList.add("hero-symbol-intro");
-
-      const timeline = gsap.timeline();
-      timeline.to(dots[0], { opacity: 1, duration: .12 }, 0);
-      connections.forEach(([, target, start], index) => {
-        timeline.to(paths[index], { drawSVG: "100%", duration: .16, ease: "power1.inOut" }, start);
-        timeline.to(dots[target], { opacity: 1, duration: .09 }, start + .14);
+      const symbol = anchor.querySelector<HTMLElement>(".hero-symbol")!;
+      const box = anchor.getBoundingClientRect();
+      // Keep the first junction under the same point as the vector contracts into the title.
+      const originX = (61 - 20) / 162;
+      const originY = (81 - 18) / 98;
+      const scale = Math.min(innerWidth * .54, innerHeight * .54, 390) / box.width;
+      hero.dataset.drawing = "";
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => { delete hero.dataset.drawing; } });
+      tl.set(symbol, {
+        transformOrigin: `${originX * 100}% ${originY * 100}%`,
+        scale, x: innerWidth / 2 - box.left - box.width * originX,
+        y: innerHeight / 2 - box.top - box.height * originY,
       });
-      // Flip moves the same symbol from its viewport position into the headline.
-      timeline.add(() => {
-        const state = Flip.getState(symbol);
-        symbol.classList.remove("hero-symbol-intro");
-        Flip.from(state, { duration: .48, scale: true, ease: "power3.inOut" });
-      }, .92);
-      timeline.to(copy, { opacity: 1, duration: .42, clearProps: "opacity" }, .98);
+      const seed = symbol.querySelector("circle")!;
+      tl.from(seed, { attr: { r: 1.8 }, duration: .27 }, 0);
+      for (let depth = 0; depth <= 4; depth++) {
+        const start = .18 + depth * .145;
+        tl.from(symbol.querySelectorAll(`path[data-depth="${depth}"]`),
+          { drawSVG: "0%", duration: .22, ease: "power1.inOut" }, start);
+        tl.from(symbol.querySelectorAll(`circle[data-depth="${depth}"]`),
+          { attr: { r: 0 }, duration: .18 }, start + .16);
+      }
+      tl.to(symbol, { x: 0, y: 0, scale: 1, duration: .83, ease: "power3.inOut", clearProps: "transform,transformOrigin" }, 1.1)
+        .from(hero.querySelectorAll(".hero-word"), { yPercent: 105, duration: .72, stagger: .055 }, 1.37)
+        .from(hero.querySelectorAll("[data-hero-reveal]"), { opacity: 0, y: 12, duration: .55, stagger: .08 }, 1.54)
+        .from(hero.querySelector(".hero-tide"), { yPercent: 60, opacity: 0, duration: 1 }, 1.06);
+
+      const finish = () => tl.progress(1);
+      const onScroll = () => { if (window.scrollY > 24) finish(); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", finish);
+      hero.addEventListener("focusin", finish);
       return () => {
-        Flip.killFlipsOf(symbol);
-        symbol.classList.remove("hero-symbol-intro");
+        delete hero.dataset.drawing;
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", finish);
+        hero.removeEventListener("focusin", finish);
       };
-    }, hero);
+    });
     return () => media.revert();
   }, []);
 
-  return (
-    <span className="hero-symbol-slot" aria-hidden="true">
-      <svg ref={logo} className="hero-symbol" viewBox="21 19 161 97">
-        <defs>
-          <mask id={maskId}>
-            {connections.map(([from, to], index) => (
-              <path key={index} d={`M${nodes[from][0]} ${nodes[from][1]}L${nodes[to][0]} ${nodes[to][1]}`} stroke="white" strokeWidth="9" strokeLinecap="round" />
-            ))}
-            {nodes.map(([cx, cy, r]) => <circle key={cx + ":" + cy} cx={cx} cy={cy} r={r + 2} fill="white" />)}
-          </mask>
-        </defs>
-        <image href="/wp-content/uploads/2022/12/logo_globalcluster.png" width="200" height="200" mask={`url(#${maskId})`} />
-      </svg>
-    </span>
-  );
+  return <span className="hero-symbol-slot" ref={slot} aria-hidden="true">
+    <span className="hero-symbol"><ClusterSymbol /></span>
+  </span>;
 }

@@ -31,9 +31,9 @@ const apps=[
 export default function Home(){
  return <div className="amber-home">
   <section className="landing-hero" aria-labelledby="amber-title">
-    <DitherWaveArt />
+    <div className="hero-tide" aria-hidden="true" />
     <div className="sheet hero-copy">
-    <div><h1 id="amber-title"><span data-hero-reveal>Vos sociétés.</span><br/><span className="hero-inline-line"><span data-hero-reveal>Une</span>{" "}<AmberEntrance />{" "}<span data-hero-reveal>seule vue.</span></span></h1>
+    <div><h1 id="amber-title"><span className="hero-word-mask"><span className="hero-word">Vos sociétés.</span></span><br/><span className="hero-inline-line"><span className="hero-word-mask"><span className="hero-word">Une</span></span>{" "}<AmberEntrance />{" "}<span className="hero-word-mask"><span className="hero-word">seule vue.</span></span></span></h1>
     <p data-hero-reveal>De la facture au bilan, retrouvez vos comptes,<br className="desktop-break"/> vos équipes et vos actifs dans Global Cluster.</p></div><div data-hero-reveal><DemoForm/></div>
   </div></section>
   <AmberApps />
