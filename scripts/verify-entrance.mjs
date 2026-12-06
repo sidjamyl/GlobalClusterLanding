@@ -50,7 +50,16 @@ try {
     await page.locator(".dh-hub").scrollIntoViewIfNeeded();
     await page.waitForSelector(".dh-hub-wire");
     assert.equal(await page.locator(".dh-hub-wire").count(), 6);
-    await page.waitForFunction(() => !document.querySelector(".hub-char"));
+    const card = page.locator(".amber-apps-copy");
+    assert.equal(await card.count(), 1);
+    assert.equal(await card.locator(".card-tide").count(), 1);
+    assert.equal(await card.locator("h2").textContent(), "De la vente à la paie.");
+    assert.doesNotMatch(await card.innerText(), /GC Suite|GC Connect|GC Payroll/);
+    await card.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const copy = document.querySelector(".amber-apps-copy p");
+      return getComputedStyle(copy).opacity === "1";
+    });
     await page.locator(".demo-logo-strip").scrollIntoViewIfNeeded();
     assert.ok((await page.locator(".demo-logo-strip").boundingBox()).width >= width - 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

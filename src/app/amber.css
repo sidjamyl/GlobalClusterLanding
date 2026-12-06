@@ -558,8 +558,30 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   gap: clamp(20px, 5vw, 88px);
   padding-block: clamp(50px, 9svh, 108px);
 }
+.amber-apps-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(310px, 33vw, 486px);
+  padding: clamp(105px, 12vw, 178px) clamp(22px, 3.2vw, 48px) clamp(24px, 3.4vw, 52px);
+  background: #191719;
+  border: 1px solid #47403e;
+  border-radius: 20px;
+}
+.card-tide {
+  position: absolute;
+  z-index: -1;
+  inset: -8% -18% auto;
+  height: 48%;
+  background: linear-gradient(100deg, var(--signature-orange), color-mix(in srgb, var(--signature-orange) 75%, #ffbf85), var(--signature-orange));
+  mask: url("/assets/dither-tide.png") center / 100% 100% no-repeat;
+}
+.amber-apps-copy .hero-word-mask { display: block; }
 .amber-home .amber-apps-copy h2 {
-  font: 490 clamp(46px, 6.7vw, 108px)/1.01 var(--font-geist), system-ui, sans-serif;
+  font: 490 clamp(36px, 4.9vw, 76px)/1.01 var(--font-geist), system-ui, sans-serif;
   letter-spacing: -.065em;
   color: #faf8f4;
 }
@@ -576,7 +598,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 .amber-apps[data-hub-entered] .dh-hub-logo::before { animation: dh-hub-breathe 5s ease-in-out infinite; }
 @media (max-width: 849px) {
   .amber-apps .amber-apps-layout { gap: 42px; }
-  .amber-home .amber-apps-copy h2 { font-size: clamp(46px, 10.5vw, 68px); }
+  .amber-home .amber-apps-copy h2 { font-size: clamp(36px, 9.5vw, 60px); }
   .amber-home .amber-apps-copy p { margin-block-start: 16px; }
   .amber-home .landing-hero h1 { font-size: clamp(34px, 10.1vw, 75px); }
   .landing-hero .hero-copy > [data-hero-reveal] { width: min(100%, 390px); }
