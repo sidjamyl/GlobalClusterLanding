@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/site";
 import "./globals.css";
 import "./amber.css";
+import "./app-hub.css";
 const geist = localFont({
   src: "../../public/fonts/geist-latin-wght-normal.woff2",
   variable: "--font-geist",

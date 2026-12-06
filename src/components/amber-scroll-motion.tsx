@@ -74,7 +74,7 @@ export function DemoLogoStrip() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="sheet demo-logo-strip" aria-labelledby="demo-logos-title">
+    <section ref={sectionRef} className="demo-logo-strip" aria-labelledby="demo-logos-title">
       <div className="demo-logo-heading">
         <p id="demo-logos-title">Logos de démonstration</p>
         <button

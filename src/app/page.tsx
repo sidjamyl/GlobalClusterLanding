@@ -1,10 +1,12 @@
+import { AmberApps } from "@/components/amber-apps";
+import { AmberEntrance } from "@/components/amber-entrance";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Landmark, UsersRound, Warehouse } from "lucide-react";
 import { DitherWaveArt } from "@/components/dither-wave-art";
 import { AssetGlobe } from "@/components/asset-globe";
 import { DocumentFlow, Staves } from "@/components/amber-art";
-import { DemoForm, LedgerStage, MotionSection } from "@/components/amber-motion";
+import { DemoForm, MotionSection } from "@/components/amber-motion";
 import { AccountingFocusPassage, AccountingScrollStory, DemoLogoStrip } from "@/components/amber-scroll-motion";
 
 export const metadata: Metadata = {
@@ -29,11 +31,12 @@ const apps=[
 export default function Home(){
  return <div className="amber-home">
   <section className="landing-hero" aria-labelledby="amber-title">
-    <DitherWaveArt invoice />
+    <DitherWaveArt />
     <div className="sheet hero-copy">
-    <div><h1 id="amber-title">Vos sociétés.<br/><span>Une seule vue.</span></h1>
-    <p>De la facture au bilan, retrouvez vos comptes,<br className="desktop-break"/> vos équipes et vos actifs dans Global Cluster.</p></div><DemoForm/>
-  </div><LedgerStage/></section>
+    <div><h1 id="amber-title"><span data-hero-reveal>Vos sociétés.</span><br/><span className="hero-inline-line"><span data-hero-reveal>Une</span>{" "}<AmberEntrance />{" "}<span data-hero-reveal>seule vue.</span></span></h1>
+    <p data-hero-reveal>De la facture au bilan, retrouvez vos comptes,<br className="desktop-break"/> vos équipes et vos actifs dans Global Cluster.</p></div><div data-hero-reveal><DemoForm/></div>
+  </div></section>
+  <AmberApps />
   <DemoLogoStrip />
   <MotionSection className="sheet gestures"><h2>Chaque société a ses comptes.<br/><span>Gardez le fil de chacun.</span></h2>
     <div className="gesture-row">{gestures.map(([title,copy],i)=><article key={title}><Staves variant={i}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
