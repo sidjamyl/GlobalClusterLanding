@@ -61,6 +61,15 @@ try {
       return getComputedStyle(copy).opacity === "1";
     });
     await page.locator(".demo-logo-strip").scrollIntoViewIfNeeded();
+    const logos = page.locator(".demo-logo-strip img");
+    assert.equal(await logos.count(), 16);
+    await page.waitForFunction(() => [...document.querySelectorAll(".demo-logo-strip img")].every(img => img.naturalWidth > 0));
+    if (reducedMotion !== "reduce") {
+      const pause = page.locator(".demo-logo-toggle");
+      await pause.click();
+      assert.equal(await pause.getAttribute("aria-pressed"), "true");
+      await pause.click();
+    }
     assert.ok((await page.locator(".demo-logo-strip").boundingBox()).width >= width - 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     for (const selector of [".landing-night", ".accounting-scroll-story", ".site-footer"]) {

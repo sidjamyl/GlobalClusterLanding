@@ -608,8 +608,9 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   .hero-tide::before, .amber-apps-crest::before { min-width: 650px; }
 }
 .demo-logo-strip { width: 100%; margin-inline: 0; padding-inline: var(--edge); }
-.demo-logo-strip ul { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.demo-logo-strip ul { width: 100%; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 @media (max-width: 849px) {
+  .demo-logo-strip ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .amber-apps { min-height: auto; }
   .amber-apps-layout { grid-template-columns: 1fr; }
   .amber-apps .dh-hub { width: min(100%, 550px); justify-self: center; }

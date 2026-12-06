@@ -12,6 +12,9 @@ const demoLogoPairs = [
   [["Slack", "slack", 512, 130], ["Figma", "figma", 256, 384]],
   [["Notion", "notion", 512, 178], ["Adobe", "adobe", 512, 134]],
   [["Stripe", "stripe", 512, 214], ["Atlassian", "atlassian", 256, 256]],
+  [["Linear", "linear", 24, 24], ["Trello", "trello", 24, 24]],
+  [["GitLab", "gitlab", 24, 24], ["Asana", "asana", 24, 24]],
+  [["Vercel", "vercel", 24, 24], ["Zoom", "zoom", 24, 24]],
 ] as const;
 
 const allowMotion = "(prefers-reduced-motion: no-preference)";
@@ -36,19 +39,19 @@ export function DemoLogoStrip() {
         const [primary, alternate] = slot.querySelectorAll("img");
         const axis = index % 2 === 0 ? "xPercent" : "yPercent";
         const offset = index % 4 < 2 ? 115 : -115;
-        const start = 2.1 + index * .105;
+        const start = 1 + index * .055;
         const swap = (leaving: HTMLImageElement, entering: HTMLImageElement, time: number, distance: number) => {
-          const exitDuration = .28;
+          const exitDuration = .18;
           timeline.to(leaving, { [axis]: distance, autoAlpha: 0, duration: exitDuration, ease: "power2.in" }, time);
           timeline.fromTo(entering,
             { [axis]: -distance, autoAlpha: 0 },
-            { [axis]: 0, autoAlpha: 1, duration: .48, ease: "power3.out", immediateRender: false },
+            { [axis]: 0, autoAlpha: 1, duration: .32, ease: "power3.out", immediateRender: false },
             time + exitDuration,
           );
         };
 
         swap(primary, alternate, start, offset);
-        swap(alternate, primary, start + 2.8, -offset);
+        swap(alternate, primary, start + 1.65, -offset);
       });
 
       const update = () => { timeline.paused(pausedByUser.current || !inView); };
