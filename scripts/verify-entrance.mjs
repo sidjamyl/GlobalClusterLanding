@@ -16,10 +16,26 @@ try {
       try { await route.fulfill({ path: file }); }
       catch { await route.fulfill({ status: 404 }); }
     });
+    if (reducedMotion !== "reduce") await page.addInitScript(() => {
+      window.centeringError = Infinity;
+      function measure() {
+        const mark = document.querySelector(".landing-hero[data-drawing] .hero-symbol");
+        const box = mark?.getBoundingClientRect();
+        if (box && box.width > Math.min(innerWidth * .54, innerHeight * .54, 390) * .99) {
+          window.centeringError = Math.min(window.centeringError, Math.hypot(
+            box.x + box.width / 2 - document.documentElement.clientWidth / 2,
+            box.y + box.height / 2 - innerHeight / 2,
+          ));
+        }
+        if (!document.querySelector(".landing-hero[data-entrance-ready]:not([data-drawing])")) requestAnimationFrame(measure);
+      }
+      requestAnimationFrame(measure);
+    });
     await page.goto("https://landing.test/");
     const hero = page.locator(".landing-hero");
     await page.waitForSelector(".landing-hero[data-entrance-ready]");
     await page.waitForSelector(".landing-hero:not([data-drawing])");
+    if (reducedMotion !== "reduce") assert.ok(await page.evaluate(() => window.centeringError < 2), "large logo centered");
     const symbol = await hero.locator(".hero-symbol").boundingBox();
     assert.equal(await hero.locator("svg g[stroke]").evaluate(el => getComputedStyle(el).stroke), "rgb(17, 17, 17)");
     assert.ok((await hero.locator(".hero-tide").boundingBox()).y >= height * .60);
@@ -38,6 +54,11 @@ try {
     await page.locator(".demo-logo-strip").scrollIntoViewIfNeeded();
     assert.ok((await page.locator(".demo-logo-strip").boundingBox()).width >= width - 1);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    for (const selector of [".landing-night", ".accounting-scroll-story", ".site-footer"]) {
+      assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).backgroundColor), "rgb(12, 12, 16)");
+    }
+    await page.locator(".site-footer").scrollIntoViewIfNeeded();
+    assert.ok(await page.locator(".site-footer").isVisible());
     assert.deepEqual(errors, []);
     console.log(width, reducedMotion, "OK");
     await page.close();

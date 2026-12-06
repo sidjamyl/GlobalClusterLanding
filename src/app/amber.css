@@ -69,16 +69,6 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   line-height: 1.35;
   letter-spacing: -.047em;
 }
-.focus-passage[data-scroll-focus]::after {
-  content: "";
-  display: block;
-  block-size: clamp(300px, 58svh, 560px);
-}
-.focus-passage[data-scroll-focus] .focus-passage-stage {
-  position: sticky;
-  inset-block-start: 0;
-  min-block-size: 100svh;
-}
 .focus-passage span { display: block; }
 .focus-passage + .features { padding-top: 0; }
 
@@ -108,7 +98,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   object-fit: contain;
   filter: grayscale(1);
 }
-:root[data-theme=dark] .demo-logo-strip img {
+.landing-night .demo-logo-strip img {
   filter: grayscale(1) invert(1);
 }
 @media (max-width: 620px) {
@@ -542,7 +532,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 }
 @keyframes hero-await { from { opacity: 0; } to { opacity: 1; } }
 .amber-apps {
-  --panel-night: #0c0c10;
+
   position: relative;
   isolation: isolate;
   display: grid;
@@ -557,7 +547,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   position: absolute;
   inset: calc(var(--crest-height) - 1px) 0 0;
   z-index: -1;
-  background: linear-gradient(var(--panel-night), transparent 36%), linear-gradient(#09090de8, #09090ded), var(--panel-night) url('/assets/hub-night.jpg') center / cover no-repeat;
+  background: linear-gradient(var(--panel-night), transparent 36% 68%, var(--panel-night)), linear-gradient(#09090de8, #09090ded), var(--panel-night) url('/assets/hub-night.jpg') center / cover no-repeat;
 }
 .amber-apps-crest { top: 0; height: var(--crest-height); }
 .amber-apps-crest::before { background: var(--panel-night); }
@@ -605,3 +595,20 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 .demo-logo-strip li { width: 100%; justify-items: center; }
 .demo-logo-strip img { max-width: 100%; }
 .amber-home .dh-hub-apps p { color: inherit; font-size: inherit; }
+
+body:has(.amber-home) { --panel-night: #0c0c10; }
+.landing-night, main:has(.amber-home) + .site-footer {
+  --paper: var(--panel-night);
+  --ink: #faf8f4;
+  --soft: #bebaba;
+  --rule: #37373b;
+  --muted: var(--soft);
+  --border: var(--rule);
+  --primary: #ff977e;
+  --cta-raised: #242428;
+  --cta-ink: var(--ink);
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--paper);
+}
+.landing-night { display: flow-root; position: relative; }

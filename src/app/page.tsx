@@ -37,6 +37,7 @@ export default function Home(){
     <p data-hero-reveal>De la facture au bilan, retrouvez vos comptes,<br className="desktop-break"/> vos équipes et vos actifs dans Global Cluster.</p></div><div data-hero-reveal><DemoForm/></div>
   </div></section>
   <AmberApps />
+  <div className="landing-night">
   <DemoLogoStrip />
   <MotionSection className="sheet gestures"><h2>Chaque société a ses comptes.<br/><span>Gardez le fil de chacun.</span></h2>
     <div className="gesture-row">{gestures.map(([title,copy],i)=><article key={title}><Staves variant={i}/><h3>{title}</h3><p>{copy}</p></article>)}</div>
@@ -58,5 +59,6 @@ export default function Home(){
   <AccountingScrollStory />
   <section className="sheet app-index"><h2>Les applications<br/><span>de Global Cluster.</span></h2><div>{apps.map(([name,detail,href])=><Link key={name} href={href}><strong>{name}</strong><span>{detail}</span><ArrowUpRight size={19}/></Link>)}</div></section>
   <section className="sheet final-demo"><h2>Parlons de <span>votre gestion.</span></h2><DemoForm/></section>
+  </div>
  </div>
 }

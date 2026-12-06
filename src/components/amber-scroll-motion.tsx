@@ -126,14 +126,13 @@ export function AccountingFocusPassage() {
       const sharp = { opacity: 1, filter: "blur(0px)" };
       const blurred = { opacity: .3, filter: "blur(1.6px)" };
 
-      section.dataset.scrollFocus = "true";
       gsap.set([second, third], { ...blurred });
       gsap.timeline({
         defaults: { duration: 1, ease: "sine.inOut" },
         scrollTrigger: {
           trigger: section,
-          start: "top top",
-          end: () => `+=${section.offsetHeight - stage.offsetHeight}`,
+          start: "top 75%",
+          end: "bottom 40%",
           scrub: true,
         },
       })
@@ -142,7 +141,6 @@ export function AccountingFocusPassage() {
         .to(second, { ...blurred }, 1)
         .to(third, { ...sharp }, 1);
 
-      return () => { delete section.dataset.scrollFocus; };
     }, stage);
 
     return () => media.revert();
@@ -173,16 +171,10 @@ export function AccountingScrollStory() {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add(allowMotion, () => {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "center center",
-          end: () => `+=${gsap.utils.clamp(340, 800, window.innerWidth * .53)}`,
-          pin: true,
-          scrub: .35,
-          invalidateOnRefresh: true,
-        },
-      }).to(copy, { x: () => window.innerWidth, duration: 1, ease: "none" }, .18);
+      gsap.from(copy, {
+        yPercent: 28, ease: "none",
+        scrollTrigger: { trigger: section, start: "top bottom", end: "center center", scrub: true },
+      });
     }, section);
 
     return () => media.revert();
