@@ -50,16 +50,13 @@ try {
     await page.locator(".dh-hub").scrollIntoViewIfNeeded();
     await page.waitForSelector(".dh-hub-wire");
     assert.equal(await page.locator(".dh-hub-wire").count(), 6);
-    const card = page.locator(".amber-apps-copy");
-    assert.equal(await card.count(), 1);
-    assert.equal(await card.locator(".card-tide").count(), 1);
-    assert.equal(await card.locator("h2").textContent(), "De la vente à la paie.");
-    assert.doesNotMatch(await card.innerText(), /GC Suite|GC Connect|GC Payroll/);
-    await card.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => {
-      const copy = document.querySelector(".amber-apps-copy p");
-      return getComputedStyle(copy).opacity === "1";
-    });
+    const journey = page.locator(".amber-apps-copy");
+    assert.equal(await journey.locator("h2").textContent(), "Du devis à la facture.");
+    assert.deepEqual(await journey.locator("li").allTextContents(), ["Chiffrer un devis", "Enregistrer la commande", "Facturer le client"]);
+    assert.equal(await page.locator(".amber-apps-crest, .card-tide").count(), 0);
+    await journey.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => [...document.querySelectorAll(".sale-label")].every(el =>
+      Math.abs(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top) < 1));
     await page.locator(".demo-logo-strip").scrollIntoViewIfNeeded();
     const logos = page.locator(".demo-logo-strip img");
     assert.equal(await logos.count(), 16);
