@@ -51,27 +51,18 @@ try {
     await page.waitForSelector(".dh-hub-wire");
     assert.equal(await page.locator(".dh-hub-wire").count(), 6);
     const journey = page.locator(".amber-apps-copy");
-    assert.equal(await journey.locator("h2").textContent(), "Du devis à la facture.");
-    assert.deepEqual(await journey.locator("li").allTextContents(), ["Chiffrer un devis", "Enregistrer la commande", "Facturer le client"]);
-    assert.equal(await page.locator(".amber-apps-crest, .card-tide").count(), 0);
-    await journey.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll(".sale-label")].every(el =>
-      Math.abs(el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top) < 1));
-    await page.locator(".demo-logo-strip").scrollIntoViewIfNeeded();
-    const logos = page.locator(".demo-logo-strip img");
-    assert.equal(await logos.count(), 16);
-    await page.waitForFunction(() => [...document.querySelectorAll(".demo-logo-strip img")].every(img => img.naturalWidth > 0));
+    assert.equal(await journey.locator("h2").textContent(), "Du devis au bilan.");
+    assert.equal(await journey.locator("li").count(), 7);
+    await page.locator(".customer-band").scrollIntoViewIfNeeded();
+    assert.equal(await page.locator(".client-track ul").first().locator("img").count(), 7);
     if (reducedMotion !== "reduce") {
-      const pause = page.locator(".demo-logo-toggle");
-      await pause.click();
-      assert.equal(await pause.getAttribute("aria-pressed"), "true");
-      await pause.click();
+      const pause = page.getByRole("checkbox", { name: /pause le défilement/ });
+      await pause.check();
+      assert.equal(await page.locator(".client-track").evaluate(el => getComputedStyle(el).animationPlayState), "paused");
     }
-    assert.ok((await page.locator(".demo-logo-strip").boundingBox()).width >= width - 1);
+    await page.locator(".sale-ruler").getByRole("button", { name: /Livraison/ }).click();
+    assert.equal(await page.locator(".plate-caption h3").textContent(), "Suivre les articles livrés.");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    for (const selector of [".landing-night", ".accounting-scroll-story", ".site-footer"]) {
-      assert.equal(await page.locator(selector).evaluate(el => getComputedStyle(el).backgroundColor), "rgb(12, 12, 16)");
-    }
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
     assert.ok(await page.locator(".site-footer").isVisible());
     assert.deepEqual(errors, []);
