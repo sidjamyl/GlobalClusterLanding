@@ -4,11 +4,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, SunMoon, X } from "lucide-react";
+import { ClusterSymbol } from "./cluster-symbol";
 import { LandingColorPicker } from "@/components/landing-color-picker";
 import { solutions } from "@/lib/content";
 
+const destinations = [
+  ["suite", "GC Suite", "Ventes et comptabilité"],
+  ["connect", "GC Connect", "Traitement des factures"],
+  ["assets", "GC Assets", "Immobilisations"],
+  ["tax", "GC Tax Reporting", "États financiers"],
+  ["payroll", "GC Payroll", "Paie et RH"],
+  ["atelier", "Gestion PR", "Pièces de rechange"],
+];
+
 export function Header() {
   const pathname = usePathname();
+  const [byRole, setByRole] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const themeSelect = useRef<HTMLSelectElement>(null);
@@ -77,7 +88,11 @@ export function Header() {
     </Link>
   );
   return (
-    <header className={pathname === "/" ? "site-header site-header--wave" : "site-header"}>
+    <header
+      className={
+        pathname === "/" ? "site-header site-header--wave" : "site-header"
+      }
+    >
       <div className="header-inner">
         <Link
           href="/"
@@ -85,13 +100,17 @@ export function Header() {
           aria-label="GlobalCluster — Accueil"
           onClick={closeMenus}
         >
-          <Image
-            src="/wp-content/uploads/2022/12/logo_globalcluster.png"
-            alt="GlobalCluster"
-            width={92}
-            height={82}
-            priority
-          />
+          {pathname === "/" ? (
+            <ClusterSymbol />
+          ) : (
+            <Image
+              src="/wp-content/uploads/2022/12/logo_globalcluster.png"
+              alt="GlobalCluster"
+              width={92}
+              height={82}
+              priority
+            />
+          )}
           <span>Global Cluster</span>
         </Link>
         <button
@@ -117,22 +136,54 @@ export function Header() {
             >
               Solutions <ChevronDown size={15} />
             </summary>
-            <div className="solutions-dropdown">
-              <Link href="/applications" onClick={closeMenus}><span>Explorer les applications</span><small>Démonstrations interactives</small></Link>
-              {solutions.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={"/solutions/" + s.slug}
-                  onClick={closeMenus}
-                  aria-current={
-                    pathname === "/solutions/" + s.slug ? "page" : undefined
-                  }
+            {pathname === "/" ? (
+              <div className="solutions-dropdown app-dropdown">
+                <div
+                  className="switcher"
+                  role="group"
+                  aria-label="Explorer les solutions"
                 >
-                  <span>{s.name}</span>
-                  <small>{s.audience}</small>
+                  <button
+                    onClick={() => setByRole(false)}
+                    aria-pressed={!byRole}
+                  >
+                    Applications
+                  </button>
+                  <button onClick={() => setByRole(true)} aria-pressed={byRole}>
+                    Par métier
+                  </button>
+                </div>
+                {destinations.map(([id, name, role]) => (
+                  <a href={"#" + id} onClick={closeMenus} key={id}>
+                    {byRole ? role : name}
+                    <ArrowUpRight size={14} />
+                  </a>
+                ))}
+                <Link href="/applications" onClick={closeMenus}>
+                  Toutes les démos
                 </Link>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="solutions-dropdown">
+                <Link href="/applications" onClick={closeMenus}>
+                  <span>Explorer les applications</span>
+                  <small>Démonstrations interactives</small>
+                </Link>
+                {solutions.map((s) => (
+                  <Link
+                    key={s.slug}
+                    href={"/solutions/" + s.slug}
+                    onClick={closeMenus}
+                    aria-current={
+                      pathname === "/solutions/" + s.slug ? "page" : undefined
+                    }
+                  >
+                    <span>{s.name}</span>
+                    <small>{s.audience}</small>
+                  </Link>
+                ))}
+              </div>
+            )}
           </details>
           {navLink("/documents", "Documents")}
           {navLink("/guides", "Guides")}

@@ -61,7 +61,7 @@ function wires(map: HTMLDivElement) {
   });
 }
 
-export function AppHub() {
+export function AppHub({highlight=""}:{highlight?:string}) {
   const apps = defaults;
   const map = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<string[]>([]);
@@ -80,7 +80,7 @@ export function AppHub() {
       <div className="dh-hub-map" ref={map}>
         <svg className="dh-hub-wires" aria-hidden="true">
           {paths.map((d, i) => [
-            <path key={"wire" + i} className="dh-hub-wire" pathLength="1" d={d} data-on={i === on ? "" : undefined} />,
+            <path key={"wire" + i} className="dh-hub-wire" pathLength="1" d={d} data-on={i === on || apps[i].id === highlight ? "" : undefined} />,
             <path key={"spark" + i} className="dh-hub-spark" pathLength="1" d={d} style={{ animationDelay: 1.2 + i * 0.55 + "s" }} />,
           ])}
         </svg>
@@ -93,7 +93,7 @@ export function AppHub() {
         <ul className="dh-hub-apps">
           {apps.map((app, i) => (
             <li key={app.name} onPointerEnter={() => setOn(i)} onPointerLeave={() => setOn(-1)}>
-              <a className="dh-hub-tile" href={`#${app.id}`} aria-label={`Découvrir ${app.name}`} onFocus={() => setOn(i)} onBlur={() => setOn(-1)}>
+              <a className="dh-hub-tile" data-lit={app.id===highlight || undefined} href={`#${app.id}`} aria-label={`Découvrir ${app.name}`} onFocus={() => setOn(i)} onBlur={() => setOn(-1)}>
                 <app.Icon strokeWidth={1.45} aria-hidden="true" />
               </a>
               <p>{app.name}</p>

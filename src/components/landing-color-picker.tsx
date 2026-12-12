@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type PointerEvent } from "react";
 
-const defaultColor = "#FF6347";
+const defaultColor = "#FF5219";
 const popoverId = "landing-color-picker";
 
 function colorFromWheel(hue: number, saturation: number) {
@@ -98,7 +98,7 @@ export function LandingColorPicker() {
             <input
               type="text"
               value={hex}
-              placeholder="#FF6347"
+              placeholder="#FF5219"
               aria-invalid={invalidHex}
               aria-describedby={invalidHex ? "landing-color-hex-error" : undefined}
               onFocus={event => event.currentTarget.select()}

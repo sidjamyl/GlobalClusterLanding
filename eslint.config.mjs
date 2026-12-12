@@ -6,6 +6,7 @@ export default defineConfig([
   ...ts,
   globalIgnores([
     ".next/**",
+    "public/_next/**",
     "docs/sources/**",
     "docs/verification/**",
     "next-env.d.ts",

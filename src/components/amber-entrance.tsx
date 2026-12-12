@@ -46,7 +46,7 @@ export function AmberEntrance() {
       tl.to(symbol, { x: 0, y: 0, scale: 1, duration: .83, ease: "power3.inOut", clearProps: "transform,transformOrigin" }, 1.24)
         .from(hero.querySelectorAll(".hero-word"), { yPercent: 105, duration: .72, stagger: .055 }, 1.37)
         .from(hero.querySelectorAll("[data-hero-reveal]"), { opacity: 0, y: 12, duration: .55, stagger: .08 }, 1.54)
-        .from(hero.querySelector(".hero-tide"), { yPercent: 60, opacity: 0, duration: 1 }, 1.06);
+        .from(hero.querySelector(".hero-tide"), { opacity: 0, duration: 1 }, 1.06);
 
       const finish = () => tl.progress(1);
       const onScroll = () => { if (window.scrollY > 24) finish(); };
