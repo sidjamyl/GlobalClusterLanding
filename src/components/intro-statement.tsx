@@ -1,35 +1,46 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./intro-statement.module.css";
 
-const words = "Global Cluster vous aide à gérer la paie, à préparer vos états financiers et à suivre vos stocks depuis un même espace.".split(" ");
+const words = (
+  "Global Cluster permet aux entreprises et aux cabinets comptables de gérer plusieurs sociétés depuis un même portail. " +
+  "Pour chaque société, vous créez les factures, suivez les paiements, préparez la paie et tenez la comptabilité."
+).split(" ");
 
 export function IntroStatement() {
-  const heading = useRef<HTMLHeadingElement>(null);
+  const paragraph = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
-    const title = heading.current;
-    if (!title || !("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) {
-        title.removeAttribute("data-revealed");
-      } else if (entry.intersectionRatio >= 0.35) {
-        title.setAttribute("data-revealed", "");
-      }
-    }, { threshold: [0, 0.35] });
-    observer.observe(title);
-    return () => observer.disconnect();
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const text = paragraph.current!;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(text.children, {
+        opacity: 0.19,
+        ease: "none",
+        duration: 3,
+        stagger: 1,
+        scrollTrigger: {
+          trigger: text,
+          start: "top 88%",
+          end: "bottom 64%",
+          scrub: true,
+        },
+      });
+    });
+    return () => media.revert();
   }, []);
 
   return (
-    <section className={styles.section} aria-labelledby="intro-statement">
-      <h2 id="intro-statement" ref={heading} className={styles.heading}>
+    <div className={styles.statement}>
+      <p ref={paragraph}>
         {words.map((word, index) => (
-          <span key={index} style={{ "--word-index": index } as CSSProperties}>{word}{" "}</span>
+          <span key={index}>{word} </span>
         ))}
-      </h2>
-    </section>
+      </p>
+    </div>
   );
 }

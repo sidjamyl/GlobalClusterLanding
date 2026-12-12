@@ -96,7 +96,7 @@ export function Commitment() {
               Notre engagement d’éditeur <span>est déjà disponible.</span>
             </h2>
             <p>
-              Dès la version 27, nous respectons les exigences de 2027 pour
+              Nous respectons les exigences de 2027 pour
               les modules et dossiers couverts par notre attestation. Vos
               écritures validées restent intactes, chaque correction est
               traçable et vos données sont sécurisées, conservées et archivées.

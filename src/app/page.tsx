@@ -5,6 +5,7 @@ import { PageGrain } from "@/components/page-grain";
 import { AmberApps } from "@/components/amber-apps";
 import { AmberEntrance } from "@/components/amber-entrance";
 import { DemoForm } from "@/components/amber-motion";
+import { IntroStatement } from "@/components/intro-statement";
 import { SaleStory } from "@/components/sale-story";
 import { ProductExhibits } from "@/components/product-exhibits";
 import { Commitment } from "@/components/commitment";
@@ -97,6 +98,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <IntroStatement />
         <div>
           <SaleStory />
           <ProductExhibits />
