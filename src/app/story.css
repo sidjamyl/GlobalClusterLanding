@@ -540,28 +540,14 @@
 .sale-story {
   position: relative;
 }
-.step-snaps {
-  display: none;
-}
 @media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .sale-story {
-    height: 320svh;
+    height: 200svh;
   }
   .sale-sticky {
     position: sticky;
     top: 0;
     min-height: 100svh;
-  }
-  .step-snaps {
-    display: flex;
-    position: absolute;
-    inset: 0 0 100svh;
-    flex-direction: column;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-  .step-snaps i {
-    height: 1px;
   }
 }
 @media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
@@ -569,7 +555,6 @@
     scroll-snap-type: y proximity;
   }
   .story:not(.sale-sticky),
-  .step-snaps i,
   .automation,
   #atelier,
   .folio-cta {
@@ -1048,7 +1033,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .asset-section {
-    height: 320svh;
+    height: 200svh;
   }
   .asset-stage {
     position: sticky;

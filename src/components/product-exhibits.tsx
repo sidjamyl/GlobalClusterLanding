@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { TaxReporting } from "./tax-reporting";
 import { SceneField } from "./scene-motion";
-import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -17,14 +16,10 @@ function ProductCopy({
   name,
   title,
   copy,
-  href,
-  action,
 }: {
   name: string;
   title: string;
   copy: string;
-  href?: string;
-  action?: string;
 }) {
   return (
     <div className="product-copy">
@@ -32,11 +27,6 @@ function ProductCopy({
         {name} <span>{title}</span>
       </h2>
       <p>{copy}</p>
-      {href && (
-        <Link className="folio-link" href={href}>
-          {action}
-        </Link>
-      )}
     </div>
   );
 }
@@ -228,8 +218,6 @@ export function ProductExhibits() {
           name="GC Payroll"
           title="Du pointage au bulletin."
           copy="Comparez les heures pointées au bulletin de chaque salarié avant de valider la paie."
-          href="/solutions/paie-rh"
-          action="Découvrir la paie"
         />
         <Payroll />
       </section>
@@ -239,8 +227,6 @@ export function ProductExhibits() {
             name="Gestion PR"
             title="Les pièces de rechange."
             copy="Retrouvez les pièces de votre atelier par référence, du roulement à billes à la bague de rechange."
-            href="/solutions/gestion-pr"
-            action="Découvrir Gestion PR"
           />
           <Bearing />
         </div>

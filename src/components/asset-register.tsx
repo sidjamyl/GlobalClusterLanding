@@ -99,7 +99,17 @@ export function AssetRegister() {
       () => {
         const direction = active < from ? -1 : 1;
         const models = root.querySelectorAll(".asset-model");
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          // The first model waits for the scene. Subsequent choices play immediately.
+          scrollTrigger: from === active
+            ? {
+                trigger: root.querySelector(".asset-scene"),
+                start: "top 86%",
+                once: true,
+              }
+            : undefined,
+        });
         if (from !== active) {
           tl.fromTo(
             models[from],
@@ -113,44 +123,44 @@ export function AssetRegister() {
             },
             0,
           );
-          tl.from(
-            models[active],
-            {
-              autoAlpha: 0,
-              yPercent: direction * 42,
-              scale: 0.76,
-              duration: 0.73,
-            },
-            0.14,
+        }
+        tl.from(
+          models[active],
+          {
+            autoAlpha: 0,
+            yPercent: direction * 42,
+            scale: 0.76,
+            duration: 0.73,
+          },
+          0.14,
+        )
+          .from(
+            ".asset-caption,.asset-value h3,.asset-value dd,.asset-total strong",
+            { y: direction * 12, opacity: 0, duration: 0.44, stagger: 0.042 },
+            0.08,
           )
-            .from(
-              ".asset-caption,.asset-value h3,.asset-value dd,.asset-total strong",
-              { y: direction * 12, opacity: 0, duration: 0.44, stagger: 0.042 },
-              0.08,
-            )
-            .from(
-              ".asset-shadow",
-              { scaleX: 0.45, opacity: 0.22, duration: 0.58 },
-              0.14,
-            );
-          // Move the marker and the filled portion together along the depreciation line.
-          const draw = { duration: 0.72, ease: "power2.inOut" };
-          tl.from(
-            ".elapsed path:first-child",
-            { ...draw, attr: { d: "M1 4L1 4V65H1Z" } },
+          .from(
+            ".asset-shadow",
+            { scaleX: 0.45, opacity: 0.22, duration: 0.58 },
+            0.14,
+          );
+        // Move the marker and the filled portion together along the depreciation line.
+        const draw = { duration: 0.72, ease: "power2.inOut" };
+        tl.from(
+          ".elapsed path:first-child",
+          { ...draw, attr: { d: "M1 4L1 4V65H1Z" } },
+          0.13,
+        )
+          .from(
+            ".elapsed path:last-child",
+            { ...draw, attr: { d: "M1 4L1 4" } },
             0.13,
           )
-            .from(
-              ".elapsed path:last-child",
-              { ...draw, attr: { d: "M1 4L1 4" } },
-              0.13,
-            )
-            .from(
-              ".asset-graph circle",
-              { ...draw, attr: { cx: 1, cy: 4 } },
-              0.13,
-            );
-        }
+          .from(
+            ".asset-graph circle",
+            { ...draw, attr: { cx: 1, cy: 4 } },
+            0.13,
+          );
       },
       root,
     );
@@ -307,11 +317,6 @@ export function AssetRegister() {
             </div>
           </div>
         </div>
-      </div>
-      <div className="step-snaps" aria-hidden="true">
-        {assets.map((a) => (
-          <i key={a.ref} />
-        ))}
       </div>
     </section>
   );

@@ -298,11 +298,6 @@ export function SaleStory() {
           </button>
         </div>
       </div>
-      <div className="step-snaps" aria-hidden="true">
-        {sales.map(([name]) => (
-          <i key={name} />
-        ))}
-      </div>
     </section>
   );
 }

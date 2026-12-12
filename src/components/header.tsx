@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, SunMoon, X } from "lucide-react";
 import { ClusterSymbol } from "./cluster-symbol";
-import { LandingColorPicker } from "@/components/landing-color-picker";
 import { solutions } from "@/lib/content";
 
 const destinations = [
@@ -208,7 +207,6 @@ export function Header() {
           )}
         </nav>
         <div className="theme-control">
-          {pathname === "/" && <LandingColorPicker />}
           <SunMoon size={17} aria-hidden="true" />
           <select
             ref={themeSelect}

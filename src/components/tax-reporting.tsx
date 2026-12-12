@@ -1,6 +1,5 @@
 "use client";
 import { useCallback, useRef, useState } from "react";
-import Link from "next/link";
 import { gsap } from "gsap";
 import { useScene, type SceneAnimation } from "./scene-motion";
 import { ClusterSymbol } from "./cluster-symbol";
@@ -156,9 +155,6 @@ export function TaxReporting() {
               ? "Consultez le bilan et le compte de résultat de l’exercice. Retrouvez qui a validé chaque tableau."
               : "Repérez les tableaux en attente et retrouvez, pour chacun, qui l’a enregistré et qui l’a approuvé."}
           </p>
-          <Link className="folio-link" href="/solutions/etats-financiers">
-            Découvrir les états financiers
-          </Link>
         </div>
         <button
           type="button"

@@ -241,19 +241,6 @@ body:has(.landing-hero) {
   margin-top: 20px;
   letter-spacing: -0.015em;
 }
-.amber-home .folio-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-block: 6px;
-  font-size: 15px;
-  font-weight: 500;
-  margin-top: 20px;
-  border-bottom: 1px solid var(--line);
-}
-.amber-home .folio-link:hover {
-  border-color: currentColor;
-}
 .switcher {
   display: flex;
   background: var(--surface);
@@ -584,17 +571,6 @@ body:has(.landing-hero) .footer-brand img {
 }
 .site-header--wave .app-dropdown svg {
   color: var(--dim);
-}
-[data-preview-color] body:has(.landing-hero) {
-  --accent: var(--signature-orange);
-}
-[data-preview-color] .amber-home .button:not(.secondary) {
-  background: var(--signature-orange);
-  color: #171717;
-  box-shadow: var(--shadow-control);
-}
-[data-preview-color="dark"] .amber-home .button:not(.secondary) {
-  color: white;
 }
 [data-theme="dark"] .amber-home .client-track img[src*="pasa"] {
   filter: grayscale(1);
