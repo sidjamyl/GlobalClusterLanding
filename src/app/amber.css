@@ -434,7 +434,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 .site-header--wave .navigation.is-open { background: var(--paper); }
 @media (prefers-reduced-motion: no-preference) {
   .site-header--wave { transition: opacity .42s ease; }
-  body:has(.landing-hero[data-drawing]) .site-header--wave:not(:focus-within) { opacity: 0; }
+  body:has(.landing-hero[data-drawing]) .site-header--wave:not(:focus-within) { opacity: 0; transition: none; }
 }
 .landing-hero {
   min-height: 100svh;
@@ -479,9 +479,9 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 .landing-hero .hero-copy > [data-hero-reveal] { max-width: 100%; }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* Avoid flashing the finished title before hydration. CSS restores it if JS fails. */
-  body:has(.landing-hero:not([data-entrance-ready])) .site-header--wave:not(:focus-within),
+  body:not(:has(.landing-hero[data-entrance-ready])) .site-header--wave:not(:focus-within),
   .landing-hero:not([data-entrance-ready]) :is(.hero-word, .hero-symbol, [data-hero-reveal], .hero-tide) {
-    animation: hero-await 1.2s step-end backwards;
+    animation: hero-await 2.8s step-end backwards;
   }
   .landing-hero:not([data-entrance-ready])::after {
     content: "";
@@ -491,9 +491,14 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
     translate: -50% -50%;
     border-radius: 50%;
     background: var(--ink);
-    animation: hero-await 1.2s step-end reverse forwards;
+    animation: seed-await 2.8s ease-out forwards;
     pointer-events: none;
   }
+}
+@keyframes seed-await {
+  0%, 40%, 80%, 99% { opacity: 1; scale: 1; }
+  20%, 60% { opacity: .7; scale: .72; }
+  100% { opacity: 0; scale: 1; }
 }
 @keyframes hero-await { from { opacity: 0; } to { opacity: 1; } }
 .amber-apps {

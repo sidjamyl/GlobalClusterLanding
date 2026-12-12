@@ -4,6 +4,20 @@ import { chromium } from "@playwright/test";
 
 // Run against a static export: node scripts/verify-entrance.mjs out
 const exported = path.resolve(process.argv[2] || "public");
+async function serveExport(route) {
+  const { pathname } = new URL(route.request().url());
+  const file = path.join(
+    exported,
+    pathname.endsWith("/") ? pathname + "index.html" : pathname,
+  );
+  try {
+    await route.fulfill({ path: file });
+  } catch (error) {
+    if (!["ENOENT", "EISDIR"].includes(error.code)) throw error;
+    await route.fulfill({ status: 404 });
+  }
+}
+
 const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const [width, height, reducedMotion] of [
@@ -17,18 +31,7 @@ try {
     });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.route("https://landing.test/**", async (route) => {
-      const url = new URL(route.request().url());
-      const file = path.join(
-        exported,
-        url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname,
-      );
-      try {
-        await route.fulfill({ path: file });
-      } catch {
-        await route.fulfill({ status: 404 });
-      }
-    });
+    await page.route("https://landing.test/**", serveExport);
     if (reducedMotion !== "reduce")
       await page.addInitScript(() => {
         window.centeringError = Infinity;
@@ -196,6 +199,43 @@ try {
     console.log(width, reducedMotion, "OK");
     await page.close();
   }
+
+  // With late hydration the fallback title must not be hidden a second time.
+  const slow = await browser.newPage({
+    viewport: { width: 1280, height: 800 },
+  });
+  let release;
+  const scriptsReady = new Promise((resolve) => {
+    release = resolve;
+  });
+  await slow.route("https://landing.test/**", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith(".js")) await scriptsReady;
+    await serveExport(route);
+  });
+  await slow.goto("https://landing.test/", { waitUntil: "commit" });
+  await slow.waitForFunction(() => {
+    const title = document.querySelector(".hero-word");
+    return (
+      title &&
+      document.fonts.status === "loaded" &&
+      performance.now() > 3200 &&
+      getComputedStyle(title).opacity === "1"
+    );
+  });
+  await slow.evaluate(() => {
+    window.restarted = false;
+    const hero = document.querySelector(".landing-hero");
+    const observer = new MutationObserver(() => {
+      if (hero.hasAttribute("data-drawing")) window.restarted = true;
+    });
+    observer.observe(hero, { attributes: true });
+  });
+  release();
+  await slow.waitForSelector(".landing-hero[data-entrance-ready]");
+  assert.equal(await slow.evaluate(() => window.restarted), false);
+  console.log("Late hydration OK");
+  await slow.close();
 } finally {
   await browser.close();
 }

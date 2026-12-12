@@ -12,8 +12,11 @@ export function AmberEntrance() {
     const anchor = slot.current;
     const hero = anchor?.closest<HTMLElement>(".landing-hero");
     if (!anchor || !hero) return;
+    // If the CSS fallback has already shown the page, keep it visible.
+    const word = hero.querySelector(".hero-word")!;
+    const alreadyVisible = getComputedStyle(word).opacity === "1";
     hero.dataset.entranceReady = "";
-    if (window.scrollY > 24 || location.hash) return;
+    if (alreadyVisible || window.scrollY > 24 || location.hash) return;
 
     gsap.registerPlugin(DrawSVGPlugin);
     const media = gsap.matchMedia();
