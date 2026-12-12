@@ -487,31 +487,91 @@
 .field-screen {
   mask-image: linear-gradient(transparent 6%, black 28% 72%, transparent 95%);
 }
-/* Let the texture fade out before it reaches the copy and the section edges. */
-#atelier, #payroll {
+/* A continuous dot lattice keeps its spacing through the gaps between sections. */
+body:has(.landing-hero) {
+  --paper-step: 20px;
+  --paper-line: color-mix(in srgb, var(--ink) 7%, transparent);
+  --paper-speck: color-mix(in srgb, var(--ink) 12%, transparent);
+  --paper-dots: radial-gradient(circle, var(--paper-speck) .85px, transparent 1.22px);
+}
+.amber-home .landing-flow {
+  background-image: var(--paper-dots);
+  background-size: var(--paper-step) var(--paper-step);
+  background-position: center top;
+}
+#atelier, main:has(.amber-home) + .site-footer {
   position: relative;
   isolation: isolate;
 }
-:is(.scene-folder, .sale-sticky, .scene-tax, .scene-connect, .scene-law, #payroll, #atelier, .asset-scene)::before {
+.asset-stage {
+  isolation: isolate;
+}
+.amber-home :where(.landing-hero, .sale-sticky, .scene-connect, .automation, .asset-stage, #atelier, .scene-people, .folio-cta)::before,
+main:has(.amber-home) + .site-footer::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(circle, var(--dim) .88px, transparent 1.15px) center / 16px 16px;
-  opacity: .24;
-  mask-image: radial-gradient(ellipse 40% 49% at var(--dot-x, 73%) 50%, #000 19%, transparent 100%);
+  background: var(--paper-dots) center / var(--paper-step) var(--paper-step);
 }
-#payroll {
-  --dot-x: 26%;
+.landing-hero::before {
+  mask-image: radial-gradient(ellipse 56% 61%, transparent 31%, black 70%, transparent);
 }
-.asset-scene::before {
-  inset: -10%;
-  mask-image: radial-gradient(ellipse, black 22%, transparent 71%);
+
+/* Draw the lines and their intersections in one tile so they stay aligned on scroll. */
+.amber-home :where(.sale-sticky, .scene-connect, .asset-stage, #atelier, .scene-people, .automation)::before {
+  --cell: calc(2 * var(--paper-step));
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, var(--paper-speck) 1.35px, transparent 1.7px),
+    linear-gradient(90deg, transparent calc(50% - .5px), var(--paper-line) 0 calc(50% + .5px), transparent 0),
+    linear-gradient(transparent calc(50% - .5px), var(--paper-line) 0 calc(50% + .5px), transparent 0);
+  background-size: var(--cell) var(--cell);
+  mask-image: radial-gradient(ellipse 49% 49% at 73% 50%, black 36%, transparent);
 }
-@media (max-width: 840px) {
-  :is(.scene-folder, .sale-sticky, .scene-tax, .scene-connect, .scene-law, #payroll, #atelier)::before {
-    mask-image: radial-gradient(ellipse 60% 36% at 50% 68%, black 15%, transparent 92%);
+.asset-stage::before {
+  mask-image: radial-gradient(ellipse 35% 44% at 45% 57%, black 28%, transparent);
+}
+.scene-people::before {
+  mask-image: radial-gradient(ellipse 48% 65% at 82% 52%, black 18%, transparent);
+}
+.automation::before {
+  mask-image: radial-gradient(ellipse 70% 50%, black 42%, transparent);
+}
+.folio-cta::before,
+main:has(.amber-home) + .site-footer::before {
+  background-image: radial-gradient(circle, #fff4 .85px, transparent 1.22px);
+}
+.folio-cta::before {
+  /* Draw over the animated orange canvas, under the form. */
+  z-index: 0;
+  mask-image:
+    linear-gradient(transparent 8%, black 42%),
+    linear-gradient(90deg, black, transparent 40% 60%, black);
+  mask-composite: intersect;
+  background-position: center bottom;
+}
+.folio-cta .folio-shell {
+  position: relative;
+}
+main:has(.amber-home) + .site-footer::before {
+  background-position: center top;
+  mask-image: linear-gradient(90deg, black, transparent 32% 68%, black);
+}
+@media (max-width: 899px) {
+  body:has(.landing-hero) {
+    --paper-step: 16px;
+    --paper-speck: color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .amber-home :where(.sale-sticky, .scene-connect, #atelier)::before {
+    mask-image: radial-gradient(ellipse 66% 33% at 50% 67%, black 16%, transparent 92%);
+  }
+  .asset-stage::before {
+    mask-image: radial-gradient(ellipse 65% 29% at 50% 48%, black 10%, transparent);
+  }
+  .scene-people::before {
+    mask-image: radial-gradient(ellipse 64% 38% at 72% 62%, black 12%, transparent);
   }
 }
 [data-theme="light"] .client-track img {
