@@ -19,17 +19,6 @@ const destinations = [
 
 export function Header() {
   const pathname = usePathname();
-  const header = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (pathname !== "/") return;
-    const actions = document.querySelector(".hero-actions");
-    if (!actions) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      header.current?.toggleAttribute("data-compact", entry.boundingClientRect.bottom <= 68);
-    }, { rootMargin: "-68px 0px 0px" });
-    observer.observe(actions);
-    return () => observer.disconnect();
-  }, [pathname]);
   const [byRole, setByRole] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -100,14 +89,13 @@ export function Header() {
   );
   return (
     <header
-      ref={header}
       className={
         pathname === "/" ? "site-header site-header--wave" : "site-header"
       }
     >
       <div className="header-inner">
         <Link
-          href="/"
+          href={pathname === "/" ? "#accueil" : "/"}
           className="brand"
           aria-label="GlobalCluster — Accueil"
           onClick={closeMenus}
@@ -171,9 +159,9 @@ export function Header() {
                     <ArrowUpRight size={14} />
                   </a>
                 ))}
-                <Link href="/applications" onClick={closeMenus}>
-                  Toutes les démos
-                </Link>
+                <a className="overview-link" href="#applications" onClick={closeMenus}>
+                  Vue d’ensemble
+                </a>
               </div>
             ) : (
               <div className="solutions-dropdown">
@@ -197,19 +185,26 @@ export function Header() {
               </div>
             )}
           </details>
-          {navLink("/documents", "Documents")}
-          {navLink("/guides", "Guides")}
-          {navLink("/contact", "Contact")}
-          <Link
-            className="header-platform"
-            href="/plateformes"
-            aria-current={pathname === "/plateformes" ? "page" : undefined}
-            onClick={closeMenus}
-          >
-            Se connecter <ArrowUpRight size={14} />
-          </Link>
-          {pathname === "/" && (
-            <a className="nav-demo" href="#demo" onClick={closeMenus}>Demander une démo</a>
+          {pathname === "/" ? (
+            <>
+              <a href="#engagement" onClick={closeMenus}>Engagement</a>
+              <a href="#fondateurs" onClick={closeMenus}>Fondateurs</a>
+              <a className="nav-demo" href="#demo" onClick={closeMenus}>Demander une démo</a>
+            </>
+          ) : (
+            <>
+              {navLink("/documents", "Documents")}
+              {navLink("/guides", "Guides")}
+              {navLink("/contact", "Contact")}
+              <Link
+                className="header-platform"
+                href="/plateformes"
+                aria-current={pathname === "/plateformes" ? "page" : undefined}
+                onClick={closeMenus}
+              >
+                Se connecter <ArrowUpRight size={14} />
+              </Link>
+            </>
           )}
         </nav>
         <div className="theme-control">

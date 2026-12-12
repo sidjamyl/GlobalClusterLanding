@@ -32,7 +32,7 @@ const references = [
 export default function Home() {
   return (
     <div className="amber-home">
-      <section className="landing-hero" aria-labelledby="amber-title">
+      <section id="accueil" className="landing-hero" aria-labelledby="amber-title">
         <div className="hero-current" aria-hidden="true">
           <DitherField />
         </div>

@@ -96,9 +96,10 @@ export function Commitment() {
               Notre engagement d’éditeur <span>est déjà disponible.</span>
             </h2>
             <p>
-              Pour Global Cluster version 27 et suivantes, notre attestation
-              précise comment vos écritures sont protégées, conservées et
-              archivées. Elle identifie les modules et les dossiers concernés.
+              Dès la version 27, nous respectons les exigences de 2027 pour
+              les modules et dossiers couverts par notre attestation. Vos
+              écritures validées restent intactes, chaque correction est
+              traçable et vos données sont sécurisées, conservées et archivées.
             </p>
             <button type="button" className="proof-read" onClick={openDocument}>
               Consulter le modèle <Maximize2 size={16} />

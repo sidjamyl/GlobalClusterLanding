@@ -17,29 +17,24 @@ float noise(vec2 p) {
   f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
-float bayer2(vec2 a) {
-  a = mod(a, 2.0);
-  return 2.0 * a.x + 3.0 * a.y - 4.0 * a.x * a.y;
-}
-float bayer4(vec2 a) {
-  return (4.0 * bayer2(a) + bayer2(floor(a / 2.0)) + 0.5) / 16.0;
-}
-
+// Two banks of halftone dots leave a clear channel for the headline.
 float scene(vec2 uv, float t) {
-  float size = max(3.0, floor(u_size.y / 166.0));
-  vec2 grid = gl_FragCoord.xy / size;
-  vec2 cell = floor(grid);
-  vec2 centre = cell * size / u_size.y;
-  float tone = noise(centre * 1.4 + vec2(t * 0.06, 0.0)) * 0.6 + noise(centre * 3.0 - vec2(0.0, t * 0.05)) * 0.4;
-  tone = smoothstep(0.3, 0.74, tone);
-  // One rolling band crosses the fold and dissolves on both sides.
-  float x = uv.x;
-  float crest = .205 + .066*cos(5.6*x + .45*sin(t*.29))
-                + .039*sin(9.*x + t*.18) + .038*x;
-  float spread = .145 + .10*pow(abs(x*2.-1.), 2.);
-  float density = 1. - smoothstep(.016, spread, abs(uv.y - crest) + (tone-.5)*.084);
-  density *= smoothstep(.018, .15, uv.y);
-  return step(bayer4(cell), density) * .92;
+  float pitch = clamp(floor(u_size.x / 240.), 3., 7.);
+  vec2 grid = gl_FragCoord.xy / pitch;
+  vec2 p = (floor(grid) + .5) * pitch / u_size;
+  float side = min(p.x, 1. - p.x);
+  float phone = 1. - smoothstep(.65, 1.45, u_size.x / u_size.y);
+  float wave = .046*sin(10.*p.y + 4.*p.x + t*.48)
+             + .025*sin(7.*p.y + 11.*p.x + t*.33);
+  float drift = noise(p*vec2(4., 5.) + vec2(.05*t, .08*t)) - .5;
+  float edge = side + .42*pow(abs(p.y-.52), 2.) + wave + .06*drift;
+  float density = 1. - smoothstep(.01, .225, edge);
+  float clearText = smoothstep(.085, .32, abs(p.y-.55));
+  density *= mix(1., mix(.32, 1., clearText), phone);
+  density *= smoothstep(.02, .21, p.y);
+  float radius = .73 * density;
+  float d = length(fract(grid) - .5);
+  return (1. - smoothstep(radius-.085, radius+.085, d)) * smoothstep(0., .14, density);
 }
 
 void main() {

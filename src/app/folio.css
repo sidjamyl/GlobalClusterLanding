@@ -145,15 +145,17 @@ body:has(.landing-hero) {
 }
 .hero-tide {
   position: absolute;
-  inset: auto 0 -18% 0;
+  inset: 0 0 auto;
   width: 100%;
-  height: 110%;
+  height: 105%;
   pointer-events: none;
   color: var(--accent);
-  mask-image: linear-gradient(transparent 46%, black 70% 93%, transparent);
+
 }
 .hero-tide.field-static {
   background: radial-gradient(currentColor 1.8px, transparent 2px) 0 0/7px 7px;
+  mask-image: radial-gradient(ellipse 20% 50% at 0% 57%, black, transparent),
+    radial-gradient(ellipse 20% 50% at 100% 42%, black, transparent);
 }
 .client-viewport {
   position: relative;
@@ -445,9 +447,7 @@ body:has(.landing-hero) .footer-brand img {
   .amber-home .landing-hero .hero-copy p {
     max-width: 40ch;
   }
-  .hero-tide {
-    mask-image: linear-gradient(transparent 54%, black 74% 93%, transparent);
-  }
+
   .exhibit {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -576,7 +576,7 @@ body:has(.landing-hero) .footer-brand img {
   padding: 10px 12px;
   font-weight: 450;
 }
-.site-header--wave .app-dropdown a:last-child {
+.site-header--wave .app-dropdown .overview-link {
   border-top: 1px solid var(--line);
   margin-top: 6px;
   border-radius: 0;
@@ -653,22 +653,16 @@ body:has(.landing-hero) .footer-brand img {
   filter: brightness(.94);
 }
 @media (min-width: 851px) {
-  .site-header--wave .navigation .nav-demo { display: none; }
-  .site-header--wave .header-inner .navigation { gap: clamp(12px, 1.35vw, 22px); }
-  .site-header--wave[data-compact] .navigation .header-platform {
-    background: transparent;
-    box-shadow: none;
-    padding-inline: 0;
+  .site-header--wave .navigation .nav-demo {
+    display: inline-flex;
+    margin-left: auto;
   }
+  .site-header--wave .header-inner .navigation { gap: clamp(12px, 1.65vw, 25px); }
 }
-@media (min-width: 1110px) {
-  .site-header--wave[data-compact] .navigation .nav-demo { display: inline-flex; }
-  .site-header--wave .header-inner { gap: 18px; width: min(94%, max(1010px, 82%), 1216px); }
+@media (min-width: 851px) and (max-width: 1109px) {
+  .site-header--wave .header-inner { width: 94%; gap: 14px; }
+  .site-header--wave .navigation .nav-demo { padding-inline: 10px; }
 }
 @media (max-width: 850px) {
   .site-header--wave .navigation .nav-demo { text-align: center; justify-content: center; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-tide { mask-image: linear-gradient(transparent 54%, black 74% 84%, transparent 92%); }
 }
