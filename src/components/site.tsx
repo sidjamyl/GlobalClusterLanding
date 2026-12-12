@@ -211,8 +211,8 @@ export function Footer() {
           <h2>Applications</h2>
           <Link href="/#suite">GC Suite</Link>
           <Link href="/#connect">GC Connect</Link>
-          <Link href="/#assets">GC Assets</Link>
           <Link href="/#tax">GC Tax Reporting</Link>
+          <Link href="/#assets">GC Assets</Link>
           <Link href="/#payroll">GC Payroll</Link>
           <Link href="/#atelier">Gestion PR</Link>
         </div>

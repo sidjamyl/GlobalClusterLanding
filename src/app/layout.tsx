@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/header";
+import { PageGrain } from "@/components/page-grain";
 import { Footer } from "@/components/site";
 import "./globals.css";
 import "./amber.css";
@@ -46,7 +47,7 @@ export default function RootLayout({
           Aller au contenu
         </a>
         <Header />
-        <main id="main-content">{children}</main>
+        <main id="main-content"><PageGrain />{children}</main>
         <Footer />
       </body>
     </html>

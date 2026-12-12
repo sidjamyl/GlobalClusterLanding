@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { SceneField, useScene, type SceneAnimation } from "./scene-motion";
+import { useScene, type SceneAnimation } from "./scene-motion";
 import { Algiers } from "./algiers";
 
 const rollYear: SceneAnimation = (tl) => {
@@ -34,7 +34,6 @@ export function Commitment() {
         aria-labelledby="commitment"
         ref={law}
       >
-        <SceneField edge="law" />
         <div className="scene-body">
           <div className="year" aria-hidden="true">
             {Array.from("2027", (v, i) => (
@@ -69,7 +68,6 @@ export function Commitment() {
         aria-labelledby="founders-title"
         ref={people}
       >
-        <SceneField edge="city" />
         <div className="scene-body">
           <div className="founders-copy">
             <h2 id="founders-title">

@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { sales, SaleIllustration } from "./sale-illustration";
-import { SceneField, useScene, type SceneAnimation } from "./scene-motion";
+import { useScene, type SceneAnimation } from "./scene-motion";
 
 export function SaleStory() {
   const ref = useRef<HTMLElement>(null);
@@ -247,7 +247,6 @@ export function SaleStory() {
       aria-label="GC Suite, du devis à l’écriture comptable"
     >
       <div className="story sale-sticky">
-        <SceneField edge="sale" />
         <div className="scene-body" ref={scene}>
           <div className="txt" aria-live="polite" aria-atomic="true">
             <h2>

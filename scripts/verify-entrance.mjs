@@ -175,15 +175,24 @@ try {
     const ticket = page.locator(".extraction");
     await page.locator("#connect").scrollIntoViewIfNeeded();
     await ticket.waitFor({ state: "visible", timeout: 7500 });
-    assert.match(await ticket.locator("strong").innerText(), /59.500 DA/);
+    assert.match(await ticket.locator("strong").innerText(), /121.867,90.DA/);
     if (reducedMotion !== "reduce") {
       await ticket.locator("button").click({ timeout: 6500 });
       await page.waitForFunction(
         () => getComputedStyle(document.querySelector(".scan")).opacity === "1",
       );
     } else assert.ok(await ticket.locator("button").isHidden());
-    await page.locator(".asset-list").getByText("Portable").click();
-    assert.match(await page.locator(".asset-total").innerText(), /60.000/);
+    assert.equal(
+      await page.locator(".receipt img").getAttribute("src"),
+      "/assets/studio/FA2026-008.png",
+    );
+    assert.equal(await page.locator(".customer-band header").count(), 0);
+    assert.equal(await page.locator(".page-grain:visible").count(), 1);
+    assert.ok(
+      await page.evaluate(
+        () => document.querySelector("#tax").nextElementSibling.id === "assets",
+      ),
+    );
     const tax = page.locator("#tax");
     await tax.scrollIntoViewIfNeeded();
     assert.equal(await tax.locator(".leaf:not(.cover)").count(), 19);
@@ -192,6 +201,57 @@ try {
     assert.equal(
       await tax.locator(".tax-name").textContent(),
       "Les états financiers.",
+    );
+    const items = page.locator(".asset-list button");
+    const values = [
+      "360000DA",
+      "60000DA",
+      "39000DA",
+      "1920000DA",
+      "28800000DA",
+    ];
+    for (const i of [0, 1, 2, 3, 4, 3]) {
+      if (reducedMotion === "reduce") await items.nth(i).click();
+      else
+        await page.locator("#assets").evaluate((root, index) => {
+          const travel =
+            root.offsetHeight - root.querySelector(".asset-stage").offsetHeight;
+          scrollTo({
+            top:
+              scrollY + root.getBoundingClientRect().top + (travel * index) / 4,
+            behavior: "instant",
+          });
+        }, i);
+      await page.waitForFunction(
+        (index) =>
+          document
+            .querySelectorAll(".asset-list button")
+            [index].getAttribute("aria-pressed") === "true",
+        i,
+        { timeout: 3500 },
+      );
+      assert.equal(
+        (await page.locator(".asset-total strong").textContent()).replace(
+          /\s/g,
+          "",
+        ),
+        values[i],
+      );
+    }
+    await items.nth(1).click();
+    assert.equal(await items.nth(1).getAttribute("aria-pressed"), "true");
+    await items.nth(1).press("ArrowRight");
+    assert.equal(await items.nth(2).getAttribute("aria-pressed"), "true");
+    await page.waitForFunction(
+      () =>
+        [...document.querySelectorAll(".asset-model")].filter(
+          (el) => getComputedStyle(el).visibility === "visible",
+        ).length === 1 &&
+        getComputedStyle(
+          document.querySelector(".asset-model[data-selected=true]"),
+        ).opacity === "1",
+      undefined,
+      { timeout: 3500 },
     );
     assert.equal(await page.locator(".city svg").count(), 1);
     assert.equal(

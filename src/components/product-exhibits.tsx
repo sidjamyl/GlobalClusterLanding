@@ -8,7 +8,8 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RotateCcw, X, Maximize2 } from "lucide-react";
-import { AssetRegister, Bearing, Payroll } from "./atelier-instruments";
+import { AssetRegister } from "./asset-register";
+import { Bearing, Payroll } from "./atelier-instruments";
 
 function ProductCopy({
   name,
@@ -102,18 +103,19 @@ function Capture() {
       })
         .fromTo(
           el.querySelector(".scan"),
-          { top: "0%", opacity: 1 },
-          { top: "100%", opacity: 1, duration: 1.55, ease: "sine.inOut" },
+          { yPercent: 0, opacity: 1 },
+          { yPercent: 100, opacity: 1, duration: 1.55, ease: "sine.inOut" },
           0.78,
         )
         .set(el.querySelector(".scan"), { opacity: 0 })
         .from(
-          el.querySelector(".receipt strong span"),
+          el.querySelector(".invoice-match"),
           {
-            backgroundColor: "transparent",
+            scaleX: 0,
+            transformOrigin: "left",
             duration: 0.28,
           },
-          1.8,
+          1.87,
         )
         .from(
           el.querySelector(".extraction"),
@@ -126,7 +128,7 @@ function Capture() {
             duration: 0.72,
             ease: "power3.out",
           },
-          1.94,
+          2.12,
         );
       ScrollTrigger.create({
         trigger: el,
@@ -143,36 +145,27 @@ function Capture() {
     return () => media.revert();
   }, []);
   return (
-    <div ref={panel} className="capture instrument">
-      <div className="documents">
-        <div className="receipt">
-          <div className="scan" />
-          <h3>Imprimerie du Port</h3>
-          <span>Alger</span>
-          <b>Facture FA-135</b>
-          <div>50 cartons de papier A4</div>
-          <div>
-            Montant HT <span>50 000 DA</span>
-          </div>
-          <div>
-            TVA <span>9 500 DA</span>
-          </div>
-          <strong>
-            Net à payer <span>59 500 DA</span>
-          </strong>
-          <small>Règlement par virement</small>
-        </div>
-        <div className="extraction">
-          <span>Montant à vérifier</span>
-          <strong>59 500 DA</strong>
-          <button
-            type="button"
-            aria-label="Rejouer l’extraction du montant"
-            onClick={() => timeline.current?.restart()}
-          >
-            <RotateCcw aria-hidden="true" size={15} />
-          </button>
-        </div>
+    <div ref={panel} className="capture">
+      <div className="receipt">
+        <Image
+          src="/assets/studio/FA2026-008.png"
+          width={1272}
+          height={1800}
+          alt="Facture FA2026-008 du 5 février 2026, émise par IB Software. Total à payer de 121 867,90 DA."
+        />
+        <div className="scan" />
+        <div className="invoice-match" />
+      </div>
+      <div className="extraction">
+        <span>Montant à vérifier</span>
+        <strong>121 867,90 DA</strong>
+        <button
+          type="button"
+          aria-label="Rejouer l’extraction du montant"
+          onClick={() => timeline.current?.restart()}
+        >
+          <RotateCcw aria-hidden="true" size={15} />
+        </button>
       </div>
     </div>
   );
@@ -218,7 +211,6 @@ export function ProductExhibits() {
     <div className="exhibits" ref={root}>
       <Automation />
       <section className="scene-connect" id="connect">
-        <SceneField edge="connect" />
         <div className="exhibit folio-shell">
           <ProductCopy
             name="GC Connect"
@@ -228,17 +220,8 @@ export function ProductExhibits() {
           <Capture />
         </div>
       </section>
-      <section className="asset-section" id="assets">
-        <div className="folio-shell">
-          <ProductCopy
-            name="GC Assets"
-            title="Vos immobilisations."
-            copy="Retrouvez un bien par famille ou par emplacement. Ouvrez sa fiche pour consulter son plan d’amortissement."
-          />
-          <AssetRegister />
-        </div>
-      </section>
       <TaxReporting />
+      <AssetRegister />
       <section className="exhibit reverse folio-shell" id="payroll">
         <ProductCopy
           name="GC Payroll"

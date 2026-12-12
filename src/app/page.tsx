@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { DitherField } from "@/components/dither-field";
-import { Pause, Play } from "lucide-react";
+import { PageGrain } from "@/components/page-grain";
 import { AmberApps } from "@/components/amber-apps";
 import { AmberEntrance } from "@/components/amber-entrance";
 import { DemoForm } from "@/components/amber-motion";
@@ -66,55 +66,52 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <AmberApps />
+      <div className="landing-flow">
+        <PageGrain />
+        <AmberApps />
 
-      <section className="customer-band" aria-label="Références clients">
-        <header>
-          <h2>Entreprises et cabinets sur Global Cluster</h2>
-          <label className="client-pause">
+        <section className="customer-band" aria-label="Références clients">
+          <div className="client-viewport">
             <input
+              className="client-toggle"
               type="checkbox"
               aria-label="Mettre en pause le défilement des logos"
             />
-            <Pause size={13} aria-hidden="true" />
-            <Play size={13} aria-hidden="true" />
-          </label>
-        </header>
-        <div className="client-viewport">
-          <div className="client-track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 || undefined}>
-                {references.map(([id, name]) => (
-                  <li key={id}>
-                    <Image
-                      src={`/assets/references/${id}.webp`}
-                      alt={name}
-                      width={130}
-                      height={65}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ))}
+            <div className="client-track">
+              {[0, 1].map((copy) => (
+                <ul key={copy} aria-hidden={copy === 1 || undefined}>
+                  {references.map(([id, name]) => (
+                    <li key={id}>
+                      <Image
+                        src={`/assets/references/${id}.webp`}
+                        alt={name}
+                        width={130}
+                        height={65}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
           </div>
+        </section>
+        <div>
+          <SaleStory />
+          <ProductExhibits />
         </div>
-      </section>
-      <div>
-        <SaleStory />
-        <ProductExhibits />
+        <Commitment />
+        <section id="demo" className="folio-cta">
+          <SceneField edge="footer" />
+          <div className="folio-shell">
+            <h2>Et dans votre entreprise ?</h2>
+            <p>
+              Choisissez une opération que vous réalisez chaque mois. Nous vous
+              la montrons dans Global Cluster.
+            </p>
+            <DemoForm />
+          </div>
+        </section>
       </div>
-      <Commitment />
-      <section id="demo" className="folio-cta">
-        <SceneField edge="footer" />
-        <div className="folio-shell">
-          <h2>Et dans votre entreprise ?</h2>
-          <p>
-            Choisissez une opération que vous réalisez chaque mois. Nous vous la
-            montrons dans Global Cluster.
-          </p>
-          <DemoForm />
-        </div>
-      </section>
     </div>
   );
 }

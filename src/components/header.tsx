@@ -11,8 +11,8 @@ import { solutions } from "@/lib/content";
 const destinations = [
   ["suite", "GC Suite", "Ventes et comptabilité"],
   ["connect", "GC Connect", "Traitement des factures"],
-  ["assets", "GC Assets", "Immobilisations"],
   ["tax", "GC Tax Reporting", "États financiers"],
+  ["assets", "GC Assets", "Immobilisations"],
   ["payroll", "GC Payroll", "Paie et RH"],
   ["atelier", "Gestion PR", "Pièces de rechange"],
 ];

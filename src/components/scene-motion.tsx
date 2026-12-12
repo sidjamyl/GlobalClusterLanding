@@ -37,20 +37,8 @@ export function useScene<T extends HTMLElement>(
   }, [ref, animate]);
 }
 
-// Render the square pattern once per size. Only the compositor moves it.
-export function SceneField({
-  edge,
-}: {
-  edge:
-    | "folder"
-    | "sale"
-    | "tax"
-    | "law"
-    | "city"
-    | "screen"
-    | "footer"
-    | "connect";
-}) {
+// Feather the monitor and the footer into the continuous page margins.
+export function SceneField({ edge }: { edge: "screen" | "footer" }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const el = canvas.current!;
@@ -72,44 +60,11 @@ export function SceneField({
           z = 0.048 * Math.sin(6 * a + 1) + 0.022 * Math.sin(12 * a - 0.86);
         for (let y = 0; y < h; y += step) {
           const b = y / h;
-          let d: number;
-          switch (edge) {
-            case "sale":
-              d = phone
-                ? (a - 0.96 + z) * 7
-                : (0.14 - b + z - Math.abs(a - 0.76) * 0.43) * 5;
-              break;
-            case "tax":
-              d = phone
-                ? (b - 0.85 + z) * 4.3
-                : (b - 0.77 + z - Math.abs(a - 0.84) * 0.92) * 5;
-              break;
-            case "law":
-              d = phone
-                ? (0.065 + z - b) * 9
-                : (Math.abs(a - 0.5) - 0.43 + 0.06 * Math.cos(8 * b)) * 6.8;
-              break;
-            case "city":
-              d = phone ? -1 : (a - 0.92 + z - b * 0.24) * 5;
-              break;
-            case "footer":
-              d = (b - 0.1 - z) * 5.5;
-              break;
-            case "screen":
-              d =
-                (b - 0.49 + z + Math.abs(a - 0.5) * (phone ? 0.17 : 0.49)) *
+          const d =
+            edge === "footer"
+              ? (b - 0.1 - z) * 5.5
+              : (b - 0.49 + z + Math.abs(a - 0.5) * (phone ? 0.17 : 0.49)) *
                 2.1;
-              break;
-            default:
-              d = phone
-                ? (b - 0.85 + z) * 4.3
-                : (a -
-                    0.71 +
-                    0.078 * Math.sin(7 * b) +
-                    z -
-                    0.23 * Math.sin(b * Math.PI)) *
-                  3.9;
-          }
           if (d < -0.18) continue;
           const opacity = Math.min(1, d + 0.18),
             side = step * Math.min(1, Math.max(0, (d + 0.14) * 1.12));

@@ -2,9 +2,9 @@
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { ClusterSymbol } from "./cluster-symbol";
-import { SceneField, useScene, type SceneAnimation } from "./scene-motion";
+import { useScene, type SceneAnimation } from "./scene-motion";
 const openFolder: SceneAnimation = (tl, panel) => {
-  const hero = panel.previousElementSibling;
+  const hero = panel.closest(".amber-home")?.querySelector(".landing-hero");
   if (hero) {
     // GreenSock/bGRdvMy: pin the outgoing panel while the next travels over it.
     gsap
@@ -90,7 +90,6 @@ export function AmberApps() {
       className="story scene-folder"
       aria-labelledby="apps-title"
     >
-      <SceneField edge="folder" />
       <div className="scene-body">
         <div className="txt">
           <h2 id="apps-title">

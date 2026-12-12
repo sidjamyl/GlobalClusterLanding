@@ -2,7 +2,7 @@
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { SceneField, useScene, type SceneAnimation } from "./scene-motion";
+import { useScene, type SceneAnimation } from "./scene-motion";
 import { ClusterSymbol } from "./cluster-symbol";
 
 const pending = ["Bilan actif", "Bilan passif", "Compte de résultat"];
@@ -146,7 +146,6 @@ export function TaxReporting() {
       ref={ref}
       aria-labelledby="tax-title"
     >
-      <SceneField edge="tax" />
       <div className="scene-body" key={total}>
         <div className="txt">
           <h2 id="tax-title">
