@@ -23,21 +23,24 @@ export function AmberEntrance() {
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const symbol = anchor.querySelector<HTMLElement>(".hero-symbol")!;
       const box = anchor.getBoundingClientRect();
-      const scale = Math.min(innerWidth * .54, innerHeight * .54, 390) / box.width;
+      const width = Math.min(innerWidth * .54, innerHeight * .54, 390);
       const centerX = document.documentElement.clientWidth / 2 - (box.left + box.width / 2);
       const centerY = innerHeight / 2 - (box.top + box.height / 2);
       // Start on the first junction, then frame the whole drawing before docking.
       const svg = symbol.querySelector("svg")!;
       const seed = svg.querySelector("circle")!;
       const view = svg.viewBox.baseVal;
-      const unit = box.width * scale / view.width;
+      const unit = width / view.width;
       hero.dataset.drawing = "";
       const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => { delete hero.dataset.drawing; } });
       tl.set(symbol, {
-        transformOrigin: "50% 50%", scale,
+        // Render the SVG at its actual display size throughout the intro.
+        position: "absolute", left: "50%", top: "50%",
+        width, height: unit * view.height,
+        xPercent: -50, yPercent: -50, force3D: false,
         x: centerX + (view.x + view.width / 2 - seed.cx.baseVal.value) * unit,
         y: centerY + (view.y + view.height / 2 - seed.cy.baseVal.value) * unit,
-      }).to(symbol, { x: centerX, y: centerY, duration: .83, ease: "sine.inOut" }, .16);
+      }).to(symbol, { x: centerX, y: centerY, force3D: false, duration: .83, ease: "sine.inOut" }, .16);
       tl.from(seed, { attr: { r: 1.8 }, duration: .27 }, 0);
       for (let depth = 0; depth <= 4; depth++) {
         const start = .18 + depth * .145;
@@ -46,7 +49,10 @@ export function AmberEntrance() {
         tl.from(symbol.querySelectorAll(`circle[data-depth="${depth}"]`),
           { attr: { r: 0 }, duration: .18 }, start + .16);
       }
-      tl.to(symbol, { x: 0, y: 0, scale: 1, duration: .83, ease: "power3.inOut", clearProps: "transform,transformOrigin" }, 1.24)
+      tl.to(symbol, { x: 0, y: 0, width: box.width, height: box.height,
+        force3D: false, autoRound: false, duration: .83, ease: "power3.inOut",
+        clearProps: "transform,position,left,top,width,height",
+       }, 1.24)
         .from(hero.querySelectorAll(".hero-word"), { yPercent: 105, duration: .72, stagger: .055 }, 1.37)
         .from(hero.querySelectorAll("[data-hero-reveal]"), { opacity: 0, y: 12, duration: .55, stagger: .08 }, 1.54)
         .from(hero.querySelector(".hero-tide"), { opacity: 0, duration: 1 }, 1.06);
