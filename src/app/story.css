@@ -392,17 +392,17 @@
 .story {
   display: grid;
   align-items: center;
-  min-height: min(100svh, 950px);
+  min-height: min(86svh, 805px);
 }
 .scene-body {
   container-type: inline-size;
-  width: min(90%, 1370px, 160svh);
+  width: min(77%, 1120px, 134svh);
   margin: auto;
   display: flex;
   align-items: center;
   position: relative;
   justify-content: space-between;
-  padding-block: clamp(72px, 8svh, 110px);
+  padding-block: clamp(56px, 6.5svh, 90px);
 }
 .story .txt {
   width: 45%;
@@ -452,7 +452,7 @@
   color: #191919;
 }
 .amber-home .story h2 {
-  font-size: clamp(42px, 6.6cqw, 94px);
+  font-size: clamp(35px, 6.35cqw, 72px);
   font-weight: 540;
   letter-spacing: -0.072em;
   line-height: 1.04;
@@ -463,7 +463,7 @@
   color: var(--dim);
 }
 .amber-home .story p {
-  font-size: clamp(16px, 1.8cqw, 21px);
+  font-size: clamp(15px, 1.68cqw, 17px);
   line-height: 1.5;
   max-width: 37ch;
   margin-top: clamp(17px, 2.1cqw, 28px);
@@ -539,7 +539,7 @@
   white-space: nowrap;
 }
 .amber-home .sale-sticky h2 {
-  font-size: clamp(38px, 6.1cqw, 88px);
+  font-size: clamp(32px, 5.85cqw, 68px);
 }
 .sale-story {
   position: relative;
@@ -585,7 +585,7 @@
   }
 }
 .amber-home .scene-tax h2 {
-  font-size: clamp(37px, 5.86cqw, 80px);
+  font-size: clamp(31px, 5.65cqw, 64px);
 }
 .scene-tax .txt {
   width: 50%;
@@ -601,7 +601,7 @@
 }
 .scene-people .scene-body {
   padding-block: clamp(65px, 8vw, 130px) 27vw;
-  width: min(90%, 1370px);
+  width: min(77%, 1120px);
 }
 .amber-home .scene-people h2 {
   font-size: clamp(40px, 5.9cqw, 84px);
@@ -611,7 +611,7 @@
   max-width: min(54ch, 63cqw);
   margin-top: 1.4em;
 }
-.scene-people p a {
+.scene-people p :is(a, strong) {
   font-weight: 600;
 }
 .scene-people p a:hover {
@@ -643,19 +643,19 @@
   }
 }
 .automation {
-  padding: clamp(56px, 8svh, 100px) 0 clamp(98px, 14svh, 155px);
+  padding: clamp(46px, 7svh, 84px) 0 clamp(80px, 11svh, 126px);
 }
 .automation .folio-shell {
   perspective: 1400px;
 }
 .amber-home .automation h2 {
-  font-size: clamp(35px, 4.2vw, 66px);
+  font-size: clamp(30px, 3.4vw, 54px);
 }
 .automation .suite-screen {
   position: relative;
   display: block;
   margin: clamp(30px, 5svh, 65px) auto 0;
-  width: min(100%, 930px, 104svh);
+  width: min(94%, 790px, 89svh);
   border-radius: clamp(12px, 1.85vw, 27px);
   background: #101012;
   padding: 1.6%;
@@ -708,14 +708,14 @@
   height: auto;
 }
 .scene-connect .exhibit {
-  padding-block: clamp(56px, 9svh, 124px);
+  padding-block: clamp(46px, 7.5svh, 104px);
 }
 .scene-connect .capture {
   position: relative;
   isolation: isolate;
-  width: min(100%, 64svh, 560px);
+  width: min(93%, 54svh, 460px);
   margin: auto;
-  padding-bottom: clamp(86px, 11svh, 110px);
+  padding-bottom: clamp(76px, 10svh, 96px);
 }
 .scene-connect .receipt {
   width: 72%;
@@ -758,14 +758,14 @@
   bottom: 0;
   color: var(--ink);
   text-align: right;
-  font-size: clamp(14px, 1.15vw, 18px);
+  font-size: clamp(14px, 1vw, 16px);
 }
 .scene-connect .extraction span {
   color: var(--dim);
 }
 .scene-connect .extraction strong {
   display: block;
-  font-size: clamp(27px, 2.7vw, 44px);
+  font-size: clamp(24px, 2.25vw, 37px);
   font-weight: 520;
   letter-spacing: -0.043em;
   word-spacing: 0.075em;
@@ -830,12 +830,12 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
     min-height: auto;
   }
   .scene-body {
-    width: min(88%, 510px);
+    width: min(86%, 460px);
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
     gap: 30px;
-    padding: 70px 0;
+    padding: 56px 0;
   }
   .story .txt,
   .sale-sticky .txt,
@@ -845,30 +845,30 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   .amber-home .story h2,
   .amber-home .scene-tax h2,
   .amber-home .sale-sticky h2 {
-    font-size: clamp(34px, 10.15cqw, 56px);
+    font-size: clamp(29px, 9.25cqw, 46px);
   }
   .amber-home .story p {
-    font-size: clamp(15px, 4.25cqw, 19px);
+    font-size: clamp(15px, 4cqw, 17px);
     max-width: 42ch;
   }
   .story .folderart,
   .story .taxart {
     align-self: center;
-    scale: 1.62;
+    scale: 1.43;
     margin: 16cqw auto 10cqw;
   }
   .story .taxart {
-    scale: 1.48;
+    scale: 1.32;
     margin: 9cqw auto 10cqw;
   }
   .story .sale-art {
-    width: 107%;
-    margin: 0 -3.5%;
+    width: 96%;
+    margin: 0 auto;
   }
   .sale-sticky .scene-body {
     padding-block: 4svh;
     gap: 6px;
-    width: min(88%, 68svh, 510px);
+    width: min(86%, 62svh, 460px);
   }
   .sale-sticky .sale-description {
     min-height: 4.7em;
@@ -884,7 +884,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
     width: 139%;
     left: -35%;
   }
-  .scene-people p a {
+  .scene-people p :is(a, strong) {
     font-weight: 560;
   }
   .suite-screen .zoom-screen {
@@ -929,7 +929,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   display: inline;
 }
 .asset-stage .folio-shell {
-  width: min(86%, 1280px);
+  width: min(76%, 1060px);
 }
 .asset-register {
   display: grid;
@@ -949,13 +949,13 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   padding: 0;
   background: none;
   text-align: left;
-  font-size: clamp(14px, 1.25vw, 19px);
+  font-size: clamp(14px, 1.06vw, 16px);
   font-weight: 500;
   color: var(--dim);
   letter-spacing: -0.03em;
 }
 .asset-list button img {
-  width: clamp(44px, min(5vw, 7.8svh), 76px);
+  width: clamp(38px, min(4.2vw, 6.6svh), 64px);
   height: auto;
   opacity: 0.64;
 }
@@ -974,7 +974,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   isolation: isolate;
   display: grid;
   place-items: center;
-  height: clamp(320px, 53svh, 560px);
+  height: clamp(265px, 45svh, 460px);
 }
 .asset-shadow {
   position: absolute;
@@ -999,11 +999,11 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
 .asset-value {
   display: grid;
   gap: clamp(16px, 2.4svh, 32px);
-  font-size: clamp(14px, 1.13vw, 18px);
+  font-size: clamp(14px, 1vw, 16px);
 }
 .amber-home .asset-value h3 {
   font-weight: 520;
-  font-size: clamp(24px, 2.55vw, 39px);
+  font-size: clamp(22px, 2.12vw, 32px);
   line-height: 1.04;
 }
 .amber-home .asset-value .asset-caption {
@@ -1044,7 +1044,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
 .asset-total strong {
   display: block;
   color: var(--ink);
-  font-size: clamp(32px, 3.35vw, 52px);
+  font-size: clamp(26px, 2.76vw, 43px);
   font-weight: 520;
   letter-spacing: -0.06em;
   line-height: 1.18;
@@ -1126,7 +1126,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
     font-size: clamp(11px, 3.1vw, 14px);
   }
   .asset-scene {
-    height: clamp(100px, 29svh, 300px);
+    height: clamp(100px, 25svh, 250px);
   }
   .asset-shadow {
     width: 36%;
@@ -1358,7 +1358,7 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   position: relative;
   isolation: isolate;
   justify-self: center;
-  width: min(100%, 65svh, 550px);
+  width: min(92%, 55svh, 458px);
   text-align: center;
 }
 .punch-clock > svg {
@@ -1370,22 +1370,22 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   font-family: var(--font-geist), sans-serif;
 }
 .scene-law .scene-body {
-  width: min(86%, 1300px, 160svh);
+  width: min(75%, 1080px, 134svh);
   align-items: center;
 }
 .proof-copy {
   width: 50%;
 }
 .scene-law .year {
-  font-size: clamp(92px, 13cqw, 170px);
+  font-size: clamp(80px, 12.6cqw, 138px);
   justify-content: flex-start;
   margin: 0 0 16px -0.035em;
 }
 .amber-home .scene-law h2 {
-  font-size: clamp(34px, 4.7cqw, 66px);
+  font-size: clamp(30px, 4.65cqw, 52px);
 }
 .amber-home .scene-law p {
-  font-size: clamp(16px, 1.52cqw, 20px);
+  font-size: clamp(15px, 1.52cqw, 17px);
   max-width: 44ch;
 }
 .proof-read,
@@ -1541,12 +1541,12 @@ html:has(.proof-reader[open]) {
   }
 }
 .amber-home .scene-people h2 {
-  font-size: clamp(38px, 5.25cqw, 76px);
+  font-size: clamp(33px, 5.15cqw, 58px);
   max-width: 19em;
 }
 @media (max-width: 760px) {
   .scene-law .scene-body {
-    width: min(86%, 510px);
+    width: min(86%, 460px);
     gap: 52px;
     padding-bottom: 72px;
   }
@@ -1554,7 +1554,7 @@ html:has(.proof-reader[open]) {
     width: 100%;
   }
   .proof-pages {
-    width: 70%;
+    width: 64%;
     margin-inline: auto;
   }
   .proof-law {
@@ -1570,6 +1570,6 @@ html:has(.proof-reader[open]) {
   }
 
   .amber-home .scene-people h2 {
-    font-size: clamp(32px, 8cqw, 48px);
+    font-size: clamp(28px, 7.6cqw, 42px);
   }
 }

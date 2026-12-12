@@ -226,11 +226,8 @@ export function Commitment() {
               <a href="https://annuaire.cn-onec.dz/experts/2387/am-lamine-zitouni-pasa-audit-services-algerie/details">
                 Lamine Zitouni
               </a>{" "}
-              et{" "}
-              <a href="https://dz.linkedin.com/in/jamyl-sid-723820285">
-                Jamyl Ryad Sid
-              </a>{" "}
-              ont fondé Global Cluster en Algérie pour rapprocher la gestion
+              et <strong>Rachid Sid</strong> ont fondé Global Cluster en Algérie
+              pour rapprocher la gestion
               quotidienne des entreprises du travail de leur cabinet comptable.
             </p>
           </div>

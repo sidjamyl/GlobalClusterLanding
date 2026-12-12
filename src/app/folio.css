@@ -50,10 +50,10 @@ body:has(.landing-hero) {
 .site-header--wave .navigation .header-platform,
 .amber-home .demo-form input {
   border-radius: 8px;
-  min-height: 42px;
-  padding: 8px 18px;
+  min-height: 39px;
+  padding: 7px 15px;
   font:
-    500 15px/1.4 var(--font-geist),
+    500 14px/1.4 var(--font-geist),
     sans-serif;
   letter-spacing: -0.018em;
 }
@@ -87,11 +87,11 @@ body:has(.landing-hero) {
   padding: 6px 14px;
 }
 .site-header--wave .header-inner {
-  min-height: 80px;
+  min-height: var(--wave-header-height);
 }
 .site-header--wave .brand {
   letter-spacing: -0.055em;
-  font-size: 24px;
+  font-size: 21px;
   gap: 8px;
 }
 .site-header--wave .navigation {
@@ -104,26 +104,26 @@ body:has(.landing-hero) {
   font-weight: 450;
 }
 .amber-home .landing-hero {
-  padding: 80px 0 0;
+  padding: var(--wave-header-height) 0 0;
 }
 .amber-home .landing-hero .hero-copy {
-  padding: 0 0 64px;
-  gap: 28px;
+  padding: 0 0 54px;
+  gap: 22px;
 }
 .amber-home .landing-hero h1 {
-  font-size: clamp(34px, min(7.7vw, 12svh), 116px);
+  font-size: clamp(32px, min(6.1vw, 9.5svh), 94px);
   letter-spacing: -0.075em;
   font-weight: 520;
 }
 .amber-home .landing-hero .hero-copy p {
-  font-size: clamp(16px, 1.3vw, 20px);
+  font-size: clamp(15px, 1.13vw, 17px);
   max-width: 45ch;
   line-height: 1.55;
   font-weight: 400;
   letter-spacing: -0.018em;
   color: var(--ink);
   text-wrap: balance;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 .hero-actions {
   display: flex;
@@ -189,12 +189,12 @@ body:has(.landing-hero) {
   display: grid;
   place-items: center;
   width: max(146px, 15vw);
-  height: 94px;
+  height: 80px;
 }
 .client-track img {
   max-width: 70%;
-  width: 128px;
-  height: 48px;
+  width: 110px;
+  height: 42px;
   object-fit: contain;
   filter: grayscale(1) invert(1);
   mix-blend-mode: screen;
@@ -209,11 +209,11 @@ body:has(.landing-hero) {
   }
 }
 .folio-shell {
-  width: min(1140px, calc(100% - 2 * var(--edge)));
+  width: min(972px, 76%, calc(100% - 2 * var(--edge)));
   margin-inline: auto;
 }
 .amber-home .folio-shell h2 {
-  font-size: clamp(38px, 4.35vw, 68px);
+  font-size: clamp(32px, 3.5vw, 56px);
   line-height: 1.06;
   font-weight: 500;
   letter-spacing: -0.062em;
@@ -225,7 +225,7 @@ body:has(.landing-hero) {
 }
 .amber-home .folio-shell p {
   max-width: 42ch;
-  font-size: clamp(16px, 1.2vw, 19px);
+  font-size: clamp(15px, 1.07vw, 17px);
   line-height: 1.58;
   color: var(--dim);
   margin-top: 20px;
@@ -315,8 +315,8 @@ body:has(.landing-hero) {
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  gap: clamp(32px, 5vw, 88px);
-  padding-block: clamp(80px, 10vw, 164px);
+  gap: clamp(28px, 4vw, 72px);
+  padding-block: clamp(64px, 8vw, 132px);
 }
 .reverse {
   grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
@@ -375,7 +375,7 @@ body:has(.landing-hero) {
   display: grid;
   align-items: center;
   text-align: center;
-  padding: clamp(120px, 15vw, 220px) 0;
+  padding: clamp(100px, 12vw, 184px) 0;
 }
 .folio-cta .demo-form {
   display: grid;
@@ -414,7 +414,7 @@ body:has(.landing-hero) .footer-brand img {
 
 @media (max-width: 1050px) {
   .folio-shell {
-    width: 90%;
+    width: 85%;
   }
   .exhibit {
     gap: 32px;
@@ -429,7 +429,7 @@ body:has(.landing-hero) .footer-brand img {
     min-height: 68px;
   }
   .amber-home .landing-hero h1 {
-    font-size: min(10vw, 12svh);
+    font-size: min(8.25vw, 10svh);
   }
   .amber-home .landing-hero .hero-copy {
     padding: 0 0 60px;
@@ -446,8 +446,8 @@ body:has(.landing-hero) .footer-brand img {
   .exhibit {
     grid-template-columns: 1fr;
     gap: 32px;
-    max-width: 630px;
-    padding-block: 68px;
+    max-width: 540px;
+    padding-block: 56px;
   }
   .exhibit.reverse .product-copy {
     order: 0;
@@ -458,7 +458,7 @@ body:has(.landing-hero) .footer-brand img {
 }
 @media (max-width: 680px) {
   .folio-shell {
-    width: calc(100% - 40px);
+    width: calc(100% - 48px);
   }
   .site-header--wave .header-inner .brand {
     font-size: 20px;
@@ -467,16 +467,17 @@ body:has(.landing-hero) .footer-brand img {
     flex-direction: column;
   }
   .amber-home .hero-actions .button {
-    width: min(230px, 100%);
-    font-size: 15px;
+    width: min(208px, 100%);
+    min-height: 44px;
+    font-size: 14px;
   }
   .amber-home .landing-hero .hero-copy p {
-    width: 96%;
-    font-size: 16px;
+    width: 92%;
+    font-size: 15px;
     margin-top: 20px;
   }
   .amber-home .landing-hero h1 {
-    font-size: 10.45vw;
+    font-size: 9.35vw;
     font-weight: 540;
   }
   .amber-home .customer-band h2 {
@@ -489,7 +490,7 @@ body:has(.landing-hero) .footer-brand img {
     height: 38px;
   }
   .amber-home .folio-shell h2 {
-    font-size: clamp(32px, 8vw, 46px);
+    font-size: clamp(28px, 7.3vw, 40px);
   }
   .amber-home .sale-sticky h2 span {
     display: block;
@@ -545,7 +546,7 @@ body:has(.landing-hero) .footer-brand img {
   }
 }
 .site-header--wave .brand > svg {
-  width: 36px;
+  width: 31px;
   height: auto;
 }
 .site-header--wave .brand g[stroke] {
