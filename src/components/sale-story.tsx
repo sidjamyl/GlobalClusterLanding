@@ -248,11 +248,33 @@ export function SaleStory() {
     >
       <div className="story sale-sticky">
         <div className="scene-body" ref={scene}>
-          <div className="txt" aria-live="polite" aria-atomic="true">
-            <h2>
-              GC Suite <span className="sale-name">{sales[active][0]}</span>
-            </h2>
-            <p className="sale-description">{sales[active][1]}</p>
+          <div className="txt">
+            <div aria-live="polite" aria-atomic="true">
+              <h2>
+                GC Suite <span className="sale-name">{sales[active][0]}</span>
+              </h2>
+              <p className="sale-description">{sales[active][1]}</p>
+            </div>
+            <div
+              className="sale-timeline"
+              role="group"
+              aria-label="Étapes de la vente"
+            >
+              {["Devis", "Commande", "Facture", "Règlement", "Écriture"].map(
+                (label, i) => (
+                  <button
+                    type="button"
+                    key={label}
+                    aria-current={i === active ? "step" : undefined}
+                    data-past={i < active}
+                    onClick={() => go(i)}
+                  >
+                    <span aria-hidden="true" />
+                    {label}
+                  </button>
+                ),
+              )}
+            </div>
           </div>
           <button
             type="button"

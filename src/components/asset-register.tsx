@@ -56,6 +56,7 @@ const last = assets.length - 1;
 export function AssetRegister() {
   const section = useRef<HTMLElement>(null);
   const scroll = useRef<ScrollTrigger | null>(null);
+  const [inView, setInView] = useState(false);
   const [active, select] = useState(0);
   const previous = useRef(0);
   const asset = assets[active];
@@ -69,6 +70,10 @@ export function AssetRegister() {
     const root = section.current!;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion:no-preference)", () => {
+      const observe = new IntersectionObserver(([entry]) =>
+        setInView(entry.isIntersecting),
+      );
+      observe.observe(root);
       const update = ({ progress }: ScrollTrigger) =>
         select(Math.round(progress * last));
       // Measure the sticky stage itself so mobile browser bars don't offset the last item.
@@ -83,6 +88,8 @@ export function AssetRegister() {
         onRefresh: update,
       });
       return () => {
+        observe.disconnect();
+        setInView(false);
         scroll.current = null;
       };
     });
@@ -197,6 +204,8 @@ export function AssetRegister() {
                   type="button"
                   key={item.ref}
                   aria-pressed={i === active}
+                  aria-current={i === active ? "step" : undefined}
+                  data-past={i < active}
                   onClick={() => choose(i)}
                   onKeyDown={(e) => {
                     const offset = {
@@ -214,6 +223,7 @@ export function AssetRegister() {
                       [next]?.focus({ preventScroll: true });
                   }}
                 >
+                  <i aria-hidden="true" />
                   <Image
                     src={`/assets/studio/${i + 1}.webp`}
                     width={64}
@@ -227,15 +237,31 @@ export function AssetRegister() {
             <div className="asset-scene" aria-hidden="true">
               <div className="asset-shadow" />
               {assets.map((item, i) => (
-                <Image
+                <div
                   className="asset-model"
                   data-selected={active === i}
                   key={item.ref}
-                  src={`/assets/studio/${i + 1}.webp`}
-                  width={720}
-                  height={720}
-                  alt=""
-                />
+                >
+                  <Image
+                    src={`/assets/studio/${i + 1}.webp`}
+                    width={720}
+                    height={720}
+                    alt=""
+                  />
+                  {inView && i === active && (
+                    <Image
+                      className="turntable"
+                      src={`/assets/studio/turn-${i + 1}.webp`}
+                      width={520}
+                      height={520}
+                      alt=""
+                      unoptimized
+                      onLoad={(e) =>
+                        e.currentTarget.setAttribute("data-ready", "true")
+                      }
+                    />
+                  )}
+                </div>
               ))}
             </div>
             <div className="asset-value" aria-live="polite" aria-atomic="true">

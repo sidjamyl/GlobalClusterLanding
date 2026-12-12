@@ -168,9 +168,17 @@ try {
       undefined,
       { timeout: 3500 },
     );
+    const steps = page.locator(".sale-timeline button");
+    assert.equal(await steps.count(), 5);
+    await steps.nth(1).click();
+    assert.equal(
+      await page.locator(".sale-name").textContent(),
+      "La commande.",
+    );
+    assert.equal(await steps.nth(1).getAttribute("aria-current"), "step");
     await page.locator(".suite-screen").scrollIntoViewIfNeeded();
     await page.locator(".suite-screen").click();
-    assert.ok(await page.locator("dialog").isVisible());
+    assert.ok(await page.locator(".screen-modal").isVisible());
     await page.keyboard.press("Escape");
     const ticket = page.locator(".extraction");
     await page.locator("#connect").scrollIntoViewIfNeeded();
@@ -187,7 +195,16 @@ try {
       "/assets/studio/FA2026-008.png",
     );
     assert.equal(await page.locator(".customer-band header").count(), 0);
-    assert.equal(await page.locator(".page-grain:visible").count(), 1);
+    assert.ok(
+      await page
+        .locator(".landing-flow .page-grain")
+        .evaluateAll(
+          (els) =>
+            els.length >= 3 &&
+            els.every((el) => getComputedStyle(el).position === "relative"),
+        ),
+    );
+    assert.equal(await page.locator("#tax .counter").count(), 0);
     assert.ok(
       await page.evaluate(
         () => document.querySelector("#tax").nextElementSibling.id === "assets",
@@ -261,11 +278,26 @@ try {
         .then((s) => s.join("")),
       "2027",
     );
-    await page.getByRole("switch").click();
-    assert.match(
-      await page.locator(".pay-sheet output").first().innerText(),
-      /83.000/,
-    );
+    if (reducedMotion !== "reduce") {
+      await page
+        .locator(".asset-model .turntable[data-ready]")
+        .waitFor({ state: "visible" });
+      assert.match(
+        await page.locator(".turntable").getAttribute("src"),
+        /turn-3.webp/,
+      );
+    } else assert.equal(await page.locator(".turntable").count(), 0);
+    await page.locator("#payroll").scrollIntoViewIfNeeded();
+    assert.equal(await page.locator(".days g").count(), 5);
+    assert.equal(await page.locator(".slip .hours").textContent(), "40 h");
+    if (reducedMotion !== "reduce") {
+      await page.locator(".clock-replay").click();
+      await page.waitForFunction(
+        () => getComputedStyle(document.querySelector(".slip")).opacity === "1",
+        undefined,
+        { timeout: 8500 },
+      );
+    }
     await page.locator(".bearing button").click();
     assert.equal(
       await page.locator(".bearing").getAttribute("data-open"),
@@ -296,6 +328,29 @@ try {
       ),
       "2027",
     );
+    await page.locator(".proof-read").click();
+    const reader = page.locator(".proof-reader");
+    assert.ok(await reader.isVisible());
+    const sheet = reader.locator(".reading-page");
+    assert.ok(await sheet.evaluate((el) => el.scrollWidth === el.clientWidth));
+    await reader.getByRole("button", { name: "Agrandir la page" }).click();
+    assert.ok(await sheet.evaluate((el) => el.scrollWidth > el.clientWidth));
+    await reader.getByRole("button", { name: "Réduire la page" }).click();
+    await reader.getByRole("button", { name: "Page suivante" }).click();
+    assert.equal(
+      await reader.locator("img").getAttribute("src"),
+      "/assets/studio/engagement-2.png",
+    );
+    assert.ok(
+      await reader.evaluate((el) => el.contains(document.activeElement)),
+    );
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(
+      await reader.locator("img").getAttribute("src"),
+      "/assets/studio/engagement-1.png",
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(await reader.isHidden());
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
     assert.ok(await page.locator(".site-footer").isVisible());
     assert.deepEqual(errors, []);

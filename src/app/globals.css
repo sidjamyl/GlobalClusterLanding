@@ -1697,25 +1697,31 @@ ul {
   }
 }
 
-/* Continuous margins on the landing page and the inner routes. */
-#main-content,.landing-flow {isolation:isolate;}
-.landing-flow {position:relative;background:var(--paper);}
+/* Soft transitions live in the document, never on the viewport. */
+#main-content, .landing-flow {
+  position: relative;
+  isolation: isolate;
+}
+.landing-flow { background:var(--paper); }
 .page-grain {
- position:sticky;top:0;z-index:-1;
- overflow:clip;pointer-events:none;
- height:100lvh;margin-bottom:-100lvh;
+  position: relative;
+  z-index: -1;
+  height: 0;
+  pointer-events: none;
 }
-#main-content > .page-grain {position:fixed;inset:0;margin:0;opacity:.7;}
+.page-grain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(23vw, 430px);
+  height: clamp(370px, 52vw, 860px);
+  transform: translateY(-50%);
+  background: url("/assets/studio/grain.png") left center / 100% 100% no-repeat;
+}
+.grain-right::before { left:auto;right:0;transform:translateY(-50%) rotate(180deg); }
+#main-content > .page-grain { position:absolute; top: 260px; width:100%; }
 #main-content:has(.landing-hero) > .page-grain {display:none;}
-.page-grain canvas {
- position:absolute;top:0;left:0;max-width:none;
- transform:translate3d(0,var(--grain-y,0px),0);
- mask-image:linear-gradient(to right,#000 5%,#0007 38%,transparent 84%);
-}
-.page-grain canvas:last-child {left:auto;right:0;transform:translate3d(0,var(--grain-y,0px),0) scaleX(-1);}
-@media(max-width:1100px){
- .page-grain canvas {mask-image:linear-gradient(to right,#000, #0003 29%, transparent 62%);}
-}
-@media(max-width:680px){
- .page-grain canvas {mask-image:linear-gradient(to right,#000c, #0003 22%, transparent 43%);}
+@media (max-width:760px) {
+  .page-grain::before { width: 14vw; height: 320px; opacity:.72; }
 }

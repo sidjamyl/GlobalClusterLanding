@@ -9,7 +9,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RotateCcw, X, Maximize2 } from "lucide-react";
 import { AssetRegister } from "./asset-register";
-import { Bearing, Payroll } from "./atelier-instruments";
+import { Payroll } from "./payroll";
+import { PageGrain } from "./page-grain";
+import { Bearing } from "./atelier-instruments";
 
 function ProductCopy({
   name,
@@ -121,10 +123,7 @@ function Capture() {
           el.querySelector(".extraction"),
           {
             autoAlpha: 0,
-            xPercent: -24,
-            y: -16,
-            rotation: -5,
-            scale: 0.82,
+            y: -18,
             duration: 0.72,
             ease: "power3.out",
           },
@@ -157,8 +156,8 @@ function Capture() {
         <div className="invoice-match" />
       </div>
       <div className="extraction">
-        <span>Montant à vérifier</span>
-        <strong>121 867,90 DA</strong>
+        <span>Total à payer</span>
+        <strong>121 867,90 DA</strong>
         <button
           type="button"
           aria-label="Rejouer l’extraction du montant"
@@ -220,13 +219,15 @@ export function ProductExhibits() {
           <Capture />
         </div>
       </section>
+      <PageGrain side="left" />
       <TaxReporting />
       <AssetRegister />
+      <PageGrain />
       <section className="exhibit reverse folio-shell" id="payroll">
         <ProductCopy
           name="GC Payroll"
-          title="La paie de vos équipes."
-          copy="Retrouvez les dossiers de vos salariés et l’historique de leurs bulletins pour chaque société."
+          title="Du pointage au bulletin."
+          copy="Comparez les heures pointées au bulletin de chaque salarié avant de valider la paie."
           href="/solutions/paie-rh"
           action="Découvrir la paie"
         />
@@ -244,6 +245,7 @@ export function ProductExhibits() {
           <Bearing />
         </div>
       </section>
+      <PageGrain side="left" />
     </div>
   );
 }

@@ -35,7 +35,7 @@ export function TaxReporting() {
         },
         0,
       ).from(
-        ".tax-name,.tax-copy,.counter",
+        ".tax-name,.tax-copy",
         { y: 15, opacity: 0, duration: 0.54, stagger: 0.07 },
         0,
       );
@@ -66,7 +66,6 @@ export function TaxReporting() {
         0.44,
       );
       const top = pages.slice(-pending.length);
-      const amount = node.querySelector(".counter strong")!;
       gsap.set(
         top.map((el) => el.querySelector(".seal")),
         { opacity: 0 },
@@ -102,8 +101,6 @@ export function TaxReporting() {
             { scale: 0.98, duration: 0.08, yoyo: true, repeat: 1 },
             start + 0.26,
           )
-          .set(amount, { textContent: 17 + i }, start + 0.26)
-          .fromTo(".counter", { y: 4 }, { y: 0, duration: 0.3 }, start + 0.26)
           .to(
             el,
             {
@@ -156,13 +153,9 @@ export function TaxReporting() {
           </h2>
           <p className="tax-copy">
             {financial
-              ? "Les sept tableaux ont été approuvés. Retrouvez le détail de chaque validation pour cet exercice."
+              ? "Consultez le bilan et le compte de résultat de l’exercice. Retrouvez qui a validé chaque tableau."
               : "Repérez les tableaux en attente et retrouvez, pour chacun, qui l’a enregistré et qui l’a approuvé."}
           </p>
-          <div className="counter">
-            <strong>{financial ? 7 : 16}</strong> <em>sur {total}</em>
-            <span className="state">tableaux approuvés</span>
-          </div>
           <Link className="folio-link" href="/solutions/etats-financiers">
             Découvrir les états financiers
           </Link>

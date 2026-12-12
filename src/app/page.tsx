@@ -67,8 +67,8 @@ export default function Home() {
         </div>
       </section>
       <div className="landing-flow">
-        <PageGrain />
         <AmberApps />
+        <PageGrain />
 
         <section className="customer-band" aria-label="Références clients">
           <div className="client-viewport">
