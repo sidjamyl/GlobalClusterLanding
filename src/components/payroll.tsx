@@ -2,11 +2,9 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { RotateCcw } from "lucide-react";
 
 export function Payroll() {
   const ref = useRef<HTMLDivElement>(null);
-  const replay = useRef<gsap.core.Timeline | null>(null);
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const node = ref.current!;
@@ -21,7 +19,6 @@ export function Payroll() {
             toggleActions: "play pause resume reset",
           },
         });
-        replay.current = tl;
         tl.fromTo(
           ".punch-paper",
           { y: 142 },
@@ -76,9 +73,6 @@ export function Payroll() {
           },
           3.25,
         );
-        return () => {
-          replay.current = null;
-        };
       },
       node,
     );
@@ -404,14 +398,6 @@ export function Payroll() {
           </g>
         </g>
       </svg>
-      <button
-        type="button"
-        className="clock-replay"
-        onClick={() => replay.current?.restart()}
-        aria-label="Rejouer le pointage de la semaine"
-      >
-        <RotateCcw size={16} /> Rejouer
-      </button>
     </div>
   );
 }

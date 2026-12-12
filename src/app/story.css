@@ -487,17 +487,32 @@
 .field-screen {
   mask-image: linear-gradient(transparent 6%, black 28% 72%, transparent 95%);
 }
-.sale-sticky:before,
-.scene-tax:before,
-.scene-connect:before {
+/* Let the texture fade out before it reaches the copy and the section edges. */
+#atelier, #payroll {
+  position: relative;
+  isolation: isolate;
+}
+:is(.scene-folder, .sale-sticky, .scene-tax, .scene-connect, .scene-law, #payroll, #atelier, .asset-scene)::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.2;
-  background: radial-gradient(var(--dim) 0.75px, transparent 1px) 0 0/18px 18px;
-  mask-image: radial-gradient(ellipse 42% 60% at 75% 50%, black, transparent);
+  background: radial-gradient(circle, var(--dim) .88px, transparent 1.15px) center / 16px 16px;
+  opacity: .24;
+  mask-image: radial-gradient(ellipse 40% 49% at var(--dot-x, 73%) 50%, #000 19%, transparent 100%);
+}
+#payroll {
+  --dot-x: 26%;
+}
+.asset-scene::before {
+  inset: -10%;
+  mask-image: radial-gradient(ellipse, black 22%, transparent 71%);
+}
+@media (max-width: 840px) {
+  :is(.scene-folder, .sale-sticky, .scene-tax, .scene-connect, .scene-law, #payroll, #atelier)::before {
+    mask-image: radial-gradient(ellipse 60% 36% at 50% 68%, black 15%, transparent 92%);
+  }
 }
 [data-theme="light"] .client-track img {
   filter: grayscale(1);
@@ -961,16 +976,6 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   place-items: center;
   height: clamp(320px, 53svh, 560px);
 }
-.asset-scene:before {
-  content: "";
-  position: absolute;
-  inset: -8% -10%;
-  z-index: -2;
-  background: radial-gradient(var(--dim) 0.9px, transparent 1px) center/14px
-    14px;
-  opacity: 0.24;
-  mask-image: radial-gradient(ellipse, #000 20%, transparent 71%);
-}
 .asset-shadow {
   position: absolute;
   bottom: 9%;
@@ -1356,16 +1361,6 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
   width: min(100%, 65svh, 550px);
   text-align: center;
 }
-.punch-clock::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(var(--dim) 0.8px, transparent 1px) center/14px
-    14px;
-  opacity: 0.24;
-  mask-image: radial-gradient(ellipse, #000 22%, transparent 72%);
-}
 .punch-clock > svg {
   width: 100%;
   height: auto;
@@ -1373,23 +1368,6 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
 }
 .punch-clock text:not([font-family]) {
   font-family: var(--font-geist), sans-serif;
-}
-.clock-replay {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent;
-  font-size: 14px;
-  padding: 8px;
-  color: var(--dim);
-}
-.clock-replay:hover {
-  color: var(--ink);
-}
-@media (prefers-reduced-motion: reduce) {
-  .clock-replay {
-    display: none;
-  }
 }
 .scene-law .scene-body {
   width: min(86%, 1300px, 160svh);

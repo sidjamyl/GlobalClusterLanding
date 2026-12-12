@@ -279,27 +279,30 @@ try {
       "2027",
     );
     assert.deepEqual(
-      await page.locator(".asset-scene img").evaluateAll((images) =>
-        images.map((image) => image.getAttribute("src")),
-      ),
+      await page
+        .locator(".asset-scene img")
+        .evaluateAll((images) =>
+          images.map((image) => image.getAttribute("src")),
+        ),
       values.map((_, i) => `/assets/studio/${i + 1}.webp`),
     );
     await page.locator("#payroll").scrollIntoViewIfNeeded();
     assert.equal(await page.locator(".days g").count(), 5);
     assert.equal(await page.locator(".slip .hours").textContent(), "40 h");
     if (reducedMotion !== "reduce") {
-      await page.locator(".clock-replay").click();
+      assert.equal(await page.locator("#payroll button").count(), 0);
       await page.waitForFunction(
         () => getComputedStyle(document.querySelector(".slip")).opacity === "1",
         undefined,
         { timeout: 8500 },
       );
     }
-    await page.locator(".bearing button").click();
+    await page.locator("#atelier").scrollIntoViewIfNeeded();
     assert.equal(
-      await page.locator(".bearing").getAttribute("data-open"),
-      "false",
+      await page.locator(".bearing figcaption, .bearing button").count(),
+      0,
     );
+    assert.equal(await page.locator(".bearing-ring").count(), 3);
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

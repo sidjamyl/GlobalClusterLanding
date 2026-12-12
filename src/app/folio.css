@@ -291,10 +291,6 @@ body:has(.landing-hero) {
   background: var(--sheet);
   box-shadow: var(--shadow-control);
 }
-.bearing small {
-  font: 400 12px var(--mono);
-  color: var(--dim);
-}
 .screen-modal {
   margin: auto;
   max-width: 94vw;
@@ -329,14 +325,11 @@ body:has(.landing-hero) {
   order: 1;
 }
 .bearing-view {
-  background: radial-gradient(circle, #8883 0.8px, transparent 1px) center /
-    12px 12px;
   display: grid;
   place-items: center;
   position: relative;
 }
-.asset-graph div,
-.bearing figcaption {
+.asset-graph div {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -369,33 +362,12 @@ body:has(.landing-hero) {
 }
 .bearing-ring img {
   width: 100%;
-  transition: transform 0.65s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
-.bearing[data-open="true"] .bearing-ring:first-child img {
+.bearing-ring:first-child img {
   transform: translate(52%, 12%);
 }
-.bearing[data-open="true"] .bearing-ring:last-child img {
+.bearing-ring:last-child img {
   transform: translate(-52%, -12%);
-}
-.bearing figcaption {
-  font-size: 15px;
-}
-.bearing small {
-  margin-left: 6px;
-}
-.bearing button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #222;
-  color: #fff;
-  border-radius: 7px;
-  box-shadow: 0 0 0 1px #fff3;
-  padding: 8px 12px;
-}
-.bearing button svg {
-  width: 14px;
-  height: 14px;
 }
 .folio-cta {
   isolation: isolate;
@@ -532,14 +504,6 @@ body:has(.landing-hero) .footer-brand img {
   .switcher button {
     font-size: 13px;
     padding: 6px 10px;
-  }
-  .bearing figcaption,
-  .bearing button {
-    font-size: 13px;
-  }
-  .bearing small {
-    display: block;
-    margin: 4px 0 0;
   }
   .demo-form > div {
     flex-direction: column;

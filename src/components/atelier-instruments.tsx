@@ -1,12 +1,11 @@
-"use client";
 import Image from "next/image";
-import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
-
 export function Bearing() {
-  const [open, setOpen] = useState(true);
   return (
-    <figure className="bearing" data-open={open}>
+    <figure
+      className="bearing"
+      role="img"
+      aria-label="Vue éclatée d’un roulement à billes"
+    >
       <div className="bearing-view" aria-hidden="true">
         {[6, 7, 8].map((n) => (
           <div key={n} className="bearing-ring">
@@ -19,15 +18,6 @@ export function Bearing() {
           </div>
         ))}
       </div>
-      <figcaption>
-        <span>
-          Roulement à billes <small>PR-6205</small>
-        </span>
-        <button aria-pressed={open} onClick={() => setOpen(!open)}>
-          {open ? <Minus /> : <Plus />}
-          {open ? "Assembler" : "Vue éclatée"}
-        </button>
-      </figcaption>
     </figure>
   );
 }
