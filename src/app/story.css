@@ -1305,22 +1305,6 @@ main:has(.amber-home) + .site-footer .footer-grid a:hover {
 .asset-list button[data-past="true"]:before {
   background-size: 100% 100%;
 }
-.asset-model img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.asset-model .turntable {
-  visibility: hidden;
-}
-.asset-model:has(.turntable[data-ready]) img:first-child {
-  visibility: hidden;
-}
-.asset-model .turntable[data-ready] {
-  visibility: inherit;
-}
 @media (max-width: 1020px) and (min-width: 841px) {
   .asset-list button {
     padding-left: 22px;

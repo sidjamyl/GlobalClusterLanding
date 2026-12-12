@@ -278,15 +278,12 @@ try {
         .then((s) => s.join("")),
       "2027",
     );
-    if (reducedMotion !== "reduce") {
-      await page
-        .locator(".asset-model .turntable[data-ready]")
-        .waitFor({ state: "visible" });
-      assert.match(
-        await page.locator(".turntable").getAttribute("src"),
-        /turn-3.webp/,
-      );
-    } else assert.equal(await page.locator(".turntable").count(), 0);
+    assert.deepEqual(
+      await page.locator(".asset-scene img").evaluateAll((images) =>
+        images.map((image) => image.getAttribute("src")),
+      ),
+      values.map((_, i) => `/assets/studio/${i + 1}.webp`),
+    );
     await page.locator("#payroll").scrollIntoViewIfNeeded();
     assert.equal(await page.locator(".days g").count(), 5);
     assert.equal(await page.locator(".slip .hours").textContent(), "40 h");

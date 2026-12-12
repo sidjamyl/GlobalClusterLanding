@@ -3,13 +3,8 @@
 global_settings {assumed_gamma 1.0 max_trace_level 6}
 background {color rgbt <0,0,0,1>}
 camera {orthographic location <6,4,-10> right 5*x up 5*y look_at 0}
-#ifdef (Turn)
-light_source {<-5,9,-3> rgb 1.32}
-light_source {<3,4,5> rgb 1.65}
-#else
 light_source {<-5,9,-3> rgb 1.32 area_light 4*x,4*z,5,5 adaptive 1 jitter}
 light_source {<3,4,5> rgb 1.65 area_light 3*x,4*y,4,4 adaptive 1}
-#end
 light_source {<3,1,-7> rgb <.4,.42,.48>}
 sphere {0,50 hollow no_image no_shadow inverse pigment{gradient y color_map{[0 rgb .04][.27 rgb 1.7][.45 rgb .08][.49 rgb .04][.50 rgb 2][.57 rgb 3][.58 rgb .15][.76 rgb .2][.79 rgb 4][.93 rgb 2][1 rgb .04]} scale 100 translate -50*y rotate <12,0,28>} finish{emission 1 diffuse 0}}
 #declare Silver=texture{pigment{rgb <.57,.60,.63>} finish{diffuse .48 specular .7 roughness .009 reflection .34 metallic}}
@@ -24,8 +19,7 @@ sphere {0,50 hollow no_image no_shadow inverse pigment{gradient y color_map{[0 r
 #macro Ring(R,I,W,T)
 difference{object{Round_Cylinder(-W*z,W*z,R,.026,0)} cylinder{-2*z,2*z,I} texture{T}}
 #end
-#ifndef (Model) #declare Model=frame_number; #end
-#switch(Model)
+#switch(frame_number)
 #case(1)
 union{
  Rod(-1.32*z,1.34*z,1,Grey)
@@ -53,7 +47,6 @@ union{
  Rod(<.5,1.23,J*.42>,<.79,1.23,J*.42>,.117,Black)
  #end
  rotate -17*y scale .93
- #ifdef (Turn) rotate y*360*clock #end
 }
 #break
 #case(2)
@@ -71,8 +64,6 @@ union{
  box{<-1.89,.12,-.067>,<1.89,2.47,-.063> pigment{bozo color_map{[0 rgb .004][.38 rgb .018][.5 rgb <.4,.04,.01>][.56 rgb <1,.17,.02>][.59 rgb <.9,.05,.01>][.65 rgb .01][1 rgb .04]} scale <3,.6,1> rotate 25*z} finish{emission .5}}
  rotate x*13 translate <0,-.78,1.27>}
  scale .97 translate -.4*z
- #ifdef (Turn) scale .96 #end
- #ifdef (Turn) rotate y*360*clock #end
 }
 #break
 #case(3)
@@ -96,7 +87,6 @@ union{
  #end
  Rod(<.1,-.65,-.28>,<.99,-.65,-.28>,.036,Black)
  Block(<1.06,-.65,-.28>,<.29,.08,.23>,.03,Orange)
- #ifdef (Turn) rotate y*360*clock #end
 }
 #break
 #case(4)
@@ -117,7 +107,6 @@ union{
  #end
  #end
  rotate 23*y scale .9
- #ifdef (Turn) rotate y*360*clock #end
 }
 #break
 #case(5)
@@ -132,17 +121,8 @@ union{
  #for(J,-2,2)
  Block(<1.46,0,J*.49>,<.09,3.16,.039>,.009,Silver)
  #end
- #ifdef (Turn)
- #for(J,-3,3)
- Block(<J*.47,0,1.1>,<.04,3.16,.1>,.009,Silver)
- #end
- #for(J,-2,2)
- Block(<-1.46,0,J*.49>,<.09,3.16,.039>,.009,Silver)
- #end
- #end
  Block(<.49,1.77,.44>,<1.45,.42,.88>,.016,White)
  Block(<0,-1.02,-1.32>,<1.5,.095,.8>,.012,Orange)
- #ifdef (Turn) rotate y*360*clock #end
 }
 #break
 #case(6)
