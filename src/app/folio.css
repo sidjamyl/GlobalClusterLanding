@@ -132,17 +132,25 @@ body:has(.landing-hero) {
   gap: 12px;
   flex-wrap: wrap;
 }
-.hero-tide {
+.amber-home .landing-hero {
+  overflow: visible;
+}
+.amber-home .landing-flow {
+  background-color: transparent;
+}
+.hero-current {
+  pointer-events: none;
   position: absolute;
   inset: 0;
+}
+.hero-tide {
+  position: absolute;
+  inset: auto 0 -18% 0;
   width: 100%;
-  height: 100%;
+  height: 110%;
   pointer-events: none;
   color: var(--accent);
-  mask-image:
-    radial-gradient(ellipse 66% 70% at 50% 50%, transparent 42%, #000 85%),
-    linear-gradient(transparent 6%, #000 20%);
-  mask-composite: intersect;
+  mask-image: linear-gradient(transparent 46%, black 70% 93%, transparent);
 }
 .hero-tide.field-static {
   background: radial-gradient(currentColor 1.8px, transparent 2px) 0 0/7px 7px;
@@ -438,10 +446,7 @@ body:has(.landing-hero) .footer-brand img {
     max-width: 40ch;
   }
   .hero-tide {
-    mask-image:
-      radial-gradient(ellipse 75% 65% at 50% 50%, transparent 44%, #000 85%),
-      linear-gradient(transparent 8%, #000 22%);
-    mask-composite: intersect;
+    mask-image: linear-gradient(transparent 54%, black 74% 93%, transparent);
   }
   .exhibit {
     grid-template-columns: 1fr;
@@ -624,4 +629,46 @@ body:has(.landing-hero) .footer-brand img {
   .site-header--wave .brand > svg {
     width: 24px;
   }
+}
+
+.site-header--wave {
+  position: fixed;
+  background: color-mix(in srgb, var(--paper) 89%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+}
+.site-header--wave .navigation .nav-demo {
+  background: linear-gradient(#e5440a, #c83300);
+  box-shadow: inset 0 1px 1px #fff6, 0 0 0 1px #bf3400, 0 2px 4px #0002;
+  color: white;
+  padding: 8px 13px;
+  border-radius: 8px;
+  line-height: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.site-header--wave .navigation .nav-demo:hover {
+  color: white;
+  text-decoration: none;
+  filter: brightness(.94);
+}
+@media (min-width: 851px) {
+  .site-header--wave .navigation .nav-demo { display: none; }
+  .site-header--wave .header-inner .navigation { gap: clamp(12px, 1.35vw, 22px); }
+  .site-header--wave[data-compact] .navigation .header-platform {
+    background: transparent;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+}
+@media (min-width: 1110px) {
+  .site-header--wave[data-compact] .navigation .nav-demo { display: inline-flex; }
+  .site-header--wave .header-inner { gap: 18px; width: min(94%, max(1010px, 82%), 1216px); }
+}
+@media (max-width: 850px) {
+  .site-header--wave .navigation .nav-demo { text-align: center; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tide { mask-image: linear-gradient(transparent 54%, black 74% 84%, transparent 92%); }
 }

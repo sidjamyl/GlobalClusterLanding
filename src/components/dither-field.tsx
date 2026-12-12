@@ -32,9 +32,13 @@ float scene(vec2 uv, float t) {
   vec2 centre = cell * size / u_size.y;
   float tone = noise(centre * 1.4 + vec2(t * 0.06, 0.0)) * 0.6 + noise(centre * 3.0 - vec2(0.0, t * 0.05)) * 0.4;
   tone = smoothstep(0.3, 0.74, tone);
-  vec2 edge = abs(uv - vec2(.5,.51));
-  float distance = length(edge * vec2(1.05,1.14));
-  float density = smoothstep(.29,.64,distance + (tone-.5)*.24);
+  // One rolling band crosses the fold and dissolves on both sides.
+  float x = uv.x;
+  float crest = .205 + .066*cos(5.6*x + .45*sin(t*.29))
+                + .039*sin(9.*x + t*.18) + .038*x;
+  float spread = .145 + .10*pow(abs(x*2.-1.), 2.);
+  float density = 1. - smoothstep(.016, spread, abs(uv.y - crest) + (tone-.5)*.084);
+  density *= smoothstep(.018, .15, uv.y);
   return step(bayer4(cell), density) * .92;
 }
 

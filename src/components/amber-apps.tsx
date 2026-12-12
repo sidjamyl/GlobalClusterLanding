@@ -6,35 +6,29 @@ import { useScene, type SceneAnimation } from "./scene-motion";
 const openFolder: SceneAnimation = (tl, panel) => {
   const hero = panel.closest(".amber-home")?.querySelector(".landing-hero");
   if (hero) {
-    // GreenSock/bGRdvMy: pin the outgoing panel while the next travels over it.
-    gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: "bottom bottom",
-          end: "bottom top",
-          pin: true,
-          pinSpacing: false,
-          scrub: true,
-          refreshPriority: 1,
-        },
-      })
-      .to(hero.querySelector(".hero-copy"), {
-        scale: 0.88,
-        yPercent: -14,
-        opacity: 0.14,
-        ease: "none",
-      });
+    // Keep both sections in the normal flow. Only the ink recedes.
+    gsap.to(hero.querySelector(".hero-current"), {
+      yPercent: -3,
+      scaleX: 1.12,
+      opacity: 0,
+      ease: "power1.in",
+      scrollTrigger: {
+        trigger: hero,
+        start: "top top",
+        end: "bottom 8%",
+        scrub: true,
+      },
+    });
   }
   tl.from(
     ".case",
     {
       duration: 1.1,
-      yPercent: 36,
-      rotationZ: 12,
-      rotationX: 46,
-      rotationY: 18,
-      scale: 0.82,
+      yPercent: 14,
+      rotationZ: 1,
+      rotationX: 14,
+      rotationY: 3,
+      scale: 0.95,
       ease: "power3.out",
     },
     0,

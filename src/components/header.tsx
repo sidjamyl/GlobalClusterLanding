@@ -19,6 +19,17 @@ const destinations = [
 
 export function Header() {
   const pathname = usePathname();
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const actions = document.querySelector(".hero-actions");
+    if (!actions) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      header.current?.toggleAttribute("data-compact", entry.boundingClientRect.bottom <= 68);
+    }, { rootMargin: "-68px 0px 0px" });
+    observer.observe(actions);
+    return () => observer.disconnect();
+  }, [pathname]);
   const [byRole, setByRole] = useState(false);
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -89,6 +100,7 @@ export function Header() {
   );
   return (
     <header
+      ref={header}
       className={
         pathname === "/" ? "site-header site-header--wave" : "site-header"
       }
@@ -196,6 +208,9 @@ export function Header() {
           >
             Se connecter <ArrowUpRight size={14} />
           </Link>
+          {pathname === "/" && (
+            <a className="nav-demo" href="#demo" onClick={closeMenus}>Demander une démo</a>
+          )}
         </nav>
         <div className="theme-control">
           {pathname === "/" && <LandingColorPicker />}

@@ -33,7 +33,9 @@ export default function Home() {
   return (
     <div className="amber-home">
       <section className="landing-hero" aria-labelledby="amber-title">
-        <DitherField />
+        <div className="hero-current" aria-hidden="true">
+          <DitherField />
+        </div>
         <div className="sheet hero-copy">
           <div>
             <h1 id="amber-title">
