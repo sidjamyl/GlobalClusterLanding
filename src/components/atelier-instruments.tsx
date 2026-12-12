@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { ChevronsLeftRight, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 
 const assets = [
   {
@@ -173,100 +173,6 @@ export function Bearing() {
         </button>
       </figcaption>
     </figure>
-  );
-}
-
-const statements = [
-  {
-    label: "Balance",
-    items: [
-      ["Matériel brut", "600 000"],
-      ["Amortissements", "−240 000"],
-      ["Clients", "40 000"],
-      ["Banque", "80 000"],
-    ],
-    total: "",
-    sum: "",
-  },
-  {
-    label: "Bilan",
-    items: [
-      ["Matériel net", "360 000"],
-      ["Créances clients", "40 000"],
-      ["Disponibilités", "80 000"],
-    ],
-    total: "Actif présenté",
-    sum: "480 000",
-  },
-];
-
-export function Comparison() {
-  const [split, move] = useState(50);
-  return (
-    <div className="compare-demo instrument">
-      <div
-        className="switcher"
-        role="group"
-        aria-label="Afficher les documents"
-      >
-        {["Balance", "Comparer", "Bilan"].map((item, i) => (
-          <button
-            key={item}
-            aria-pressed={i === (split === 100 ? 0 : split === 0 ? 2 : 1)}
-            onClick={() => move([100, 50, 0][i])}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-      <div
-        className="compare-sheet"
-        data-view={split === 0 || split === 100 ? "single" : "split"}
-      >
-        {statements.map((item, i) => (
-          <div
-            key={item.label}
-            className="statement"
-            style={{
-              clipPath: i
-                ? `inset(0 0 0 ${split}%)`
-                : `inset(0 ${100 - split}% 0 0)`,
-            }}
-          >
-            <div className="statement-head">
-              <strong>{item.label}</strong>
-              <span>31/12/2026</span>
-            </div>
-            <dl>
-              {item.items.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value} DA</dd>
-                </div>
-              ))}
-              {item.sum && (
-                <div className="statement-total">
-                  <dt>{item.total}</dt>
-                  <dd>{item.sum} DA</dd>
-                </div>
-              )}
-            </dl>
-          </div>
-        ))}
-        <div className="compare-grip" style={{ left: split + "%" }}>
-          <ChevronsLeftRight size={18} />
-        </div>
-        <input
-          type="range"
-          min="0"
-          max="100"
-          value={split}
-          aria-label="Part de la balance visible"
-          aria-valuetext={split + " %"}
-          onChange={(event) => move(event.currentTarget.valueAsNumber)}
-        />
-      </div>
-    </div>
   );
 }
 

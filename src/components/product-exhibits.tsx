@@ -1,26 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { TaxReporting } from "./tax-reporting";
+import { SceneField } from "./scene-motion";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  ArrowUpRight,
-  Check,
-  FileText,
-  RotateCcw,
-  ScanLine,
-  X,
-  BookOpen,
-  Maximize2,
-} from "lucide-react";
-import {
-  AssetRegister,
-  Bearing,
-  Comparison,
-  Payroll,
-} from "./atelier-instruments";
+import { RotateCcw, X, Maximize2 } from "lucide-react";
+import { AssetRegister, Bearing, Payroll } from "./atelier-instruments";
 
 function ProductCopy({
   name,
@@ -44,159 +32,59 @@ function ProductCopy({
       {href && (
         <Link className="folio-link" href={href}>
           {action}
-          <ArrowUpRight size={16} />
         </Link>
       )}
     </div>
   );
 }
 
-const screens = [
-  {
-    tab: "Comptabiliser",
-    file: "suite-journal",
-    width: 1433,
-    height: 258,
-    alt: "Choix du journal et commande Comptabiliser dans GC Suite.",
-  },
-  {
-    tab: "Rechercher",
-    file: "suite-ecritures",
-    width: 1182,
-    height: 470,
-    alt: "Recherche d’écritures par journal, période, compte et numéro de pièce.",
-  },
-];
-
 function Automation() {
-  const [screen, setScreen] = useState(0);
   const modal = useRef<HTMLDialogElement>(null);
-  const selected = screens[screen];
-  useLayoutEffect(() => {
-    // Switching the image changes the positions of all following triggers.
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(frame);
-  }, [screen]);
+  const screen = (
+    <Image
+      src="/assets/studio/suite-automation.png"
+      width={1986}
+      height={1044}
+      alt="GC Suite, traitements automatisés. Saisie guidée, gestion des abonnements, réaffectation des comptes et lettrage automatique."
+    />
+  );
   return (
     <section className="automation">
+      <SceneField edge="screen" />
       <div className="folio-shell">
-        <div className="product-copy">
-          <h2>Automatisez vos écritures.</h2>
-          <p>
-            Choisissez le journal sur la pièce et lancez la comptabilisation.
-            Retrouvez ensuite l’écriture par compte, par période ou par numéro
-            de pièce.
-          </p>
-        </div>
-        <div className="automation-flow" aria-hidden="true">
-          <span>
-            <FileText />
-            Pièce
-          </span>
-          <i />
-          <span>
-            <BookOpen />
-            Journal
-          </span>
-          <i />
-          <span>
-            <Check />
-            Écriture
-          </span>
-        </div>
-        <div className="suite-screen">
-          <div className="suite-toolbar">
-            <strong>GC Suite</strong>
-            <div
-              className="switcher"
-              role="group"
-              aria-label="Vues de GC Suite"
-            >
-              {screens.map((s, i) => (
-                <button
-                  key={s.tab}
-                  aria-pressed={screen === i}
-                  onClick={() => setScreen(i)}
-                >
-                  {s.tab}
-                </button>
-              ))}
-            </div>
-            <button
-              className="zoom-screen"
-              onClick={() => modal.current?.showModal()}
-              aria-label="Agrandir la capture"
-            >
-              <Maximize2 size={16} />
-            </button>
-          </div>
-          <div className="suite-image">
-            <Image
-              key={selected.file}
-              src={`/assets/${selected.file}.webp`}
-              width={selected.width}
-              height={selected.height}
-              alt={selected.alt}
-            />
-          </div>
-          {screen === 0 && (
-            <div className="journal-demo">
-              <header>
-                Exemple d’encaissement <span>VR-061</span>
-              </header>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Compte</th>
-                    <th>Débit</th>
-                    <th>Crédit</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Banque</td>
-                    <td>80 000 DA</td>
-                    <td>—</td>
-                  </tr>
-                  <tr>
-                    <td>Client</td>
-                    <td>—</td>
-                    <td>80 000 DA</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
+        <h2>Automatisez vos écritures récurrentes.</h2>
+        <p>
+          Préparez un modèle, vérifiez les échéances, puis générez les
+          écritures.
+        </p>
+        <button
+          type="button"
+          className="suite-screen"
+          aria-label="Agrandir les traitements automatisés de GC Suite"
+          onClick={() => modal.current?.showModal()}
+        >
+          {screen}
+          <Maximize2 className="zoom-screen" size={18} />
+        </button>
         <dialog
           className="screen-modal"
+          aria-label="Traitements automatisés"
           ref={modal}
-          aria-label="Capture de GC Suite"
         >
           <button
-            className="button secondary"
+            type="button"
+            aria-label="Fermer"
             onClick={() => modal.current?.close()}
           >
-            <X size={16} />
-            Fermer
+            <X />
           </button>
-          <div>
-            <Image
-              src={`/assets/${selected.file}.webp`}
-              width={selected.width}
-              height={selected.height}
-              alt={selected.alt}
-            />
-          </div>
+          <div>{screen}</div>
         </dialog>
       </div>
     </section>
   );
 }
-
-const phases = ["Réception", "Extraction", "Contrôle", "Approbation"];
 function Capture() {
-  const [stage, setStage] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
   useLayoutEffect(() => {
@@ -212,7 +100,6 @@ function Capture() {
         duration: 0.65,
         ease: "power3.out",
       })
-        .call(() => setStage(1), [], 0.78)
         .fromTo(
           el.querySelector(".scan"),
           { top: "0%", opacity: 1 },
@@ -221,12 +108,26 @@ function Capture() {
         )
         .set(el.querySelector(".scan"), { opacity: 0 })
         .from(
-          el.querySelectorAll(".extraction dl div"),
-          { opacity: 0, x: -16, stagger: 0.3, duration: 0.45 },
-          1.16,
+          el.querySelector(".receipt strong span"),
+          {
+            backgroundColor: "transparent",
+            duration: 0.28,
+          },
+          1.8,
         )
-        .call(() => setStage(2), [], 2.45)
-        .call(() => setStage(3), [], 4);
+        .from(
+          el.querySelector(".extraction"),
+          {
+            autoAlpha: 0,
+            xPercent: -24,
+            y: -16,
+            rotation: -5,
+            scale: 0.82,
+            duration: 0.72,
+            ease: "power3.out",
+          },
+          1.94,
+        );
       ScrollTrigger.create({
         trigger: el,
         start: "top 72%",
@@ -241,69 +142,37 @@ function Capture() {
     });
     return () => media.revert();
   }, []);
-  function jump(i: number) {
-    timeline.current?.pause([0.66, 1.94, 2.7, 4][i]);
-    setStage(i);
-  }
   return (
-    <div ref={panel} className="capture instrument" data-stage={stage}>
+    <div ref={panel} className="capture instrument">
       <div className="documents">
         <div className="receipt">
           <div className="scan" />
-          <h3>Facture</h3>
-          <span>Fournitures Atlas</span>
-          <small>FA-024</small>
-          <div className="receipt-lines" />
-          <div>10 bureaux</div>
-          <strong>120 000 DA</strong>
-          <div className="barcode" />
+          <h3>Imprimerie du Port</h3>
+          <span>Alger</span>
+          <b>Facture FA-135</b>
+          <div>50 cartons de papier A4</div>
+          <div>
+            Montant HT <span>50 000 DA</span>
+          </div>
+          <div>
+            TVA <span>9 500 DA</span>
+          </div>
+          <strong>
+            Net à payer <span>59 500 DA</span>
+          </strong>
+          <small>Règlement par virement</small>
         </div>
         <div className="extraction">
-          <header>
-            {stage === 3 ? <Check /> : <ScanLine />}
-            {
-              ["Pièce reçue", "Extraction", "À contrôler", "Pièce approuvée"][
-                stage
-              ]
-            }
-          </header>
-          <dl>
-            <div>
-              <dt>Fournisseur</dt>
-              <dd>Fournitures Atlas</dd>
-            </div>
-            <div>
-              <dt>Référence</dt>
-              <dd>FA-024</dd>
-            </div>
-            <div>
-              <dt>Montant</dt>
-              <dd>120 000 DA</dd>
-            </div>
-          </dl>
+          <span>Montant à vérifier</span>
+          <strong>59 500 DA</strong>
+          <button
+            type="button"
+            aria-label="Rejouer l’extraction du montant"
+            onClick={() => timeline.current?.restart()}
+          >
+            <RotateCcw aria-hidden="true" size={15} />
+          </button>
         </div>
-      </div>
-      <div className="capture-controls">
-        <div role="group" aria-label="Traitement de la facture">
-          {phases.map((name, i) => (
-            <button
-              key={name}
-              onClick={() => jump(i)}
-              aria-pressed={stage === i}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-        <button
-          aria-label="Rejouer le traitement"
-          onClick={() => {
-            setStage(0);
-            timeline.current?.restart();
-          }}
-        >
-          <RotateCcw size={16} />
-        </button>
       </div>
     </div>
   );
@@ -318,16 +187,17 @@ export function ProductExhibits() {
       const el = root.current!;
       const section = el.querySelector(".automation")!;
       gsap.from(section.querySelector(".suite-screen"), {
-        rotationX: 22,
-        y: 90,
-        scale: 0.88,
-        transformOrigin: "50% 0%",
-        ease: "none",
+        rotationX: 42,
+        yPercent: -42,
+        scale: 0.55,
+        opacity: 0,
+        transformOrigin: "50% 90%",
+        ease: "power2.out",
         scrollTrigger: {
           trigger: section,
           start: "top 82%",
-          end: "center 55%",
-          scrub: 0.3,
+          end: "center 52%",
+          scrub: 0.55,
         },
       });
       gsap.from(el.querySelectorAll(".bearing-ring"), {
@@ -337,7 +207,7 @@ export function ProductExhibits() {
         scrollTrigger: {
           trigger: el.querySelector(".bearing"),
           start: "top 92%",
-          end: "center 55%",
+          end: "center 52%",
           scrub: 0.25,
         },
       });
@@ -347,13 +217,16 @@ export function ProductExhibits() {
   return (
     <div className="exhibits" ref={root}>
       <Automation />
-      <section className="exhibit folio-shell" id="connect">
-        <ProductCopy
-          name="GC Connect"
-          title="Vos factures fournisseurs."
-          copy="GC Connect extrait les données comptables et les lignes d’écriture de vos factures PDF. Vérifiez les montants avant d’approuver chaque pièce."
-        />
-        <Capture />
+      <section className="scene-connect" id="connect">
+        <SceneField edge="connect" />
+        <div className="exhibit folio-shell">
+          <ProductCopy
+            name="GC Connect"
+            title="Vérifiez la facture à la source."
+            copy="GC Connect extrait les lignes d’écriture de vos factures PDF. Comparez les montants à la facture d’origine avant d’approuver la pièce."
+          />
+          <Capture />
+        </div>
       </section>
       <section className="asset-section" id="assets">
         <div className="folio-shell">
@@ -365,21 +238,12 @@ export function ProductExhibits() {
           <AssetRegister />
         </div>
       </section>
-      <section className="exhibit folio-shell" id="tax">
-        <ProductCopy
-          name="GC Tax Reporting"
-          title="De la balance au bilan."
-          copy="Importez votre balance Excel ou TXT, contrôlez les comptes et préparez vos états financiers et votre liasse fiscale."
-          href="/solutions/etats-financiers"
-          action="Découvrir les états financiers"
-        />
-        <Comparison />
-      </section>
+      <TaxReporting />
       <section className="exhibit reverse folio-shell" id="payroll">
         <ProductCopy
           name="GC Payroll"
           title="La paie de vos équipes."
-          copy="Saisissez les variables du mois et simulez la paie avant validation. Ajoutez une prime pour voir son effet sur le salaire brut."
+          copy="Retrouvez les dossiers de vos salariés et l’historique de leurs bulletins pour chaque société."
           href="/solutions/paie-rh"
           action="Découvrir la paie"
         />
@@ -390,7 +254,7 @@ export function ProductExhibits() {
           <ProductCopy
             name="Gestion PR"
             title="Les pièces de rechange."
-            copy="Gérez les pièces de votre atelier par référence. Décomposez le roulement PR-6205 pour voir ses deux bagues et sa rangée de billes."
+            copy="Retrouvez les pièces de votre atelier par référence, du roulement à billes à la bague de rechange."
             href="/solutions/gestion-pr"
             action="Découvrir Gestion PR"
           />

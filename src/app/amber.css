@@ -501,51 +501,7 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
   100% { opacity: 0; scale: 1; }
 }
 @keyframes hero-await { from { opacity: 0; } to { opacity: 1; } }
-.amber-apps {
-
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: 100svh;
-  color: #fff;
-  background: var(--panel-night);
-}
-.amber-apps-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 5vw, 88px);
-  padding-block: clamp(50px, 9svh, 108px);
-}
-.amber-apps-copy .hero-word-mask { display: block; }
-.amber-home .amber-apps-copy h2 {
-  font: 490 clamp(36px, 4.9vw, 76px)/1.01 var(--font-geist), system-ui, sans-serif;
-  letter-spacing: -.065em;
-  color: #fff;
-}
-.amber-home .amber-apps-copy h2 * { color: inherit; }
-.sale-steps {
-  list-style: none;
-  padding: 0;
-  margin: clamp(24px, 3vw, 44px) 0 0;
-  color: #ddd;
-  font: 450 clamp(18px, 1.65vw, 27px)/1.35 var(--font-geist), system-ui, sans-serif;
-  letter-spacing: -.025em;
-}
-.sale-steps li { position: relative; display: flex; align-items: center; min-height: 2.45em; padding-left: 1.5em; }
-.sale-dot, .sale-line { position: absolute; background: var(--signature-orange); }
-.sale-dot { left: 0; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; }
-.sale-line { left: 3.5px; width: 1px; top: 50%; height: 100%; opacity: .7; transform-origin: top; }
-.sale-mask { overflow: clip; }
-.sale-label { display: block; }
-.amber-apps .dh-hub { --dh-accent: var(--signature-orange); }
-.amber-apps[data-hub-entered] .dh-hub-wire { animation: dh-hub-draw 1.6s var(--dh-hub-ease) backwards; }
-.amber-apps[data-hub-entered] .dh-hub-spark { animation-play-state: running; }
-.amber-apps[data-hub-entered] .dh-hub-logo::before { animation: dh-hub-breathe 5s ease-in-out infinite; }
 @media (max-width: 849px) {
-  .amber-apps .amber-apps-layout { gap: 42px; }
-  .amber-home .amber-apps-copy h2 { font-size: clamp(36px, 9.5vw, 60px); }
   .amber-home .landing-hero h1 { font-size: clamp(34px, 10.1vw, 75px); }
   .landing-hero .hero-copy > [data-hero-reveal] { width: min(100%, 390px); }
   .site-header--wave .header-inner { column-gap: 8px; }
@@ -557,13 +513,9 @@ body,.site-header,.site-footer{background:var(--paper);color:var(--ink)}
 .demo-logo-strip ul { width: 100%; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
 @media (max-width: 849px) {
   .demo-logo-strip ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .amber-apps { min-height: auto; }
-  .amber-apps-layout { grid-template-columns: 1fr; }
-  .amber-apps .dh-hub { width: min(100%, 550px); justify-self: center; }
 }
 .demo-logo-strip li { width: 100%; justify-items: center; }
 .demo-logo-strip img { max-width: 100%; }
-.amber-home .dh-hub-apps p { color: inherit; font-size: inherit; }
 
 body:has(.amber-home) { --panel-night: #101010; }
 .landing-night, main:has(.amber-home) + .site-footer {

@@ -4,7 +4,6 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/site";
 import "./globals.css";
 import "./amber.css";
-import "./app-hub.css";
 const geist = localFont({
   src: "../../public/fonts/geist-latin-wght-normal.woff2",
   variable: "--font-geist",
@@ -23,7 +22,6 @@ export const metadata: Metadata = {
     process.env.SITE_INDEXABLE === "true"
       ? { index: true, follow: true }
       : { index: false, follow: false },
-  icons: { icon: "/wp-content/uploads/2022/12/logo_globalcluster-150x150.png" },
 };
 const themeScript = `try{var t=localStorage.getItem('gc-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}`;
 export default function RootLayout({

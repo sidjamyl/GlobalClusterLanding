@@ -1,5 +1,4 @@
 "use client";
-import { Mail } from "lucide-react";
 import { company } from "@/lib/content";
 
 export function DemoForm() {
@@ -29,10 +28,7 @@ export function DemoForm() {
           placeholder="nom@entreprise.dz"
           required
         />
-        <button className="button">
-          <Mail size={16} />
-          Préparer l’e-mail
-        </button>
+        <button className="button">Préparer l’e-mail</button>
       </div>
       <a href={"mailto:" + company.email}>{company.email}</a>
     </form>

@@ -1,225 +1,260 @@
 import { useId } from "react";
-
-const documents = [
-  ["Devis", "DV-018", "10 × 12 000 DA", "120 000 DA"],
-  ["Commande", "BC-483", "Devis DV-018", "120 000 DA"],
-  ["Facture", "FA-024", "Commande BC-483", "120 000 DA"],
-  ["Virement", "VR-061", "Facture FA-024", "80 000 DA"],
-  ["Banque", "VR-061", "Journal de banque", "80 000 DA"],
-];
-
-// One illustration per operation. The same paper follows the sale.
+export const sales = [
+  [
+    "Le devis.",
+    "Un client demande dix bureaux à 12 000 DA chacun. Vous lui proposez un devis de 120 000 DA.",
+    "Devis",
+    "DV-018",
+    "10 × 12 000 DA",
+    "120 000 DA",
+    "Quantité",
+    "10 bureaux",
+  ],
+  [
+    "La commande.",
+    "Le client accepte le devis. Vous enregistrez sa commande pour les dix bureaux.",
+    "Commande",
+    "BC-483",
+    "Devis DV-018",
+    "120 000 DA",
+    "Commande",
+    "Confirmée",
+  ],
+  [
+    "La facture.",
+    "Vous facturez les dix bureaux. Le client vous doit désormais 120 000 DA.",
+    "Facture",
+    "FA-024",
+    "Commande BC-483",
+    "120 000 DA",
+    "À recevoir",
+    "120 000 DA",
+  ],
+  [
+    "Le règlement.",
+    "Un virement de 80 000 DA arrive. Il reste 40 000 DA à encaisser sur la facture.",
+    "Virement",
+    "VR-061",
+    "Facture FA-024",
+    "80 000 DA",
+    "Solde client",
+    "40 000 DA",
+  ],
+  [
+    "L’écriture.",
+    "Le règlement apparaît au débit du compte banque et au crédit du compte client.",
+    "Banque",
+    "VR-061",
+    "Journal de banque",
+    "80 000 DA",
+    "Crédit client",
+    "80 000 DA",
+  ],
+] as const;
 export function SaleIllustration({ step }: { step: number }) {
-  const hatch = useId();
-  const [name, ref, line, total] = documents[step];
+  const hatch = useId(),
+    pattern = "url(#" + hatch + ")";
+  const [, , head, id, sub, amt, side, num] = sales[step];
+  const figures = [
+    <g key="0">
+      <path d="M10 40h105l10 9H20zM20 49v10h105V49M22 59v48h6V59M117 59v48h6V59M11 40v10l9 9M12 50v47l9 10" />
+      <path
+        className="orange draw"
+        d="M14 24h102m-8 -7 8 7 -8 7M22 17l-8 7 8 7"
+      />
+    </g>,
+    <g key="1">
+      <path d="M9 35l58-28 58 28-58 28z M9 35v54l58 29 58-29V35M67 63v55" />
+      <path className="orange draw" d="M29 25l59 28v21l15-7V46L44 18z" />
+      <path d="M23 77l21 11m-21-5 14 7" />
+    </g>,
+    <g key="2">
+      <path d="M8 32h120v77H8zM8 32l60 47 60-47M8 109l44-43m76 43L84 66" />
+      <path
+        className="orange draw"
+        d="M76 90h58m-9 -8 9 8 -9 8"
+        strokeWidth="3"
+      />
+    </g>,
+    <g key="3">
+      <path d="M5 38L67 5l62 33zM9 45h116M9 100h116M4 108h126" />
+      <rect x="15" y="51" width="13" height="43" fill={pattern} />
+      <rect x="44" y="51" width="13" height="43" fill={pattern} />
+      <rect x="74" y="51" width="13" height="43" fill={pattern} />
+      <rect x="103" y="51" width="13" height="43" fill={pattern} />
+    </g>,
+    <g key="4">
+      <path d="M5 23H131V106H5zM5 45H131M68 45V106M17 57h35M17 65h24M79 77h41M79 85h31" />
+      <path className="orange draw" d="M19 93h30m33 0h34" />
+    </g>,
+  ];
   return (
-    <svg
-      viewBox="0 0 580 360"
-      className="sale-plate"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.45"
-      strokeLinejoin="round"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
+    <svg className="plate" viewBox="0 0 564 404" aria-hidden="true">
       <defs>
         <pattern
           id={hatch}
-          width="4"
-          height="4"
-          patternUnits="userSpaceOnUse"
+          width="4.3"
+          height="4.3"
           patternTransform="rotate(32)"
+          patternUnits="userSpaceOnUse"
         >
-          <path d="M0 0V4" strokeWidth=".85" />
+          <path d="M0 0V5" strokeWidth="1" />
         </pattern>
       </defs>
-      <g strokeWidth=".7" opacity=".45" strokeDasharray="2 5">
-        <path d="M0 180H580M66 70H510L562 180L510 290H66L18 180ZM66 70V290M510 70V290M290 18V342" />
-      </g>
-      <g transform="translate(78 104) skewY(6)">
-        <g className="back-paper">
-          <rect
-            x="-7"
-            y="6"
-            width="147"
-            height="144"
-            rx="8"
-            fill={`url(#${hatch})`}
-          />
-          <rect width="146" height="144" rx="8" fill="var(--sheet)" />
-          <path d="M0 20H146" />
-          {[10, 17, 24].map((x) => (
-            <circle key={x} cx={x} cy="10" r="1.5" />
-          ))}
-          {step === 0 ? (
-            <g transform="translate(24 43)">
-              <path d="M0 5H92L97 11V52H0Z" fill={`url(#${hatch})`} />
-              <rect width="93" height="48" rx="4" fill="var(--sheet)" />
-              <path d="M17 49V76M77 49V76M23 49V77M83 49V77M14 78H26M74 78H86M7 6H84M8 54H90" />
-              <path
-                className="ink"
-                d="M7 18H86M17 13L7 18L17 23M76 13L86 18L76 23"
-              />
-            </g>
-          ) : step === 1 ? (
-            <g transform="translate(25 36)">
-              <path d="M1 22L48 0L95 22L48 45ZM1 22V72L48 95L95 72V22M48 45V95M64 74L85 64" />
-              <path
-                className="ink"
-                d="M19 14L67 36V53L78 48V31L30 9Z"
-                fill="var(--sheet)"
-              />
-            </g>
-          ) : step === 2 ? (
-            <g transform="translate(19 36)">
-              <rect width="102" height="76" rx="6" />
-              <path d="M0 10L51 48L102 10M1 73L38 39M101 73L65 39" />
-              <path className="ink" d="M65 66H110M101 57L110 66L101 75" />
-            </g>
-          ) : (
-            <g transform="translate(20 37)">
-              <path d="M0 25L50 0L100 25ZM5 30H95M4 78H96M0 84H100" />
-              <circle cx="50" cy="15" r="4" />
-              {[12, 35, 58, 81].map((x) => (
-                <rect
-                  key={x}
-                  x={x}
-                  y="35"
-                  width="7"
-                  height="38"
-                  fill={`url(#${hatch})`}
-                />
-              ))}
-            </g>
-          )}
+      <path
+        strokeDasharray="2 6"
+        opacity=".36"
+        strokeWidth=".8"
+        d="M12 198H560M75 71H488L548 198 488 325H75L19 198ZM75 71V325M488 71V325M281 27V382"
+      />
+      <g transform="translate(39 111) skewY(6)">
+        <g className="left item">
+          <rect x="-7" y="7" width="162" height="161" rx="9" fill={pattern} />
+          <rect width="162" height="161" rx="9" fill="var(--sheet)" />
+          <path d="M0 23H162" />
+          <circle cx="11" cy="12" r="2" />
+          <circle cx="20" cy="12" r="2" />
+          <circle cx="29" cy="12" r="2" />
+          <g transform="translate(11 31)">{figures[step]}</g>
         </g>
       </g>
-      <g transform="translate(219 65) skewY(-6)">
-        <g className="paper-stack">
+      <g transform="translate(186 74) skewY(-6)">
+        <g className="source item">
           {[14, 7].map((x) => (
             <rect
               key={x}
+              className="copy item"
               x={x}
               y={x}
-              width="185"
-              height="244"
-              rx="7"
-              fill={`url(#${hatch})`}
+              width="208"
+              height="275"
+              rx="8"
+              fill={pattern}
             />
           ))}
           <path
+            d="M8 0H164L208 44V267Q208 275 200 275H8Q0 275 0 267V8Q0 0 8 0"
             fill="var(--sheet)"
-            d="M7 0H147L185 38V237Q185 244 178 244H7Q0 244 0 237V7Q0 0 7 0Z"
           />
-          <path d="M147 0V31Q147 38 154 38H185" fill={`url(#${hatch})`} />
-          <text x="17" y="36" fontSize="20" fontWeight="550">
-            {name}
+          <path d="M164 0V44H208" fill={pattern} />
+          <text fontSize="21" fontWeight="570" x="16" y="40">
+            {head}
           </text>
-          <text x="18" y="54" fontSize="10">
-            {ref}
+          <text x="16" y="62" fontSize="12">
+            {id}
           </text>
           <path
-            className="trace"
-            d="M17 69H168M17 84H102M17 92H77M18 146H166M18 191H166"
+            className="draw"
+            d="M16 82h175M16 102h82M16 112h52M16 159h175M16 211h175"
           />
-          <text x="18" y="126" fontSize="13">
-            {line}
+          <text x="16" y="143" fontSize="15">
+            {sub}
           </text>
-          <text x="18" y="176" fontSize="20" fontWeight="550">
-            {total}
+          <text
+            className="money item"
+            x="15"
+            y="193"
+            fontSize="23"
+            fontWeight="540"
+          >
+            {amt}
           </text>
           <path
-            className="trace ink"
-            d="M103 220Q143 191 119 220Q151 197 132 219L148 212Q147 218 168 215"
+            className="draw orange"
+            strokeWidth="2.4"
+            d="M86 246q27-29 17-2q35-25 16 -2l18-6q-5 8 44 6"
           />
         </g>
       </g>
-      <g transform="translate(391 151) skewY(5)">
-        <g className="detail-slip">
-          <rect
-            x="4"
-            y="5"
-            width="136"
-            height="107"
-            rx="8"
-            fill={`url(#${hatch})`}
-          />
-          <rect width="136" height="107" rx="8" fill="var(--sheet)" />
-          {step === 0 ? (
-            <g>
-              <text x="14" y="26" fontSize="12">
-                Quantité
-              </text>
-              <text x="68" y="78" textAnchor="middle" fontSize="32">
-                10
-              </text>
-              <path className="trace ink" d="M15 66H31M105 66H121M113 58V74" />
-            </g>
-          ) : step === 1 ? (
-            <g>
-              <circle cx="68" cy="40" r="23" />
-              <path
-                className="trace ink"
-                strokeWidth="3"
-                d="M55 41L64 49L81 31"
-              />
-              <text x="68" y="88" textAnchor="middle" fontSize="13">
-                Confirmée
-              </text>
-            </g>
+      <g transform="translate(370 167) skewY(5)">
+        <g className="right item">
+          <rect x="5" y="5" width="160" height="114" rx="8" fill={pattern} />
+          <rect width="160" height="114" rx="8" fill="var(--sheet)" />
+          <text x="14" y="30" fontSize="14">
+            {side}
+          </text>
+          <text x="14" y="65" fontSize="22" fontWeight="540">
+            {num}
+          </text>
+
+          {step === 1 ? (
+            <path
+              className="orange draw"
+              d="M112 87l9 9 21-23"
+              strokeWidth="3"
+            />
           ) : step === 2 ? (
-            <g>
-              <text x="14" y="25" fontSize="12">
-                À recevoir
-              </text>
-              <text x="14" y="55" fontSize="19">
-                120 000 DA
-              </text>
-              {Array.from({ length: 29 }, (_, i) => (
-                <path
-                  key={i}
-                  d={`M${15 + i * 3.7} 69v20`}
-                  strokeWidth={i % 3 === 0 ? 2.7 : 1}
-                />
-              ))}
-            </g>
-          ) : step === 3 ? (
-            <g>
-              <text x="14" y="25" fontSize="12">
-                Solde client
-              </text>
-              <text x="14" y="55" fontSize="19">
-                40 000 DA
-              </text>
-              <path d="M16 79H118" strokeWidth="5" opacity=".15" />
-              <path className="trace ink" d="M16 79H84" strokeWidth="5" />
-            </g>
+            Array.from({ length: 34 }, (_, i) => (
+              <path
+                key={i}
+                d={"M" + (15 + i * 3.85) + " 78v20"}
+                strokeWidth={i % 3 === 0 ? 2.7 : 1.2}
+              />
+            ))
           ) : (
-            <g fontSize="11">
-              <text x="12" y="23">
-                Débit
-              </text>
-              <text x="124" textAnchor="end" y="23">
-                Crédit
-              </text>
-              <path className="trace ink" d="M10 34H126M68 34V96" />
-              <text x="12" y="53">
-                Banque
-              </text>
-              <text x="124" y="53" textAnchor="end">
-                Client
-              </text>
-              <text x="12" y="78" fontSize="13">
-                80 000
-              </text>
-              <text x="124" textAnchor="end" y="78" fontSize="13">
-                80 000
-              </text>
-            </g>
+            <>
+              <path stroke="var(--line)" strokeWidth="5" d="M15 88H144" />
+              <path
+                className="orange draw"
+                strokeWidth="4"
+                d={step === 3 ? "M15 88H101" : "M15 88H144"}
+              />
+            </>
           )}
         </g>
       </g>
+      {step === 4 && (
+        <g className="ledgerbook item">
+          <g className="half item">
+            <path d="M56 178H277V353Q181 331 56 347Z" fill={pattern} />
+            <path
+              d="M58 156Q184 137 277 166V343Q181 314 58 331Z"
+              fill="var(--sheet)"
+            />
+            <text x="83" y="195" fontSize="16">
+              Débit
+            </text>
+            <text x="83" y="242" fontSize="22" fontWeight="570">
+              Banque
+            </text>
+            <path d="M83 205H256" />
+          </g>
+          <g className="half item">
+            <path d="M277 178H498V347Q369 331 277 353Z" fill={pattern} />
+            <path
+              d="M277 166Q370 137 496 156V331Q373 314 277 343Z"
+              fill="var(--sheet)"
+            />
+            <text x="302" y="195" fontSize="16">
+              Crédit
+            </text>
+            <text x="302" y="242" fontSize="22" fontWeight="570">
+              Client
+            </text>
+            <path d="M302 205H470" />
+          </g>
+          <text
+            className="legnum item"
+            x="83"
+            y="284"
+            fontSize="27"
+            fontWeight="550"
+          >
+            80 000 DA
+          </text>
+          <text
+            className="legnum item"
+            x="302"
+            y="284"
+            fontSize="27"
+            fontWeight="550"
+          >
+            80 000 DA
+          </text>
+          <path className="orange settle" d="M83 298H248" strokeWidth="3" />
+          <path className="orange settle" d="M302 298H467" strokeWidth="3" />
+        </g>
+      )}
     </svg>
   );
 }

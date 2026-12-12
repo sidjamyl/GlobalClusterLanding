@@ -1,180 +1,284 @@
 "use client";
-import { useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { SaleIllustration } from "./sale-illustration";
-
-const steps = [
-  [
-    "Devis",
-    "Proposez un prix.",
-    "Un client vous demande dix bureaux. À 12 000 DA l’unité, votre devis s’élève à 120 000 DA.",
-  ],
-  [
-    "Commande",
-    "Confirmez la commande.",
-    "Le client accepte le devis. Enregistrez les dix bureaux commandés sous la référence BC-483.",
-  ],
-  [
-    "Facturation",
-    "Établissez la facture.",
-    "La facture FA-024 reprend les dix bureaux. Vous avez désormais 120 000 DA à recevoir de ce client.",
-  ],
-  [
-    "Encaissement",
-    "Suivez le solde client.",
-    "Le client verse 80 000 DA par virement. Enregistrez ce règlement pour suivre les 40 000 DA restants.",
-  ],
-  [
-    "Comptabilité",
-    "Passez l’écriture.",
-    "Le virement de 80 000 DA apparaît au débit du compte banque et au crédit du compte client.",
-  ],
-];
+import { sales, SaleIllustration } from "./sale-illustration";
+import { SceneField, useScene, type SceneAnimation } from "./scene-motion";
 
 export function SaleStory() {
-  const section = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const scroll = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
+  const previous = useRef(0);
+  const last = sales.length - 1;
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
-    const media = gsap.matchMedia();
-    media.add(
-      "(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
+    const mm = gsap.matchMedia();
+    mm.add(
+      "(min-height: 640px) and (prefers-reduced-motion: no-preference)",
       () => {
-        scroll.current = ScrollTrigger.create({
-          trigger: section.current,
+        const trigger = ScrollTrigger.create({
+          trigger: ref.current,
           start: "top top",
           end: "bottom bottom",
-          onUpdate: (self) =>
-            setActive(Math.round(self.progress * (steps.length - 1))),
+          onUpdate: ({ progress }) => setActive(Math.round(progress * last)),
+          onRefresh: ({ progress }) => setActive(Math.round(progress * last)),
         });
+        scroll.current = trigger;
         return () => {
           scroll.current = null;
         };
       },
     );
-    return () => media.revert();
-  }, []);
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const drawing = scene.current!;
-      const timeline = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        scrollTrigger: { trigger: drawing, start: "top 92%", once: true },
-      });
-      timeline
-        .from(drawing.querySelector(".paper-stack"), {
-          rotation: -7,
-          y: 22,
-          opacity: 0,
-          duration: 0.55,
-          transformOrigin: "bottom left",
-        })
+    return () => mm.revert();
+  }, [last]);
+  const enter = useCallback<SceneAnimation>(
+    (tl, node) => {
+      const n = active,
+        reverse = n < previous.current;
+      previous.current = n;
+      tl.from(
+        ".sale-name,.sale-description",
+        { y: reverse ? -15 : 15, opacity: 0, stagger: 0.075, duration: 0.52 },
+        0,
+      )
         .from(
-          drawing.querySelector(".back-paper"),
-          { x: 90, opacity: 0, duration: 0.62 },
-          0.05,
-        )
-        .from(
-          drawing.querySelectorAll(".trace"),
-          { drawSVG: "0%", duration: 0.64, stagger: 0.05 },
-          0.14,
-        )
-        .from(
-          drawing.querySelector(".detail-slip"),
-          { x: -44, y: 18, rotation: 7, opacity: 0, duration: 0.52 },
-          0.21,
-        )
-        .from(
-          drawing.querySelectorAll(".detail-slip text"),
-          { opacity: 0, y: 4, duration: 0.26, stagger: 0.045 },
-          0.44,
-        )
-        .from(
-          drawing.querySelector(".plate-caption"),
-          { opacity: 0.25, y: 5, duration: 0.35 },
+          ".source",
+          {
+            rotation: reverse ? -12 : n % 2 ? -13 : 12,
+            y: reverse ? -58 : n ? 42 : 135,
+            scale: n ? 0.86 : 0.64,
+            duration: 0.83,
+            ease: "power4.out",
+            opacity: 0,
+          },
           0,
+        )
+        .from(
+          ".copy",
+          {
+            rotation: (i: number) => (i ? 8 : -10),
+            x: (i: number) => (i ? 42 : -34),
+            stagger: 0.1,
+            duration: 0.85,
+            ease: "power3.out",
+          },
+          0.07,
+        )
+        .from(
+          ".left",
+          {
+            x: 155,
+            y: 40,
+            rotation: 22,
+            scale: 0.55,
+            opacity: 0,
+            duration: 0.9,
+            ease: "back.out(1.05)",
+          },
+          0.13,
+        )
+        .from(
+          ".right",
+          {
+            x: -123,
+            y: 22,
+            rotation: -14,
+            scale: 0.48,
+            opacity: 0,
+            duration: 0.87,
+            ease: "back.out(1.28)",
+          },
+          0.37,
+        )
+        .from(".money", { y: 14, opacity: 0, duration: 0.36 }, 0.46);
+      tl.from(
+        ".draw",
+        { drawSVG: "0%", duration: 0.66, stagger: 0.15, ease: "power2.inOut" },
+        0.2,
+      );
+      if (n === 0)
+        tl.from(
+          ".left path:not(.orange)",
+          {
+            duration: 0.75,
+            scaleY: 0,
+            transformOrigin: "50% 30%",
+            stagger: 0.05,
+            ease: "power3.out",
+          },
+          0.4,
         );
-    });
-    return () => media.revert();
-  }, [active]);
+      if (n === 1)
+        tl.from(
+          ".left path.orange",
+          { duration: 0.75, scaleX: 0, transformOrigin: "left top" },
+          0.66,
+        );
+      if (n === 2)
+        tl.from(
+          ".right path",
+          { duration: 0.45, opacity: 0, stagger: 0.016 },
+          0.75,
+        );
+      if (n === 3) {
+        const remaining = { value: 120000 },
+          balance = node.querySelector(".right text:last-of-type")!;
+        tl.to(
+          remaining,
+          {
+            value: 40000,
+            duration: 1.04,
+            ease: "power3.inOut",
+            onUpdate() {
+              balance.textContent =
+                (Math.round(remaining.value / 100) * 100).toLocaleString(
+                  "fr-FR",
+                ) + " DA";
+            },
+          },
+          0.72,
+        );
+      }
+      if (n === 4) {
+        tl.to(
+          ".left",
+          {
+            x: 135,
+            y: -35,
+            rotation: 10,
+            opacity: 0,
+            scale: 0.7,
+            duration: 0.65,
+            ease: "power3.inOut",
+          },
+          1.13,
+        )
+          .to(
+            ".right",
+            {
+              x: -155,
+              opacity: 0,
+              scale: 0.57,
+              duration: 0.65,
+              ease: "power3.inOut",
+            },
+            1.13,
+          )
+          .to(
+            ".source",
+            {
+              rotation: 6,
+              scale: 0.72,
+              y: -33,
+              duration: 0.65,
+              ease: "power3.inOut",
+            },
+            1.16,
+          )
+          .from(
+            ".ledgerbook",
+            {
+              opacity: 0,
+              y: 104,
+              scale: 0.58,
+              rotation: -9,
+              duration: 0.92,
+              ease: "power4.out",
+            },
+            1.47,
+          )
+          .from(
+            ".half",
+            {
+              scaleX: 0,
+              transformOrigin: "center center",
+              duration: 0.74,
+              stagger: 0.12,
+              ease: "power3.inOut",
+            },
+            1.55,
+          )
+          .from(
+            ".legnum",
+            {
+              x: (i: number) => (i ? -97 : 108),
+              y: -72,
+              opacity: 0,
+              duration: 0.86,
+              stagger: 0.1,
+              ease: "power3.inOut",
+            },
+            2.06,
+          )
+          .from(
+            ".settle",
+            {
+              strokeDasharray: 280,
+              strokeDashoffset: 280,
+              duration: 0.7,
+              stagger: 0.05,
+            },
+            2.68,
+          );
+      }
+
+      tl.timeScale(n === last ? 1.52 : 1.22);
+    },
+    [active, last],
+  );
+  useScene(scene, enter);
   function go(index: number) {
     const trigger = scroll.current;
     if (trigger)
       window.scrollTo({
-        top:
-          trigger.start +
-          ((trigger.end - trigger.start) * index) / (steps.length - 1),
+        top: trigger.start + ((trigger.end - trigger.start) * index) / last,
         behavior: "instant",
       });
     setActive(index);
   }
   return (
     <section
-      id="suite"
       className="sale-story"
-      ref={section}
-      aria-labelledby="sale-title"
+      ref={ref}
+      id="suite"
+      aria-label="GC Suite, du devis à l’écriture comptable"
     >
-      <div className="sale-sticky">
-        <div className="folio-shell">
-          <h2 id="sale-title">
-            GC Suite <span>Du devis à l’écriture comptable.</span>
-          </h2>
-          <div
-            className="sale-ruler"
-            aria-label="Étapes de la vente"
-            role="group"
+      <div className="story sale-sticky">
+        <SceneField edge="sale" />
+        <div className="scene-body" ref={scene}>
+          <div className="txt" aria-live="polite" aria-atomic="true">
+            <h2>
+              GC Suite <span className="sale-name">{sales[active][0]}</span>
+            </h2>
+            <p className="sale-description">{sales[active][1]}</p>
+          </div>
+          <button
+            type="button"
+            className="art sale-art"
+            aria-label={
+              active === last
+                ? "Revoir le devis"
+                : "Étape suivante, " + sales[active + 1][0]
+            }
+            onClick={() => go((active + 1) % sales.length)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                go(
+                  (active + (e.key === "ArrowLeft" ? last : 1)) % sales.length,
+                );
+              }
+            }}
           >
-            {steps.map(([name], i) => (
-              <button
-                type="button"
-                key={name}
-                onClick={() => go(i)}
-                aria-pressed={i === active}
-                aria-label={name}
-              >
-                <b>{i + 1}</b>
-                <span>{name}</span>
-              </button>
-            ))}
-          </div>
-          <div className="sale-frame" ref={scene}>
-            <div className="sale-frame-copy">
-              <div className="plate-caption" aria-live="polite">
-                <h3>{steps[active][1]}</h3>
-                <p>{steps[active][2]}</p>
-              </div>
-              <div className="plate-nav">
-                <button
-                  onClick={() => go(active - 1)}
-                  disabled={active === 0}
-                  aria-label="Étape précédente"
-                >
-                  <ArrowLeft />
-                </button>
-                <button
-                  onClick={() => go(active + 1)}
-                  disabled={active === steps.length - 1}
-                  aria-label="Étape suivante"
-                >
-                  <ArrowRight />
-                </button>
-              </div>
-            </div>
-            <div className="plate-mount" key={active}>
-              <SaleIllustration step={active} />
-            </div>
-          </div>
+            <SaleIllustration step={active} key={active} />
+          </button>
         </div>
       </div>
       <div className="step-snaps" aria-hidden="true">
-        {steps.map(([name]) => (
+        {sales.map(([name]) => (
           <i key={name} />
         ))}
       </div>

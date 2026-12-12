@@ -39,7 +39,7 @@ export default async function SolutionPage({
         <nav className="breadcrumb" aria-label="Fil d’Ariane">
           <Link href="/">Accueil</Link>
           <span>/</span>
-          <Link href="/#solutions">Solutions</Link>
+          <Link href="/#applications">Solutions</Link>
           <span>/</span>
           <span aria-current="page">{s.name}</span>
         </nav>

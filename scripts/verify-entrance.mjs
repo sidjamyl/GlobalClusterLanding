@@ -5,7 +5,7 @@ import { chromium } from "@playwright/test";
 // Run against a static export: node scripts/verify-entrance.mjs out
 const exported = path.resolve(process.argv[2] || "public");
 async function serveExport(route) {
-  const { pathname } = new URL(route.request().url());
+  const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
   const file = path.join(
     exported,
     pathname.endsWith("/") ? pathname + "index.html" : pathname,
@@ -113,15 +113,17 @@ try {
     assert.ok(
       reducedMotion === "reduce" ? midway.y < -100 : Math.abs(midway.y) < 2,
     );
-    await page.locator(".dh-hub").scrollIntoViewIfNeeded();
-    await page.waitForSelector(".dh-hub-wire");
-    assert.equal(await page.locator(".dh-hub-wire").count(), 6);
-    const journey = page.locator(".amber-apps-copy");
+    const folder = page.locator("#applications");
+    await folder.scrollIntoViewIfNeeded();
+    assert.equal(await folder.locator(".insert").count(), 3);
     assert.equal(
-      await journey.locator("h2").textContent(),
-      "Du devis au bilan.",
+      await folder.locator("h2").textContent(),
+      "Un dossier par société.",
     );
-    assert.equal(await journey.locator("li").count(), 7);
+    assert.equal(
+      await page.locator(".sale-ruler,.dh-hub,.suite-toolbar").count(),
+      0,
+    );
     await page.locator(".customer-band").scrollIntoViewIfNeeded();
     assert.equal(
       await page.locator(".client-track ul").first().locator("img").count(),
@@ -137,47 +139,68 @@ try {
         "paused",
       );
     }
-    const steps = page.locator(".sale-ruler");
-    assert.equal(
-      await steps.getByRole("button", { name: "Livraison" }).count(),
-      0,
-    );
+    const sale = page.locator("#suite .sale-art");
+    await page
+      .locator("#suite")
+      .evaluate((s) =>
+        s.scrollIntoView({ block: "start", behavior: "instant" }),
+      );
+    await page.waitForTimeout(300);
     for (const name of [
-      "Devis",
-      "Commande",
-      "Facturation",
-      "Encaissement",
-      "Comptabilité",
+      "Le devis.",
+      "La commande.",
+      "La facture.",
+      "Le règlement.",
+      "L’écriture.",
     ]) {
-      const step = steps.getByRole("button", { name, exact: true });
-      await step.click({ timeout: 5000 });
-      await page.waitForTimeout(170);
-      assert.equal(await step.getAttribute("aria-pressed"), "true", name);
+      await page.waitForFunction(
+        (t) => document.querySelector(".sale-name")?.textContent === t,
+        name,
+        { timeout: 3500 },
+      );
+      if (name !== "L’écriture.") await sale.click({ timeout: 4000 });
     }
-    assert.equal(
-      await page.locator(".plate-caption h3").textContent(),
-      "Passez l’écriture.",
+    assert.equal(await page.locator(".ledgerbook .legnum").count(), 2);
+    await sale.press("ArrowLeft");
+    await page.waitForFunction(
+      () =>
+        document.querySelector(".sale-name")?.textContent === "Le règlement.",
+      undefined,
+      { timeout: 3500 },
     );
-    await page.locator(".suite-toolbar").getByText("Rechercher").click();
-    assert.match(
-      await page.locator(".suite-image img").getAttribute("alt"),
-      /Recherche/,
-    );
-    await page.locator(".zoom-screen").click();
+    await page.locator(".suite-screen").scrollIntoViewIfNeeded();
+    await page.locator(".suite-screen").click();
     assert.ok(await page.locator("dialog").isVisible());
     await page.keyboard.press("Escape");
-    await page.locator(".capture-controls").getByText("Approbation").click();
-    assert.equal(
-      await page.locator(".extraction header").textContent(),
-      "Pièce approuvée",
-    );
+    const ticket = page.locator(".extraction");
+    await page.locator("#connect").scrollIntoViewIfNeeded();
+    await ticket.waitFor({ state: "visible", timeout: 7500 });
+    assert.match(await ticket.locator("strong").innerText(), /59.500 DA/);
+    if (reducedMotion !== "reduce") {
+      await ticket.locator("button").click({ timeout: 6500 });
+      await page.waitForFunction(
+        () => getComputedStyle(document.querySelector(".scan")).opacity === "1",
+      );
+    } else assert.ok(await ticket.locator("button").isHidden());
     await page.locator(".asset-list").getByText("Portable").click();
     assert.match(await page.locator(".asset-total").innerText(), /60.000/);
-    await page
-      .locator(".compare-demo")
-      .getByRole("button", { name: "Bilan" })
-      .click();
-    assert.equal(await page.locator(".compare-sheet input").inputValue(), "0");
+    const tax = page.locator("#tax");
+    await tax.scrollIntoViewIfNeeded();
+    assert.equal(await tax.locator(".leaf:not(.cover)").count(), 19);
+    await tax.locator(".taxart").click();
+    assert.equal(await tax.locator(".leaf:not(.cover)").count(), 7);
+    assert.equal(
+      await tax.locator(".tax-name").textContent(),
+      "Les états financiers.",
+    );
+    assert.equal(await page.locator(".city svg").count(), 1);
+    assert.equal(
+      await page
+        .locator(".year i b:last-child")
+        .allTextContents()
+        .then((s) => s.join("")),
+      "2027",
+    );
     await page.getByRole("switch").click();
     assert.match(
       await page.locator(".pay-sheet output").first().innerText(),
@@ -192,6 +215,26 @@ try {
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
+    );
+    await page.locator(".year").scrollIntoViewIfNeeded();
+    if (reducedMotion !== "reduce") await page.waitForTimeout(2450);
+    const digits = page.locator(
+      reducedMotion === "reduce"
+        ? ".year i b:first-child"
+        : ".year i b:last-child",
+    );
+    assert.equal(
+      await digits.evaluateAll((nodes) =>
+        nodes
+          .filter((el) => {
+            const a = el.getBoundingClientRect(),
+              b = el.closest(".year").getBoundingClientRect();
+            return Math.abs(a.top - b.top) < 2;
+          })
+          .map((el) => el.textContent)
+          .join(""),
+      ),
+      "2027",
     );
     await page.locator(".site-footer").scrollIntoViewIfNeeded();
     assert.ok(await page.locator(".site-footer").isVisible());

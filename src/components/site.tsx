@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ClusterSymbol } from "./cluster-symbol";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,15 +11,8 @@ import {
   ChartNoAxesCombined,
   Settings2,
   MousePointer2,
-  Mail,
-  Phone,
 } from "lucide-react";
-import {
-  company,
-  solutions,
-  type Resource,
-  type Solution,
-} from "@/lib/content";
+import { company, type Resource, type Solution } from "@/lib/content";
 
 export function SolutionIcon({ slug }: { slug: string }) {
   const Icon =
@@ -209,46 +203,32 @@ export function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link href="/" aria-label="GlobalCluster — Accueil">
-            <Image
-              src="/wp-content/uploads/2022/12/logo_globalcluster.png"
-              alt="GlobalCluster"
-              width={112}
-              height={100}
-            />
+            <ClusterSymbol /> Global Cluster
           </Link>
-          <p>
-            Des solutions de gestion.
-            <br />
-            Une vision d’ensemble.
-          </p>
+          <p>Logiciels de gestion conçus en Algérie.</p>
         </div>
         <div>
-          <h2>Solutions</h2>
-          {solutions.map((s) => (
-            <Link key={s.slug} href={"/solutions/" + s.slug}>
-              {s.name}
-            </Link>
-          ))}
-          <Link href="/plateformes">
-            Accéder aux plateformes <ArrowUpRight size={14} />
-          </Link>
+          <h2>Applications</h2>
+          <Link href="/#suite">GC Suite</Link>
+          <Link href="/#connect">GC Connect</Link>
+          <Link href="/#assets">GC Assets</Link>
+          <Link href="/#tax">GC Tax Reporting</Link>
+          <Link href="/#payroll">GC Payroll</Link>
+          <Link href="/#atelier">Gestion PR</Link>
         </div>
         <div>
           <h2>Ressources</h2>
+          <Link href="/#fondateurs">Les fondateurs</Link>
+          <Link href="/#engagement">Engagement 2027</Link>
+          <Link href="/plateformes">Accéder aux plateformes</Link>
           <Link href="/documents">Documents & supports</Link>
           <Link href="/guides">Guides vidéo</Link>
           <Link href="/contact">Nous contacter</Link>
         </div>
         <div className="footer-contact">
           <h2>Restons en contact</h2>
-          <a href={"mailto:" + company.email}>
-            <Mail size={15} />
-            {company.email}
-          </a>
-          <a href={"tel:" + company.telephone}>
-            <Phone size={15} />
-            {company.phone}
-          </a>
+          <a href={"mailto:" + company.email}>{company.email}</a>
+          <a href={"tel:" + company.telephone}>{company.phone}</a>
           <address>{company.address}</address>
         </div>
       </div>

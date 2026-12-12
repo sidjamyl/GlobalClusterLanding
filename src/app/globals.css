@@ -1667,3 +1667,32 @@ ul {
   align-items: center;
   min-height: 44px;
 }
+
+.footer-brand > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(21px, 1.9vw, 29px);
+  font-weight: 565;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+.footer-brand svg {
+  width: 1.6em;
+  flex-shrink: 0;
+}
+
+.footer-brand svg g[stroke] {
+  stroke: currentColor;
+}
+.footer-brand svg g[fill] {
+  fill: currentColor;
+}
+@media (max-width: 680px) {
+  .site-footer .footer-brand {
+    display: block;
+  }
+  .site-footer .footer-brand p {
+    margin-top: 8px;
+  }
+}
