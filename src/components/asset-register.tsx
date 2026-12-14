@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
+import { useVisibleSteps } from "./use-visible-steps";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -54,9 +55,10 @@ function dinars(n: number) {
 const last = assets.length - 1;
 
 export function AssetRegister() {
+  const stage = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
-  const scroll = useRef<ScrollTrigger | null>(null);
   const [active, select] = useState(0);
+  useVisibleSteps(stage, active, assets.length, select);
   const previous = useRef(0);
   const asset = assets[active];
   const depreciation = (asset.price * 2) / asset.years;
@@ -72,7 +74,7 @@ export function AssetRegister() {
       const update = ({ progress }: ScrollTrigger) =>
         select(Math.round(progress * last));
       // Measure the sticky stage itself so mobile browser bars don't offset the last item.
-      scroll.current = ScrollTrigger.create({
+      ScrollTrigger.create({
         trigger: root,
         start: "top top",
         end: () =>
@@ -82,9 +84,6 @@ export function AssetRegister() {
         onUpdate: update,
         onRefresh: update,
       });
-      return () => {
-        scroll.current = null;
-      };
     });
     return () => media.revert();
   }, []);
@@ -106,7 +105,7 @@ export function AssetRegister() {
             ? {
                 trigger: root.querySelector(".asset-scene"),
                 start: "top 86%",
-                once: true,
+                toggleActions: "restart reset restart reset",
               }
             : undefined,
         });
@@ -168,12 +167,6 @@ export function AssetRegister() {
   }, [active]);
 
   function choose(i: number) {
-    const trigger = scroll.current;
-    if (trigger)
-      window.scrollTo({
-        top: trigger.start + ((trigger.end - trigger.start) * i) / last,
-        behavior: "instant",
-      });
     select(i);
   }
   return (
@@ -183,7 +176,7 @@ export function AssetRegister() {
       className="asset-section"
       aria-labelledby="asset-title"
     >
-      <div className="asset-stage">
+      <div className="asset-stage" ref={stage}>
         <div className="folio-shell">
           <div className="product-copy">
             <h2 id="asset-title">

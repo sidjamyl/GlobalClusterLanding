@@ -550,10 +550,13 @@
     min-height: 100svh;
   }
 }
-@media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   html:has(.landing-hero) {
     scroll-snap-type: y proximity;
   }
+  .landing-hero,
+  .sale-story,
+  .asset-section,
   .story:not(.sale-sticky),
   .automation,
   #atelier,
@@ -562,7 +565,7 @@
   }
   .exhibits > .exhibit,
   .scene-connect {
-    scroll-snap-align: center;
+    scroll-snap-align: start;
   }
 }
 .amber-home .scene-tax h2 {

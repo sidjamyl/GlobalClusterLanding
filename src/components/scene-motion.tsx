@@ -26,7 +26,7 @@ export function useScene<T extends HTMLElement>(
             trigger: node,
             start: "top 82%",
             end: "bottom 5%",
-            toggleActions: "play pause resume reset",
+            toggleActions: "restart reset restart reset",
           },
         });
         animate(tl, node);

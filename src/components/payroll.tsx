@@ -16,7 +16,7 @@ export function Payroll() {
           scrollTrigger: {
             trigger: node,
             start: "top 73%",
-            toggleActions: "play pause resume reset",
+            toggleActions: "restart reset restart reset",
           },
         });
         tl.fromTo(

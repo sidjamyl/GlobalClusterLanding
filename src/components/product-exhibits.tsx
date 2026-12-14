@@ -122,10 +122,9 @@ function Capture() {
       ScrollTrigger.create({
         trigger: el,
         start: "top 72%",
-        once: true,
-        onEnter: () => {
-          if (!tl.progress()) tl.play();
-        },
+        end: "bottom 10%",
+        animation: tl,
+        toggleActions: "restart reset restart reset",
       });
       return () => {
         timeline.current = null;

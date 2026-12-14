@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { useVisibleSteps } from "./use-visible-steps";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
@@ -9,8 +10,8 @@ import { useScene, type SceneAnimation } from "./scene-motion";
 export function SaleStory() {
   const ref = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const scroll = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
+  useVisibleSteps(scene, active, sales.length, setActive);
   const previous = useRef(0);
   const last = sales.length - 1;
   useLayoutEffect(() => {
@@ -19,17 +20,13 @@ export function SaleStory() {
     mm.add(
       "(min-height: 640px) and (prefers-reduced-motion: no-preference)",
       () => {
-        const trigger = ScrollTrigger.create({
+        ScrollTrigger.create({
           trigger: ref.current,
           start: "top top",
           end: "bottom bottom",
           onUpdate: ({ progress }) => setActive(Math.round(progress * last)),
           onRefresh: ({ progress }) => setActive(Math.round(progress * last)),
         });
-        scroll.current = trigger;
-        return () => {
-          scroll.current = null;
-        };
       },
     );
     return () => mm.revert();
@@ -231,12 +228,6 @@ export function SaleStory() {
   );
   useScene(scene, enter);
   function go(index: number) {
-    const trigger = scroll.current;
-    if (trigger)
-      window.scrollTo({
-        top: trigger.start + ((trigger.end - trigger.start) * index) / last,
-        behavior: "instant",
-      });
     setActive(index);
   }
   return (

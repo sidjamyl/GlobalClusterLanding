@@ -16,7 +16,7 @@ export function AmberEntrance() {
     const word = hero.querySelector(".hero-word")!;
     const alreadyVisible = getComputedStyle(word).opacity === "1";
     hero.dataset.entranceReady = "";
-    if (alreadyVisible || window.scrollY > 24 || location.hash) return;
+    const playOnLoad = !alreadyVisible && window.scrollY <= 24 && !location.hash;
 
     gsap.registerPlugin(DrawSVGPlugin);
     const media = gsap.matchMedia();
@@ -25,14 +25,13 @@ export function AmberEntrance() {
       const box = anchor.getBoundingClientRect();
       const width = Math.min(innerWidth * .54, innerHeight * .54, 390);
       const centerX = document.documentElement.clientWidth / 2 - (box.left + box.width / 2);
-      const centerY = innerHeight / 2 - (box.top + box.height / 2);
+      const centerY = innerHeight / 2 - (box.top + window.scrollY + box.height / 2);
       // Start on the first junction, then frame the whole drawing before docking.
       const svg = symbol.querySelector("svg")!;
       const seed = svg.querySelector("circle")!;
       const view = svg.viewBox.baseVal;
       const unit = width / view.width;
-      hero.dataset.drawing = "";
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => { delete hero.dataset.drawing; } });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" }, onComplete: () => { delete hero.dataset.drawing; } });
       tl.set(symbol, {
         // Render the SVG at its actual display size throughout the intro.
         position: "absolute", left: "50%", top: "50%",
@@ -57,8 +56,24 @@ export function AmberEntrance() {
         .from(hero.querySelectorAll("[data-hero-reveal]"), { opacity: 0, y: 12, duration: .55, stagger: .08 }, 1.54)
         .from(hero.querySelector(".hero-tide"), { opacity: 0, duration: 1 }, 1.06);
 
-      const finish = () => tl.progress(1);
-      const onScroll = () => { if (window.scrollY > 24) finish(); };
+      const play = () => {
+        hero.dataset.drawing = "";
+        tl.restart();
+      };
+      if (playOnLoad) play();
+      else tl.progress(1).pause();
+      let left = window.scrollY >= hero.offsetHeight;
+      const finish = () => {
+        if (tl.isActive()) tl.progress(1).pause();
+      };
+      const onScroll = () => {
+        if (window.scrollY >= hero.offsetHeight) left = true;
+        if (window.scrollY > 24) finish();
+        if (left && window.scrollY <= 2) {
+          left = false;
+          play();
+        }
+      };
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", finish);
       hero.addEventListener("focusin", finish);
