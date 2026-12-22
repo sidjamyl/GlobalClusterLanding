@@ -613,7 +613,7 @@ body:has(.landing-hero) .footer-brand img {
   backdrop-filter: blur(16px);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
 }
-.site-header--wave .navigation .nav-demo {
+.site-header--wave .navigation .nav-platform {
   background: linear-gradient(#e5440a, #c83300);
   box-shadow: inset 0 1px 1px #fff6, 0 0 0 1px #bf3400, 0 2px 4px #0002;
   color: white;
@@ -623,13 +623,13 @@ body:has(.landing-hero) .footer-brand img {
   font-size: 14px;
   white-space: nowrap;
 }
-.site-header--wave .navigation .nav-demo:hover {
+.site-header--wave .navigation .nav-platform:hover {
   color: white;
   text-decoration: none;
   filter: brightness(.94);
 }
 @media (min-width: 851px) {
-  .site-header--wave .navigation .nav-demo {
+  .site-header--wave .navigation .nav-platform {
     display: inline-flex;
     margin-left: auto;
   }
@@ -637,8 +637,8 @@ body:has(.landing-hero) .footer-brand img {
 }
 @media (min-width: 851px) and (max-width: 1109px) {
   .site-header--wave .header-inner { width: 94%; gap: 14px; }
-  .site-header--wave .navigation .nav-demo { padding-inline: 10px; }
+  .site-header--wave .navigation .nav-platform { padding-inline: 10px; }
 }
 @media (max-width: 850px) {
-  .site-header--wave .navigation .nav-demo { text-align: center; justify-content: center; }
+  .site-header--wave .navigation .nav-platform { text-align: center; justify-content: center; }
 }

@@ -188,7 +188,13 @@ export function Header() {
             <>
               <a href="#engagement" onClick={closeMenus}>Engagement</a>
               <a href="#fondateurs" onClick={closeMenus}>Fondateurs</a>
-              <a className="nav-demo" href="#demo" onClick={closeMenus}>Demander une démo</a>
+              <a
+                className="nav-platform"
+                href="https://globalcluster-dz.net/GCS"
+                onClick={closeMenus}
+              >
+                Accéder à la plateforme
+              </a>
             </>
           ) : (
             <>
