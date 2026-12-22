@@ -67,7 +67,11 @@ jobs:
               raise SystemExit("Renseigne la variable OVH_REMOTE_DIR.")
           with FTP(timeout=45) as ftp:
               ftp.connect(os.environ["OVH_HOST"], 21)
-              ftp.login(os.environ["OVH_USER"], os.environ["OVH_PASSWORD"])
+              user = os.environ["OVH_USER"].strip("\r\n")
+              password = os.environ["OVH_PASSWORD"].strip("\r\n")
+              if not user or not password or any(ch in user or ch in password for ch in "\r\n"):
+                  raise SystemExit("Vérifie les secrets OVH_USER et OVH_PASSWORD dans GitHub.")
+              ftp.login(user, password)
               ftp.cwd(os.environ["OVH_REMOTE_DIR"])
               root = ftp.pwd()
               items = ftp.nlst()
