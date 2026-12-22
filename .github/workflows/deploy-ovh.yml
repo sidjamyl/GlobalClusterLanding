@@ -34,7 +34,7 @@ jobs:
           echo "Export à traiter"
           git log -1 --oneline
 
-      - name: Transférer ou tester la connexion FTPS
+      - name: Transférer ou tester la connexion FTP
         env:
           OVH_HOST: ${{ vars.OVH_HOST }}
           OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR }}
@@ -44,8 +44,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          import ssl
-          from ftplib import FTP_TLS, error_perm
+          from ftplib import FTP, error_perm
           from pathlib import Path
 
           def upload(ftp, root, source, file):
@@ -66,14 +65,13 @@ jobs:
           home = source / "index.html"
           if not os.environ.get("OVH_REMOTE_DIR"):
               raise SystemExit("Renseigne la variable OVH_REMOTE_DIR.")
-          with FTP_TLS(context=ssl.create_default_context(), timeout=45) as ftp:
+          with FTP(timeout=45) as ftp:
               ftp.connect(os.environ["OVH_HOST"], 21)
               ftp.login(os.environ["OVH_USER"], os.environ["OVH_PASSWORD"])
-              ftp.prot_p()
               ftp.cwd(os.environ["OVH_REMOTE_DIR"])
               root = ftp.pwd()
               items = ftp.nlst()
-              print(f"Connexion FTPS réussie. Dossier distant : {root}")
+              print(f"Connexion FTP réussie. Dossier distant : {root}")
               print(f"Le dossier contient {len(items)} entrées.")
               if os.environ["PUBLISH"] != "true":
                   raise SystemExit(0)
