@@ -1,0 +1,87 @@
+name: Déployer sur OVH
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Envoyer le site (décoché = tester la connexion uniquement)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: globalcluster-ovh
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer la branche de publication
+        uses: actions/checkout@v4
+        with:
+          ref: design/edition-ambre
+          persist-credentials: false
+
+      - name: Vérifier l’export
+        run: |
+          test -s public/index.html
+          test -d public/_next/static
+          test -d public/assets
+          echo "Export à traiter"
+          git log -1 --oneline
+
+      - name: Transférer ou tester la connexion FTPS
+        env:
+          OVH_HOST: ${{ vars.OVH_HOST }}
+          OVH_REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR }}
+          OVH_USER: ${{ secrets.OVH_USER }}
+          OVH_PASSWORD: ${{ secrets.OVH_PASSWORD }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import ssl
+          from ftplib import FTP_TLS, error_perm
+          from pathlib import Path
+
+          def upload(ftp, root, source, file):
+              relative = file.relative_to(source)
+              ftp.cwd(root)
+              for folder in relative.parts[:-1]:
+                  try:
+                      ftp.cwd(folder)
+                  except error_perm as exc:
+                      if not str(exc).startswith("550 "):
+                          raise
+                      ftp.mkd(folder)
+                      ftp.cwd(folder)
+              with file.open("rb") as stream:
+                  ftp.storbinary("STOR " + relative.name, stream)
+
+          source = Path("public")
+          home = source / "index.html"
+          if not os.environ.get("OVH_REMOTE_DIR"):
+              raise SystemExit("Renseigne la variable OVH_REMOTE_DIR.")
+          with FTP_TLS(context=ssl.create_default_context(), timeout=45) as ftp:
+              ftp.connect(os.environ["OVH_HOST"], 21)
+              ftp.login(os.environ["OVH_USER"], os.environ["OVH_PASSWORD"])
+              ftp.prot_p()
+              ftp.cwd(os.environ["OVH_REMOTE_DIR"])
+              root = ftp.pwd()
+              items = ftp.nlst()
+              print(f"Connexion FTPS réussie. Dossier distant : {root}")
+              print(f"Le dossier contient {len(items)} entrées.")
+              if os.environ["PUBLISH"] != "true":
+                  raise SystemExit(0)
+
+              files = sorted(path for path in source.rglob("*")
+                             if path.is_file() and path != home)
+              for file in files:
+                  upload(ftp, root, source, file)
+              upload(ftp, root, source, home)
+              print(f"{len(files) + 1} fichiers transférés. Accueil envoyé en dernier.")
+          PY
